@@ -1,0 +1,1093 @@
+<!doctype html>
+<html lang="es">
+ <head><script>window["__codeletBootstrap__"]=JSON.parse('{"A":"A","B":"20260807-05-4dc3575","C":{"Abril Fatface":"YACgEZbkUVE,0","Alfa Slab One":"YACgEYS9sJU,0","Anton":"YACgEcYqQ-A,0","Archivo":"YAHO2-t-jNE,0","Arial":"YAGyDvJ_4Ts,0","Bebas Neue":"YACgESME5ew,0","Bricolage Grotesque":"YAFyMcdwzpc,0","Canva Sans":"YAFLd8sKbwc,2","Caveat":"YALBs2ploWQ,0","Comic Sans MS":"YAHO2VMiyZo,0","Cormorant Garamond":"YAFdJhX-538,0","Courier New":"YAGzXiGs0_8,0","DM Sans":"YAD1aU3sLnI,0","DM Serif Display":"YAD1aYG82rc,0","Forum":"YACgEcnnqB4,0","Fraunces":"YAEul-FRQw4,0","Georgia":"YAGzXkO0pEM,0","Helvetica Neue":"YAFcf6CtJfI,0","Impact":"YAFcfnjI7Vk,0","Inter":"YAFdJvSyp_k,3","Iowan Old Style":"YAGNIFa8j9o,0","Jacques Francois":"YAHO2a5g66Q,0","JetBrains Mono":"YAFdJksXcAk,0","Libre Baskerville":"YACgEUFdPdA,0","Manrope":"YAHO2b2feC4,0","Merriweather":"YACgEXvHxxs,0","Montserrat":"YADLjI9qxTA,0","Nunito":"YACgEX8C5Gg,0","Oleo Script":"YACgEQQ14jI,0","Phantom Sans":"YAHO2E8Pb88,0","Playfair Display":"YACgEYmuCJE,0","Poppins":"YAFdJjbTu24,1","Press Start 2P":"YAFyGr-8pmQ,0","Quicksand":"YADWjpfPmdk,0","Raleway":"YACgEVg3xZg,0","Segoe UI":"YAHNdRD1Klw,0","Source Sans 3":"YAG4lO1Mj10,0","Spectral":"YAHO2rVUHIM,0","Times New Roman":"YAGzXW3gftg,0","Times":"YAGzXW3gftg,0","Ubuntu":"YACgERDU--Q,0","Work Sans":"YAGXhLOKv44,0","Yellowtail":"YACgEYG4kG4,0","ui-monospace":"YADlN8CFZ8Q,0","ui-sans-serif":"YACkoN-xg4g,0"}}');</script><script src="/_sdk/7949ff62d67710d5.telemetry_sdk.js" integrity="sha512-KIvXA82Di44YY/RH9/63A9MuTuavYgDFG8PfErJn7Wli4K0LAOk+coo/aPXk3+ZNL96nHh9VYD4PE+fLes+laQ=="></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🏦 Banco Escolar VC</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        bank: { 50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',300:'#93c5fd',400:'#60a5fa',500:'#3b82f6',600:'#1e40af',700:'#1e3a5f',800:'#172554',900:'#0f172a' },
+                        gold: { 400:'#facc15',500:'#eab308',600:'#ca8a04' }
+                    }
+                }
+            }
+        }
+    </script>
+  <style>
+        * { font-family: 'DM Sans', sans-serif; }
+        .toast-enter { animation: slideIn 0.3s ease; }
+        .toast-exit { animation: slideOut 0.3s ease forwards; }
+        @keyframes slideIn { from { transform: translateX(100%); opacity:0; } to { transform: translateX(0); opacity:1; } }
+        @keyframes slideOut { from { transform: translateX(0); opacity:1; } to { transform: translateX(100%); opacity:0; } }
+        .fade-in { animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+        .modal-backdrop { animation: fadeInBg 0.2s ease; }
+        @keyframes fadeInBg { from { opacity:0; } to { opacity:1; } }
+        @media print {
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+        }
+        .print-only { display: none; }
+        .sidebar-link { transition: all 0.15s ease; }
+        .sidebar-link:hover, .sidebar-link.active { background: rgba(59,130,246,0.1); }
+        .dark .sidebar-link:hover, .dark .sidebar-link.active { background: rgba(59,130,246,0.2); }
+        .card-bank {
+            background: linear-gradient(135deg, #1e40af 0%, #172554 100%);
+            border-radius: 16px; color: white; position: relative; overflow: hidden;
+        }
+        .card-bank::before {
+            content:''; position:absolute; top:-50%; right:-30%; width:80%; height:200%;
+            background: radial-gradient(circle, rgba(250,204,21,0.1) 0%, transparent 70%);
+        }
+        .progress-bar { transition: width 0.5s ease; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        .dark ::-webkit-scrollbar-thumb { background: #475569; }
+        .qr-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1rem; }
+        .qr-card canvas, .qr-card img { display:block; margin:0 auto; }
+        .qr-print-area { display:none; }
+        @media print {
+            .qr-print-area { display:grid !important; grid-template-columns:repeat(3,1fr); gap:1rem; padding:1rem; }
+            .qr-print-card { break-inside:avoid; text-align:center; border:1px solid #ddd; padding:1rem; }
+            .qr-print-card canvas, .qr-print-card img { display:block; margin:0.5rem auto; }
+            body > #app, body > #toast-container, body > #modal-container { display:none !important; }
+        }
+    </style>
+  <script src="/_sdk/0e8d3a91e1c6f495.data_sdk.js" type="text/javascript" integrity="sha512-c00oDoGjsMgluCLLEyVl3suwEkgjOGGplVFbsilUoBg4aMKNmsL3mwsc9r0dPn95qiSZyjBousQXgROkAW7p/w=="></script>
+  <script src="/_sdk/04cc6185e046f597.resizing_sdk.js" type="text/javascript" integrity="sha512-CiE/G92aQF0nxneFg1kdOvXih8sQ1Z2a2QI3+r/WvzJwQqH6+IyB3iL07OkJmpm3ABAaf07+FnqWny98f5sR6w=="></script>
+ </head>
+ <body data-template-id="__page-root" class="min-h-screen bg-gray-50 dark:bg-gray-900 transition-colors">
+  <div id="app"></div>
+  <div id="toast-container" class="fixed top-4 right-4 z-[9999] space-y-2 no-print"></div>
+  <div id="modal-container"></div>
+  <script src="/_sdk/571d88ca352bbccf.editing_sdk.js" integrity="sha512-jpVzCgOJfgU8ETK2cVi9ukdjrZIqXjCspYqy9afx1TyeJ4jZxisBmh2SIlonXgbaxCv9M5yrk3WY4wZKWDC3Ig=="></script>
+  <script>
+    // ===== BANCO ESCOLAR VC - Full Application =====
+    const App = (() => {
+        // State
+        let state = {
+            currentView: 'login',
+            userType: null, // 'teacher' or 'student'
+            currentStudentId: null,
+            sidebarOpen: false
+        };
+
+        // Default settings
+        const defaultSettings = {
+            bankName: 'BANCO ESCOLAR VC',
+            currency: 'MXN',
+            defaultBalance: 100,
+            loanInterest: 20,
+            investmentYield: 10,
+            maxLoan: 1000,
+            maxStudents: 40,
+            allowTransfers: true,
+            allowInvestments: true,
+            allowLoans: true,
+            showRankings: true,
+            darkMode: false
+        };
+
+        // Data access
+        function getData(key) {
+            try { return JSON.parse(localStorage.getItem('bvc_' + key)) || null; } catch { return null; }
+        }
+        function setData(key, val) { localStorage.setItem('bvc_' + key, JSON.stringify(val)); }
+        function getStudents() { return getData('students') || []; }
+        function setStudents(s) { setData('students', s); }
+        function getTransactions() { return getData('transactions') || []; }
+        function setTransactions(t) { setData('transactions', t); }
+        function getLoans() { return getData('loans') || []; }
+        function setLoans(l) { setData('loans', l); }
+        function getInvestments() { return getData('investments') || []; }
+        function setInvestments(i) { setData('investments', i); }
+        function getTransfers() { return getData('transfers') || []; }
+        function setTransfers(t) { setData('transfers', t); }
+        function getSettings() { return getData('settings') || {...defaultSettings}; }
+        function setSettings(s) { setData('settings', s); }
+
+        // Utilities
+        function genId() { return Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+        function fmt(n) { return '$' + Number(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+        function fmtDate(d) { const dt = new Date(d); return dt.toLocaleDateString('es-MX'); }
+        function accountNum(i) { return 'VC-' + String(i).padStart(3,'0'); }
+
+        // Toast
+        function toast(msg, type='success') {
+            const c = document.getElementById('toast-container');
+            const icons = { success:'✅', error:'❌', warning:'⚠️', info:'ℹ️', trophy:'🏆' };
+            const colors = { success:'bg-green-500', error:'bg-red-500', warning:'bg-yellow-500', info:'bg-blue-500', trophy:'bg-gold-500' };
+            const el = document.createElement('div');
+            el.className = `toast-enter ${colors[type]||'bg-blue-500'} text-white px-4 py-3 rounded-lg shadow-lg flex items-center gap-2 min-w-[280px]`;
+            el.innerHTML = `<span>${icons[type]||'ℹ️'}</span><span class="text-sm font-medium">${msg}</span>`;
+            c.appendChild(el);
+            setTimeout(() => { el.classList.replace('toast-enter','toast-exit'); setTimeout(() => el.remove(), 300); }, 3000);
+        }
+
+        // Modal
+        function showModal(title, content, onConfirm, confirmText='Confirmar') {
+            const mc = document.getElementById('modal-container');
+            mc.innerHTML = `
+                <div class="modal-backdrop fixed inset-0 bg-black/50 z-[9000] flex items-center justify-center p-4 no-print">
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl max-w-md w-full p-6 fade-in">
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-4">${title}</h3>
+                        <div class="text-gray-600 dark:text-gray-300 text-sm mb-6">${content}</div>
+                        <div class="flex gap-3 justify-end">
+                            <button onclick="document.getElementById('modal-container').innerHTML=''" class="px-4 py-2 rounded-lg bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-200 font-medium text-sm hover:bg-gray-300">Cancelar</button>
+                            <button id="modal-confirm-btn" class="px-4 py-2 rounded-lg bg-bank-600 text-white font-medium text-sm hover:bg-bank-500">${confirmText}</button>
+                        </div>
+                    </div>
+                </div>`;
+            document.getElementById('modal-confirm-btn').onclick = () => { mc.innerHTML=''; if(onConfirm) onConfirm(); };
+        }
+
+        // Dark mode
+        function applyDarkMode() {
+            const s = getSettings();
+            document.documentElement.classList.toggle('dark', s.darkMode);
+        }
+
+        // ===== VIEWS =====
+        function renderLogin() {
+            return `
+            <div class="min-h-screen flex items-center justify-center p-4" style="background: linear-gradient(135deg, #1e40af 0%, #172554 50%, #0f172a 100%);">
+                <div class="text-center fade-in">
+                    <div class="text-6xl mb-4">🏦</div>
+                    <h1 class="text-3xl md:text-4xl font-bold text-white mb-2">BANCO ESCOLAR VC</h1>
+                    <p class="text-blue-200 mb-8 text-lg">Tu dinero. Tus decisiones. Tu futuro.</p>
+                    <div class="space-y-3 max-w-xs mx-auto">
+                        <button onclick="App.login('teacher')" class="w-full py-4 px-6 bg-white text-bank-600 font-bold rounded-xl shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all flex items-center justify-center gap-3 text-lg">
+                            👩‍🏫 ENTRAR COMO DOCENTE
+                        </button>
+                        <button onclick="App.login('student')" class="w-full py-4 px-6 bg-gold-400 text-bank-800 font-bold rounded-xl shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all flex items-center justify-center gap-3 text-lg">
+                            👨‍🎓 ENTRAR COMO ALUMNO
+                        </button>
+                    </div>
+                    <p class="text-blue-300/70 text-xs mt-8 max-w-sm mx-auto">BANCO ESCOLAR VC es una simulación educativa. Todas las cantidades, cuentas, tarjetas, préstamos e inversiones son ficticias y no tienen valor financiero real.</p>
+                </div>
+            </div>`;
+        }
+
+        function renderStudentLogin() {
+            const students = getStudents().filter(s => s.status === 'active');
+            return `
+            <div class="min-h-screen flex items-center justify-center p-4" style="background: linear-gradient(135deg, #1e40af 0%, #172554 100%);">
+                <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-8 max-w-sm w-full fade-in">
+                    <h2 class="text-xl font-bold text-center text-gray-900 dark:text-white mb-6">👨‍🎓 Acceso Alumno</h2>
+                    ${students.length === 0 ? '<p class="text-center text-gray-500 text-sm">No hay alumnos registrados.</p>' : `
+                    <select id="student-select" class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-xl mb-4 dark:bg-gray-700 dark:text-white">
+                        <option value="">Selecciona tu nombre...</option>
+                        ${students.map(s => `<option value="${s.id}">${s.name} (${accountNum(s.accountIndex)})</option>`).join('')}
+                    </select>
+                    <button onclick="App.studentEnter()" class="w-full py-3 bg-bank-600 text-white font-bold rounded-xl hover:bg-bank-500 transition-colors">Entrar</button>`}
+                    <button onclick="App.navigate('login')" class="w-full py-3 mt-3 text-gray-500 font-medium text-sm hover:text-gray-700">← Volver</button>
+                </div>
+            </div>`;
+        }
+
+        // Sidebar
+        function renderSidebar() {
+            const menu = [
+                {id:'dashboard',icon:'home',label:'Inicio'},
+                {id:'students',icon:'users',label:'Alumnos'},
+                {id:'operations',icon:'banknote',label:'Operaciones'},
+                {id:'transfers',icon:'arrow-left-right',label:'Transferencias'},
+                {id:'loans',icon:'credit-card',label:'Préstamos'},
+                {id:'investments',icon:'trending-up',label:'Inversiones'},
+                {id:'goals',icon:'target',label:'Metas'},
+                {id:'receipts',icon:'file-text',label:'Comprobantes'},
+                {id:'reports',icon:'bar-chart-3',label:'Reportes'},
+                {id:'cards',icon:'id-card',label:'Tarjetas'},
+                {id:'settings',icon:'settings',label:'Configuración'},
+                {id:'help',icon:'book-open',label:'Ayuda'},
+            ];
+            return `
+            <aside id="sidebar" class="fixed inset-y-0 left-0 w-64 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 z-50 transform ${state.sidebarOpen?'translate-x-0':'-translate-x-full'} lg:translate-x-0 transition-transform no-print">
+                <div class="p-4 border-b border-gray-200 dark:border-gray-700">
+                    <h2 class="text-lg font-bold text-bank-600 dark:text-blue-400">🏦 BANCO ESCOLAR VC</h2>
+                    <p class="text-xs text-gray-400">Simulación Educativa</p>
+                </div>
+                <nav class="p-3 space-y-1 overflow-y-auto" style="max-height:calc(100vh - 80px)">
+                    ${menu.map(m => `<button onclick="App.navigate('${m.id}')" class="sidebar-link w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-200 ${state.currentView===m.id?'active bg-bank-50 dark:bg-bank-900/30 text-bank-600 dark:text-blue-400':''}"><i data-lucide="${m.icon}" class="w-5 h-5"></i>${m.label}</button>`).join('')}
+                    <hr class="my-2 border-gray-200 dark:border-gray-700">
+                    <button onclick="App.logout()" class="sidebar-link w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-red-500"><i data-lucide="log-out" class="w-5 h-5"></i>Salir</button>
+                </nav>
+            </aside>`;
+        }
+
+        function renderTopbar() {
+            const s = getSettings();
+            return `
+            <header class="sticky top-0 z-40 bg-white/80 dark:bg-gray-800/80 backdrop-blur border-b border-gray-200 dark:border-gray-700 no-print">
+                <div class="flex items-center justify-between px-4 py-3">
+                    <button onclick="App.toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="menu" class="w-5 h-5 text-gray-700 dark:text-gray-200"></i></button>
+                    <h1 class="text-sm font-semibold text-gray-700 dark:text-gray-200 hidden sm:block">${s.bankName}</h1>
+                    <div class="flex items-center gap-2">
+                        <button onclick="App.toggleDark()" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="${s.darkMode?'sun':'moon'}" class="w-5 h-5 text-gray-600 dark:text-gray-300"></i></button>
+                    </div>
+                </div>
+            </header>`;
+        }
+
+        // Dashboard
+        function renderDashboard() {
+            const students = getStudents();
+            const active = students.filter(s=>s.status==='active');
+            const totalMoney = active.reduce((a,s)=>a+s.balance,0);
+            const totalSavings = active.reduce((a,s)=>a+s.savings,0);
+            const loans = getLoans().filter(l=>l.status==='active');
+            const investments = getInvestments().filter(i=>i.status==='active');
+            const goals = active.filter(s=>s.goalAmount>0);
+            const settings = getSettings();
+
+            const cards = [
+                {icon:'users',label:'Alumnos Activos',value:`${active.length} / ${settings.maxStudents}`,color:'bg-blue-500'},
+                {icon:'banknote',label:'Dinero Total',value:fmt(totalMoney),color:'bg-green-500'},
+                {icon:'piggy-bank',label:'Ahorro Total',value:fmt(totalSavings),color:'bg-purple-500'},
+                {icon:'trending-up',label:'Total Invertido',value:fmt(investments.reduce((a,i)=>a+i.amount,0)),color:'bg-orange-500'},
+                {icon:'credit-card',label:'Préstamos Activos',value:loans.length,color:'bg-red-500'},
+                {icon:'target',label:'Metas Activas',value:goals.length,color:'bg-teal-500'},
+            ];
+
+            // Simple chart data
+            const txns = getTransactions();
+            const deposits = txns.filter(t=>t.type==='deposit').reduce((a,t)=>a+t.amount,0);
+            const withdrawals = txns.filter(t=>['withdrawal','expense'].includes(t.type)).reduce((a,t)=>a+Math.abs(t.amount),0);
+            const bonuses = txns.filter(t=>['bonus','prize'].includes(t.type)).reduce((a,t)=>a+t.amount,0);
+            const maxChart = Math.max(deposits, withdrawals, bonuses, 1);
+
+            return `
+            <div class="p-4 md:p-6 fade-in">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Dashboard</h2>
+                    ${active.length===0?`<button onclick="App.loadDemo()" class="px-4 py-2 bg-gold-400 text-bank-800 font-semibold rounded-lg text-sm hover:bg-gold-500 transition-colors">Usar datos de demostración</button>`:''}
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+                    ${cards.map(c=>`
+                    <div class="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm border border-gray-100 dark:border-gray-700 flex items-center gap-4">
+                        <div class="${c.color} p-3 rounded-xl text-white"><i data-lucide="${c.icon}" class="w-6 h-6"></i></div>
+                        <div><p class="text-xs text-gray-500 dark:text-gray-400">${c.label}</p><p class="text-xl font-bold text-gray-900 dark:text-white">${c.value}</p></div>
+                    </div>`).join('')}
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-gray-700">
+                        <h3 class="font-semibold text-gray-900 dark:text-white mb-4">Resumen de Operaciones</h3>
+                        <div class="space-y-3">
+                            <div><div class="flex justify-between text-sm mb-1"><span class="text-gray-600 dark:text-gray-300">Depósitos</span><span class="font-medium text-green-600">${fmt(deposits)}</span></div><div class="h-3 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden"><div class="h-full bg-green-500 rounded-full progress-bar" style="width:${(deposits/maxChart*100).toFixed(0)}%"></div></div></div>
+                            <div><div class="flex justify-between text-sm mb-1"><span class="text-gray-600 dark:text-gray-300">Gastos/Retiros</span><span class="font-medium text-red-600">${fmt(withdrawals)}</span></div><div class="h-3 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden"><div class="h-full bg-red-500 rounded-full progress-bar" style="width:${(withdrawals/maxChart*100).toFixed(0)}%"></div></div></div>
+                            <div><div class="flex justify-between text-sm mb-1"><span class="text-gray-600 dark:text-gray-300">Bonificaciones</span><span class="font-medium text-purple-600">${fmt(bonuses)}</span></div><div class="h-3 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden"><div class="h-full bg-purple-500 rounded-full progress-bar" style="width:${(bonuses/maxChart*100).toFixed(0)}%"></div></div></div>
+                        </div>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-gray-700">
+                        <h3 class="font-semibold text-gray-900 dark:text-white mb-4">Últimos Movimientos</h3>
+                        ${txns.length===0?'<p class="text-gray-400 text-sm text-center py-8">Sin movimientos aún.</p>':`
+                        <div class="space-y-2 max-h-48 overflow-y-auto">
+                            ${txns.slice(-5).reverse().map(t=>{
+                                const st = students.find(s=>s.id===t.studentId);
+                                const isPositive = t.amount > 0;
+                                return `<div class="flex items-center justify-between py-2 border-b border-gray-50 dark:border-gray-700 last:border-0">
+                                    <div><p class="text-sm font-medium text-gray-800 dark:text-gray-200">${t.concept}</p><p class="text-xs text-gray-400">${st?st.name:''} · ${fmtDate(t.date)}</p></div>
+                                    <span class="text-sm font-bold ${isPositive?'text-green-600':'text-red-500'}">${isPositive?'+':''}${fmt(Math.abs(t.amount))}</span>
+                                </div>`;
+                            }).join('')}
+                        </div>`}
+                    </div>
+                </div>
+                ${active.length>0?`<div class="mt-4 flex gap-2"><button onclick="App.clearDemo()" class="px-3 py-1.5 text-xs bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded-lg hover:bg-gray-300">🧹 Eliminar datos de demostración</button></div>`:''}
+            </div>`;
+        }
+
+        // Students
+        function renderStudents() {
+            const students = getStudents();
+            const settings = getSettings();
+            return `
+            <div class="p-4 md:p-6 fade-in">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white">👥 Alumnos</h2>
+                    ${students.length < settings.maxStudents ? `<button onclick="App.showAddStudent()" class="px-4 py-2 bg-bank-600 text-white font-semibold rounded-lg text-sm hover:bg-bank-500 transition-colors flex items-center gap-2"><i data-lucide="plus" class="w-4 h-4"></i>Agregar Alumno</button>` : `<span class="text-sm text-red-500 font-medium">Límite alcanzado (${settings.maxStudents})</span>`}
+                </div>
+                <div id="add-student-form" class="hidden mb-6"></div>
+                ${students.length===0?`<div class="text-center py-16"><p class="text-gray-400 text-4xl mb-4">👥</p><p class="text-gray-500 dark:text-gray-400">No hay alumnos registrados.</p></div>`:`
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                    ${students.map(s=>`
+                    <div class="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm border border-gray-100 dark:border-gray-700 hover:shadow-md transition-shadow cursor-pointer" onclick="App.viewStudent('${s.id}')">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-10 h-10 rounded-full bg-bank-100 dark:bg-bank-900/30 flex items-center justify-center text-lg">${s.avatar||'👤'}</div>
+                            <div class="flex-1 min-w-0"><p class="font-semibold text-sm text-gray-900 dark:text-white truncate">${s.name}</p><p class="text-xs text-gray-400">${accountNum(s.accountIndex)}</p></div>
+                            <span class="w-2.5 h-2.5 rounded-full ${s.status==='active'?'bg-green-500':'bg-gray-300'}"></span>
+                        </div>
+                        <div class="flex justify-between text-sm"><span class="text-gray-500">Saldo</span><span class="font-bold text-gray-900 dark:text-white">${fmt(s.balance)}</span></div>
+                        ${s.goalAmount>0?`<div class="mt-2"><div class="flex justify-between text-xs mb-1"><span class="text-gray-400">Meta</span><span class="text-gray-400">${Math.min(100,Math.round(s.savings/s.goalAmount*100))}%</span></div><div class="h-1.5 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden"><div class="h-full bg-gold-400 rounded-full progress-bar" style="width:${Math.min(100,s.savings/s.goalAmount*100)}%"></div></div></div>`:''}
+                    </div>`).join('')}
+                </div>`}
+            </div>`;
+        }
+
+        function showAddStudent() {
+            const el = document.getElementById('add-student-form');
+            el.classList.toggle('hidden');
+            if(!el.classList.contains('hidden')) {
+                const students = getStudents();
+                const nextIdx = students.length > 0 ? Math.max(...students.map(s=>s.accountIndex)) + 1 : 1;
+                el.innerHTML = `
+                <div class="bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700 fade-in">
+                    <h3 class="font-semibold text-gray-900 dark:text-white mb-4">Nuevo Alumno</h3>
+                    <form onsubmit="App.addStudent(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div><label class="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Nombre completo*</label><input name="name" required class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white" placeholder="Ana López"></div>
+                        <div><label class="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Nombre corto</label><input name="shortName" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white" placeholder="Ana"></div>
+                        <div><label class="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Grupo</label><input name="group" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white" placeholder="6°A"></div>
+                        <div><label class="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Nivel</label><select name="level" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"><option>Principiante</option><option>Intermedio</option><option>Avanzado</option></select></div>
+                        <div><label class="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Saldo inicial</label><input name="balance" type="number" min="0" step="0.01" value="${getSettings().defaultBalance}" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"></div>
+                        <div><label class="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Meta de ahorro</label><input name="goal" type="number" min="0" step="0.01" value="1000" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"></div>
+                        <div class="sm:col-span-2 flex gap-2 justify-end">
+                            <button type="button" onclick="document.getElementById('add-student-form').classList.add('hidden')" class="px-4 py-2 rounded-lg bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-200 text-sm font-medium">Cancelar</button>
+                            <button type="submit" class="px-4 py-2 rounded-lg bg-bank-600 text-white text-sm font-medium hover:bg-bank-500">Guardar</button>
+                        </div>
+                    </form>
+                </div>`;
+            }
+        }
+
+        function addStudent(e) {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            const students = getStudents();
+            const settings = getSettings();
+            if(students.length >= settings.maxStudents) { toast('Límite de alumnos alcanzado.','error'); return; }
+            const nextIdx = students.length > 0 ? Math.max(...students.map(s=>s.accountIndex)) + 1 : 1;
+            const avatars = ['👧','👦','🧒','👧🏽','👦🏽','🧒🏻','👧🏿','👦🏿'];
+            const student = {
+                id: genId(), name: fd.get('name'), shortName: fd.get('shortName')||fd.get('name').split(' ')[0],
+                group: fd.get('group')||'6°A', level: fd.get('level')||'Principiante',
+                balance: parseFloat(fd.get('balance'))||0, savings: 0,
+                goalAmount: parseFloat(fd.get('goal'))||1000, status: 'active',
+                accountIndex: nextIdx, avatar: avatars[Math.floor(Math.random()*avatars.length)],
+                createdAt: new Date().toISOString()
+            };
+            students.push(student);
+            setStudents(students);
+            // Record initial deposit
+            if(student.balance > 0) {
+                const txns = getTransactions();
+                txns.push({id:genId(),studentId:student.id,type:'deposit',concept:'Saldo inicial',amount:student.balance,balance:student.balance,date:new Date().toISOString()});
+                setTransactions(txns);
+            }
+            toast('Alumno registrado exitosamente.');
+            render();
+        }
+
+        // Student Profile
+        function renderStudentProfile(studentId) {
+            const students = getStudents();
+            const s = students.find(st=>st.id===studentId);
+            if(!s) return '<p class="p-6 text-gray-500">Alumno no encontrado.</p>';
+            const txns = getTransactions().filter(t=>t.studentId===s.id).reverse();
+            const loans = getLoans().filter(l=>l.studentId===s.id);
+            const invs = getInvestments().filter(i=>i.studentId===s.id);
+            const totalIncome = txns.filter(t=>t.amount>0).reduce((a,t)=>a+t.amount,0);
+            const totalExpense = txns.filter(t=>t.amount<0).reduce((a,t)=>a+Math.abs(t.amount),0);
+            const totalDebt = loans.filter(l=>l.status==='active').reduce((a,l)=>a+(l.total-l.paid),0);
+            const totalInvested = invs.filter(i=>i.status==='active').reduce((a,i)=>a+i.amount,0);
+            const goalPct = s.goalAmount > 0 ? Math.min(100, Math.round(s.savings/s.goalAmount*100)) : 0;
+
+            return `
+            <div class="p-4 md:p-6 fade-in">
+                <button onclick="App.navigate('students')" class="flex items-center gap-2 text-sm text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 mb-4"><i data-lucide="arrow-left" class="w-4 h-4"></i>Volver a Alumnos</button>
+                <div class="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-100 dark:border-gray-700 mb-6">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-16 h-16 rounded-full bg-bank-100 dark:bg-bank-900/30 flex items-center justify-center text-3xl">${s.avatar}</div>
+                        <div><h2 class="text-xl font-bold text-gray-900 dark:text-white">${s.name}</h2><p class="text-sm text-gray-400">${accountNum(s.accountIndex)} · ${s.level}</p></div>
+                        ${state.userType==='teacher'?`<button onclick="App.deleteStudent('${s.id}')" class="ml-auto p-2 text-red-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg" title="Eliminar"><i data-lucide="trash-2" class="w-5 h-5"></i></button>`:''}
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+                        <div class="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-3"><p class="text-xs text-gray-400">Saldo</p><p class="text-lg font-bold text-gray-900 dark:text-white">${fmt(s.balance)}</p></div>
+                        <div class="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-3"><p class="text-xs text-gray-400">Ingresos</p><p class="text-lg font-bold text-green-600">${fmt(totalIncome)}</p></div>
+                        <div class="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-3"><p class="text-xs text-gray-400">Gastos</p><p class="text-lg font-bold text-red-500">${fmt(totalExpense)}</p></div>
+                        <div class="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-3"><p class="text-xs text-gray-400">Ahorro</p><p class="text-lg font-bold text-purple-600">${fmt(s.savings)}</p></div>
+                        <div class="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-3"><p class="text-xs text-gray-400">Inversión</p><p class="text-lg font-bold text-orange-500">${fmt(totalInvested)}</p></div>
+                        <div class="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-3"><p class="text-xs text-gray-400">Deuda</p><p class="text-lg font-bold text-red-600">${fmt(totalDebt)}</p></div>
+                        <div class="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-3 col-span-2"><p class="text-xs text-gray-400 mb-1">Meta: ${fmt(s.goalAmount)}</p><div class="flex items-center gap-2"><div class="flex-1 h-2 bg-gray-200 dark:bg-gray-600 rounded-full overflow-hidden"><div class="h-full bg-gold-400 rounded-full progress-bar" style="width:${goalPct}%"></div></div><span class="text-xs font-bold text-gray-700 dark:text-gray-200">${goalPct}%</span></div>${goalPct>=100?'<p class="text-xs text-green-600 font-bold mt-1">🏆 ¡META ALCANZADA!</p>':''}</div>
+                    </div>
+                </div>
+                <!-- Card -->
+                <div class="card-bank p-5 max-w-sm mb-6">
+                    <p class="text-xs opacity-70 mb-4">🏦 BANCO ESCOLAR VC</p>
+                    <p class="text-lg font-bold mb-1">${s.name}</p>
+                    <p class="text-sm opacity-80 mb-4">${accountNum(s.accountIndex)} · ${s.level}</p>
+                    <p class="text-2xl font-bold">${fmt(s.balance)}</p>
+                    <p class="text-[10px] opacity-50 mt-3">SIMULACIÓN EDUCATIVA — Sin valor financiero real</p>
+                </div>
+                <!-- History -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 overflow-hidden">
+                    <div class="p-4 border-b border-gray-100 dark:border-gray-700 flex items-center justify-between">
+                        <h3 class="font-semibold text-gray-900 dark:text-white">Historial</h3>
+                        <button onclick="App.printStatement('${s.id}')" class="text-xs text-bank-600 hover:underline">📄 Estado de cuenta</button>
+                    </div>
+                    ${txns.length===0?'<p class="p-6 text-center text-gray-400 text-sm">Sin movimientos.</p>':`
+                    <div class="overflow-x-auto"><table class="w-full text-sm"><thead><tr class="bg-gray-50 dark:bg-gray-700/50 text-gray-500 dark:text-gray-400 text-xs"><th class="px-4 py-2 text-left">Fecha</th><th class="px-4 py-2 text-left">Tipo</th><th class="px-4 py-2 text-left">Concepto</th><th class="px-4 py-2 text-right">Monto</th><th class="px-4 py-2 text-right">Saldo</th></tr></thead><tbody>
+                    ${txns.slice(0,20).map(t=>`<tr class="border-b border-gray-50 dark:border-gray-700/50"><td class="px-4 py-2 text-gray-600 dark:text-gray-300">${fmtDate(t.date)}</td><td class="px-4 py-2"><span class="px-2 py-0.5 rounded text-xs font-medium ${t.amount>=0?'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400':'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400'}">${t.type}</span></td><td class="px-4 py-2 text-gray-700 dark:text-gray-200">${t.concept}</td><td class="px-4 py-2 text-right font-medium ${t.amount>=0?'text-green-600':'text-red-500'}">${t.amount>=0?'+':''}${fmt(Math.abs(t.amount))}</td><td class="px-4 py-2 text-right text-gray-700 dark:text-gray-200">${fmt(t.balance)}</td></tr>`).join('')}
+                    </tbody></table></div>`}
+                </div>
+            </div>`;
+        }
+
+        // Operations
+        function renderOperations() {
+            const students = getStudents().filter(s=>s.status==='active');
+            const ops = [
+                {type:'deposit',icon:'➕',label:'Depósito',color:'bg-green-500'},
+                {type:'withdrawal',icon:'➖',label:'Retiro',color:'bg-red-500'},
+                {type:'bonus',icon:'⭐',label:'Bonificación',color:'bg-purple-500'},
+                {type:'prize',icon:'🎁',label:'Premio',color:'bg-gold-400'},
+                {type:'expense',icon:'🛒',label:'Gasto',color:'bg-orange-500'},
+            ];
+            return `
+            <div class="p-4 md:p-6 fade-in">
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">💰 Operaciones</h2>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-6">
+                    ${ops.map(o=>`<button onclick="App.showOpForm('${o.type}')" class="p-4 rounded-xl ${o.color} text-white font-semibold text-center hover:opacity-90 transition-opacity shadow-sm"><span class="text-2xl block mb-1">${o.icon}</span><span class="text-sm">${o.label}</span></button>`).join('')}
+                </div>
+                <div id="op-form" class="hidden"></div>
+            </div>`;
+        }
+
+        function showOpForm(type) {
+            const students = getStudents().filter(s=>s.status==='active');
+            const labels = {deposit:'Depósito',withdrawal:'Retiro',bonus:'Bonificación',prize:'Premio',expense:'Gasto'};
+            const concepts = {
+                deposit:['Pago por trabajo','Ahorro','Participación','Responsabilidad'],
+                withdrawal:['Retiro personal','Compra en tienda'],
+                bonus:['Participación','Responsabilidad','Trabajo colaborativo','Excelente trabajo','Mejora académica','Lectura','Ayuda a compañeros'],
+                prize:['Premio semanal','Concurso','Reto cumplido'],
+                expense:['Tienda escolar','Material','Multa','Otro']
+            };
+            const el = document.getElementById('op-form');
+            el.classList.remove('hidden');
+            el.innerHTML = `
+            <div class="bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700 fade-in max-w-lg">
+                <h3 class="font-semibold text-gray-900 dark:text-white mb-4">${labels[type]||type}</h3>
+                <form onsubmit="App.doOperation(event,'${type}')">
+                    <div class="space-y-4">
+                        <div><label class="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Alumno*</label><select name="studentId" required class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"><option value="">Seleccionar...</option>${students.map(s=>`<option value="${s.id}">${s.name} (${accountNum(s.accountIndex)}) - ${fmt(s.balance)}</option>`).join('')}</select></div>
+                        <div><label class="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Cantidad*</label><input name="amount" type="number" min="0.01" step="0.01" required class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white" placeholder="0.00"></div>
+                        <div><label class="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Concepto*</label><select name="concept" required class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white">${(concepts[type]||[]).map(c=>`<option>${c}</option>`).join('')}<option>Otro</option></select></div>
+                        <div class="flex gap-2 justify-end">
+                            <button type="button" onclick="document.getElementById('op-form').classList.add('hidden')" class="px-4 py-2 rounded-lg bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-200 text-sm font-medium">Cancelar</button>
+                            <button type="submit" class="px-4 py-2 rounded-lg bg-bank-600 text-white text-sm font-medium hover:bg-bank-500">Confirmar</button>
+                        </div>
+                    </div>
+                </form>
+            </div>`;
+        }
+
+        function doOperation(e, type) {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            const studentId = fd.get('studentId');
+            const amount = parseFloat(fd.get('amount'));
+            const concept = fd.get('concept');
+            if(!studentId || !amount || amount<=0) { toast('Datos inválidos.','error'); return; }
+
+            const students = getStudents();
+            const idx = students.findIndex(s=>s.id===studentId);
+            if(idx===-1) { toast('Alumno no encontrado.','error'); return; }
+
+            const isDebit = ['withdrawal','expense'].includes(type);
+            if(isDebit && students[idx].balance < amount) { toast('Saldo insuficiente.','warning'); return; }
+
+            if(isDebit) { students[idx].balance -= amount; }
+            else { students[idx].balance += amount; }
+
+            // Update savings for deposits/bonuses
+            if(['deposit','bonus','prize'].includes(type)) { students[idx].savings += amount; }
+
+            setStudents(students);
+            const txns = getTransactions();
+            txns.push({id:genId(),studentId,type,concept,amount:isDebit?-amount:amount,balance:students[idx].balance,date:new Date().toISOString()});
+            setTransactions(txns);
+
+            // Check goal
+            if(students[idx].goalAmount > 0 && students[idx].savings >= students[idx].goalAmount) {
+                toast(`🏆 ¡${students[idx].name} alcanzó su meta!`,'trophy');
+            }
+            toast(`${isDebit?'Retiro':'Depósito'} registrado.`);
+            document.getElementById('op-form').classList.add('hidden');
+            render();
+        }
+
+        // Transfers
+        function renderTransfers() {
+            const students = getStudents().filter(s=>s.status==='active');
+            const transfers = getTransfers().slice(-10).reverse();
+            return `
+            <div class="p-4 md:p-6 fade-in">
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">🔄 Transferencias</h2>
+                <div class="bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700 max-w-lg mb-6">
+                    <form onsubmit="App.doTransfer(event)">
+                        <div class="space-y-4">
+                            <div><label class="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Origen*</label><select name="from" required class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"><option value="">Seleccionar...</option>${students.map(s=>`<option value="${s.id}">${s.name} - ${fmt(s.balance)}</option>`).join('')}</select></div>
+                            <div><label class="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Destino*</label><select name="to" required class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"><option value="">Seleccionar...</option>${students.map(s=>`<option value="${s.id}">${s.name} - ${fmt(s.balance)}</option>`).join('')}</select></div>
+                            <div><label class="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Cantidad*</label><input name="amount" type="number" min="0.01" step="0.01" required class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"></div>
+                            <div><label class="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Concepto</label><input name="concept" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white" value="Transferencia"></div>
+                            <button type="submit" class="w-full py-2.5 bg-bank-600 text-white font-semibold rounded-lg hover:bg-bank-500">Transferir</button>
+                        </div>
+                    </form>
+                </div>
+                ${transfers.length>0?`<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 overflow-x-auto"><table class="w-full text-sm"><thead><tr class="bg-gray-50 dark:bg-gray-700/50 text-xs text-gray-500"><th class="px-4 py-2 text-left">Fecha</th><th class="px-4 py-2 text-left">De</th><th class="px-4 py-2 text-left">A</th><th class="px-4 py-2 text-right">Monto</th></tr></thead><tbody>${transfers.map(t=>{const ss=getStudents();const from=ss.find(s=>s.id===t.fromId);const to=ss.find(s=>s.id===t.toId);return`<tr class="border-b border-gray-50 dark:border-gray-700/50"><td class="px-4 py-2 text-gray-600 dark:text-gray-300">${fmtDate(t.date)}</td><td class="px-4 py-2">${from?from.name:''}</td><td class="px-4 py-2">${to?to.name:''}</td><td class="px-4 py-2 text-right font-medium">${fmt(t.amount)}</td></tr>`;}).join('')}</tbody></table></div>`:''}
+            </div>`;
+        }
+
+        function doTransfer(e) {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            const fromId = fd.get('from'), toId = fd.get('to'), amount = parseFloat(fd.get('amount')), concept = fd.get('concept')||'Transferencia';
+            if(fromId === toId) { toast('Origen y destino deben ser diferentes.','error'); return; }
+            if(!amount || amount <= 0) { toast('Cantidad inválida.','error'); return; }
+            const students = getStudents();
+            const fi = students.findIndex(s=>s.id===fromId);
+            const ti = students.findIndex(s=>s.id===toId);
+            if(fi===-1||ti===-1) { toast('Alumno no encontrado.','error'); return; }
+            if(students[fi].balance < amount) { toast('Saldo insuficiente.','warning'); return; }
+            students[fi].balance -= amount;
+            students[ti].balance += amount;
+            setStudents(students);
+            const txns = getTransactions();
+            txns.push({id:genId(),studentId:fromId,type:'transfer',concept:`Transferencia a ${students[ti].name}`,amount:-amount,balance:students[fi].balance,date:new Date().toISOString()});
+            txns.push({id:genId(),studentId:toId,type:'transfer',concept:`Transferencia de ${students[fi].name}`,amount:amount,balance:students[ti].balance,date:new Date().toISOString()});
+            setTransactions(txns);
+            const trs = getTransfers();
+            trs.push({id:genId(),fromId,toId,amount,concept,date:new Date().toISOString()});
+            setTransfers(trs);
+            toast('Transferencia realizada.');
+            render();
+        }
+
+        // Loans
+        function renderLoans() {
+            const students = getStudents().filter(s=>s.status==='active');
+            const loans = getLoans().reverse();
+            const settings = getSettings();
+            return `
+            <div class="p-4 md:p-6 fade-in">
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">💳 Préstamos</h2>
+                <div class="bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700 max-w-lg mb-6">
+                    <form onsubmit="App.createLoan(event)">
+                        <div class="space-y-4">
+                            <div><label class="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Alumno*</label><select name="studentId" required class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"><option value="">Seleccionar...</option>${students.map(s=>`<option value="${s.id}">${s.name}</option>`).join('')}</select></div>
+                            <div><label class="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Cantidad* (máx ${fmt(settings.maxLoan)})</label><input name="amount" type="number" min="1" max="${settings.maxLoan}" step="0.01" required class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"></div>
+                            <div><label class="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Interés %</label><input name="interest" type="number" min="0" max="100" value="${settings.loanInterest}" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"></div>
+                            <div><label class="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Fecha límite</label><input name="dueDate" type="date" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"></div>
+                            <button type="submit" class="w-full py-2.5 bg-bank-600 text-white font-semibold rounded-lg hover:bg-bank-500">Crear Préstamo</button>
+                        </div>
+                    </form>
+                </div>
+                ${loans.length>0?`<div class="space-y-3">${loans.map(l=>{const s=getStudents().find(st=>st.id===l.studentId);const remaining=l.total-l.paid;const statusColors={active:'bg-green-100 text-green-700',pending:'bg-yellow-100 text-yellow-700',paid:'bg-blue-100 text-blue-700',overdue:'bg-red-100 text-red-700'};return`<div class="bg-white dark:bg-gray-800 rounded-xl p-4 border border-gray-100 dark:border-gray-700 flex flex-col sm:flex-row sm:items-center gap-3"><div class="flex-1"><p class="font-semibold text-gray-900 dark:text-white">${s?s.name:'?'}</p><p class="text-xs text-gray-400">Capital: ${fmt(l.amount)} · Interés: ${l.interest}% · Total: ${fmt(l.total)}</p></div><div class="flex items-center gap-3"><span class="text-sm font-bold text-gray-700 dark:text-gray-200">Debe: ${fmt(remaining)}</span><span class="px-2 py-0.5 rounded text-xs font-medium ${statusColors[l.status]||''}">${l.status}</span>${l.status==='active'?`<button onclick="App.payLoan('${l.id}')" class="px-3 py-1 bg-green-500 text-white rounded-lg text-xs font-medium hover:bg-green-600">Pagar</button>`:''}</div></div>`;}).join('')}</div>`:'<p class="text-gray-400 text-center py-8">Sin préstamos registrados.</p>'}
+            </div>`;
+        }
+
+        function createLoan(e) {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            const studentId = fd.get('studentId'), amount = parseFloat(fd.get('amount')), interest = parseFloat(fd.get('interest'))||0;
+            const settings = getSettings();
+            if(amount > settings.maxLoan) { toast(`Máximo de préstamo: ${fmt(settings.maxLoan)}`,'error'); return; }
+            const intAmt = amount * interest / 100;
+            const total = amount + intAmt;
+            const loan = {id:genId(),studentId,amount,interest,total,paid:0,status:'active',date:new Date().toISOString(),dueDate:fd.get('dueDate')||''};
+            const loans = getLoans(); loans.push(loan); setLoans(loans);
+            // Credit the loan amount to student
+            const students = getStudents(); const idx = students.findIndex(s=>s.id===studentId);
+            if(idx!==-1) { students[idx].balance += amount; setStudents(students); }
+            const txns = getTransactions();
+            txns.push({id:genId(),studentId,type:'loan',concept:`Préstamo recibido`,amount:amount,balance:students[idx].balance,date:new Date().toISOString()});
+            setTransactions(txns);
+            toast('Préstamo creado.');
+            render();
+        }
+
+        function payLoan(loanId) {
+            const amtStr = prompt_internal('¿Cuánto desea pagar?');
+            if(!amtStr) return;
+            // Use a simple input approach via modal
+            showModal('Pago de Préstamo', `<input id="loan-pay-input" type="number" min="0.01" step="0.01" class="w-full px-3 py-2 border rounded-lg dark:bg-gray-700 dark:text-white dark:border-gray-600" placeholder="Cantidad a pagar">`, () => {
+                const amt = parseFloat(document.getElementById('loan-pay-input').value);
+                if(!amt || amt <= 0) { toast('Cantidad inválida.','error'); return; }
+                const loans = getLoans(); const li = loans.findIndex(l=>l.id===loanId);
+                if(li===-1) return;
+                const remaining = loans[li].total - loans[li].paid;
+                const pay = Math.min(amt, remaining);
+                const students = getStudents(); const si = students.findIndex(s=>s.id===loans[li].studentId);
+                if(si===-1) return;
+                if(students[si].balance < pay) { toast('Saldo insuficiente.','warning'); return; }
+                students[si].balance -= pay;
+                loans[li].paid += pay;
+                if(loans[li].paid >= loans[li].total) loans[li].status = 'paid';
+                setStudents(students); setLoans(loans);
+                const txns = getTransactions();
+                txns.push({id:genId(),studentId:loans[li].studentId,type:'loan_payment',concept:'Pago de préstamo',amount:-pay,balance:students[si].balance,date:new Date().toISOString()});
+                setTransactions(txns);
+                toast('Pago registrado.');
+                render();
+            }, 'Pagar');
+        }
+
+        // Investments
+        function renderInvestments() {
+            const students = getStudents().filter(s=>s.status==='active');
+            const investments = getInvestments().reverse();
+            const settings = getSettings();
+            return `
+            <div class="p-4 md:p-6 fade-in">
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">📈 Inversiones</h2>
+                <div class="bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700 max-w-lg mb-6">
+                    <form onsubmit="App.createInvestment(event)">
+                        <div class="space-y-4">
+                            <div><label class="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Alumno*</label><select name="studentId" required class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"><option value="">Seleccionar...</option>${students.map(s=>`<option value="${s.id}">${s.name} - ${fmt(s.balance)}</option>`).join('')}</select></div>
+                            <div><label class="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Cantidad*</label><input name="amount" type="number" min="1" step="0.01" required class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"></div>
+                            <div><label class="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Rendimiento %</label><input name="yield" type="number" min="0" max="100" value="${settings.investmentYield}" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"></div>
+                            <div><label class="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Fecha vencimiento</label><input name="endDate" type="date" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"></div>
+                            <button type="submit" class="w-full py-2.5 bg-bank-600 text-white font-semibold rounded-lg hover:bg-bank-500">Crear Inversión</button>
+                        </div>
+                    </form>
+                </div>
+                ${investments.length>0?`<div class="space-y-3">${investments.map(inv=>{const s=getStudents().find(st=>st.id===inv.studentId);const yieldAmt=inv.amount*inv.yieldPct/100;return`<div class="bg-white dark:bg-gray-800 rounded-xl p-4 border border-gray-100 dark:border-gray-700 flex flex-col sm:flex-row sm:items-center gap-3"><div class="flex-1"><p class="font-semibold text-gray-900 dark:text-white">${s?s.name:'?'}</p><p class="text-xs text-gray-400">Capital: ${fmt(inv.amount)} · Rendimiento: ${inv.yieldPct}% (${fmt(yieldAmt)}) · Total: ${fmt(inv.amount+yieldAmt)}</p></div><div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded text-xs font-medium ${inv.status==='active'?'bg-green-100 text-green-700':'bg-blue-100 text-blue-700'}">${inv.status}</span>${inv.status==='active'?`<button onclick="App.collectInvestment('${inv.id}')" class="px-3 py-1 bg-orange-500 text-white rounded-lg text-xs font-medium hover:bg-orange-600">Cobrar</button>`:''}</div></div>`;}).join('')}</div>`:'<p class="text-gray-400 text-center py-8">Sin inversiones registradas.</p>'}
+            </div>`;
+        }
+
+        function createInvestment(e) {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            const studentId = fd.get('studentId'), amount = parseFloat(fd.get('amount')), yieldPct = parseFloat(fd.get('yield'))||0;
+            const students = getStudents(); const idx = students.findIndex(s=>s.id===studentId);
+            if(idx===-1) return;
+            if(students[idx].balance < amount) { toast('Saldo insuficiente para invertir.','warning'); return; }
+            students[idx].balance -= amount;
+            setStudents(students);
+            const inv = {id:genId(),studentId,amount,yieldPct,status:'active',startDate:new Date().toISOString(),endDate:fd.get('endDate')||''};
+            const invs = getInvestments(); invs.push(inv); setInvestments(invs);
+            const txns = getTransactions();
+            txns.push({id:genId(),studentId,type:'investment',concept:'Inversión realizada',amount:-amount,balance:students[idx].balance,date:new Date().toISOString()});
+            setTransactions(txns);
+            toast('Inversión creada.');
+            render();
+        }
+
+        function collectInvestment(invId) {
+            const invs = getInvestments(); const ii = invs.findIndex(i=>i.id===invId);
+            if(ii===-1) return;
+            const inv = invs[ii];
+            const yieldAmt = inv.amount * inv.yieldPct / 100;
+            const total = inv.amount + yieldAmt;
+            inv.status = 'collected';
+            setInvestments(invs);
+            const students = getStudents(); const si = students.findIndex(s=>s.id===inv.studentId);
+            if(si!==-1) { students[si].balance += total; setStudents(students); }
+            const txns = getTransactions();
+            txns.push({id:genId(),studentId:inv.studentId,type:'investment_return',concept:`Retorno de inversión (+${inv.yieldPct}%)`,amount:total,balance:students[si].balance,date:new Date().toISOString()});
+            setTransactions(txns);
+            toast(`Inversión cobrada: ${fmt(total)}`);
+            render();
+        }
+
+        // Goals
+        function renderGoals() {
+            const students = getStudents().filter(s=>s.status==='active'&&s.goalAmount>0);
+            return `
+            <div class="p-4 md:p-6 fade-in">
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">🎯 Metas de Ahorro</h2>
+                ${students.length===0?'<p class="text-gray-400 text-center py-8">No hay metas configuradas.</p>':`
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    ${students.map(s=>{const pct=Math.min(100,Math.round(s.savings/s.goalAmount*100));return`
+                    <div class="bg-white dark:bg-gray-800 rounded-xl p-4 border border-gray-100 dark:border-gray-700">
+                        <div class="flex items-center gap-3 mb-3"><span class="text-2xl">${s.avatar}</span><div><p class="font-semibold text-sm text-gray-900 dark:text-white">${s.name}</p><p class="text-xs text-gray-400">${accountNum(s.accountIndex)}</p></div></div>
+                        <p class="text-sm text-gray-600 dark:text-gray-300 mb-2">${fmt(s.savings)} / ${fmt(s.goalAmount)}</p>
+                        <div class="h-3 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden mb-1"><div class="h-full ${pct>=100?'bg-green-500':'bg-gold-400'} rounded-full progress-bar" style="width:${pct}%"></div></div>
+                        <p class="text-xs font-bold ${pct>=100?'text-green-600':'text-gray-500'}">${pct>=100?'🏆 ¡META ALCANZADA!':pct+'%'}</p>
+                    </div>`;}).join('')}
+                </div>`}
+            </div>`;
+        }
+
+        // Receipts
+        function renderReceipts() {
+            const txns = getTransactions().slice(-20).reverse();
+            return `
+            <div class="p-4 md:p-6 fade-in">
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">🧾 Comprobantes</h2>
+                <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">Selecciona un movimiento para generar su comprobante.</p>
+                ${txns.length===0?'<p class="text-gray-400 text-center py-8">Sin movimientos.</p>':`
+                <div class="space-y-2">${txns.map(t=>{const s=getStudents().find(st=>st.id===t.studentId);return`<button onclick="App.showReceipt('${t.id}')" class="w-full text-left bg-white dark:bg-gray-800 rounded-lg p-3 border border-gray-100 dark:border-gray-700 hover:border-bank-300 transition-colors flex items-center justify-between"><div><p class="text-sm font-medium text-gray-800 dark:text-gray-200">${t.concept}</p><p class="text-xs text-gray-400">${s?s.name:''} · ${fmtDate(t.date)}</p></div><span class="text-sm font-bold ${t.amount>=0?'text-green-600':'text-red-500'}">${t.amount>=0?'+':''}${fmt(Math.abs(t.amount))}</span></button>`;}).join('')}</div>`}
+            </div>`;
+        }
+
+        function showReceipt(txnId) {
+            const txn = getTransactions().find(t=>t.id===txnId);
+            if(!txn) return;
+            const s = getStudents().find(st=>st.id===txn.studentId);
+            const mc = document.getElementById('modal-container');
+            mc.innerHTML = `
+            <div class="modal-backdrop fixed inset-0 bg-black/50 z-[9000] flex items-center justify-center p-4">
+                <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl max-w-sm w-full p-6 fade-in">
+                    <div class="text-center border-b pb-4 mb-4 dark:border-gray-700">
+                        <p class="text-lg font-bold text-bank-600">🏦 BANCO ESCOLAR VC</p>
+                        <p class="text-xs text-gray-400">COMPROBANTE</p>
+                    </div>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between"><span class="text-gray-500">Número:</span><span class="font-medium text-gray-900 dark:text-white">${txn.id.slice(0,10).toUpperCase()}</span></div>
+                        <div class="flex justify-between"><span class="text-gray-500">Fecha:</span><span class="text-gray-900 dark:text-white">${fmtDate(txn.date)}</span></div>
+                        <div class="flex justify-between"><span class="text-gray-500">Alumno:</span><span class="text-gray-900 dark:text-white">${s?s.name:''}</span></div>
+                        <div class="flex justify-between"><span class="text-gray-500">Cuenta:</span><span class="text-gray-900 dark:text-white">${s?accountNum(s.accountIndex):''}</span></div>
+                        <div class="flex justify-between"><span class="text-gray-500">Operación:</span><span class="font-medium text-gray-900 dark:text-white uppercase">${txn.type}</span></div>
+                        <div class="flex justify-between"><span class="text-gray-500">Cantidad:</span><span class="font-bold text-lg ${txn.amount>=0?'text-green-600':'text-red-500'}">${txn.amount>=0?'+':''}${fmt(Math.abs(txn.amount))}</span></div>
+                        <div class="flex justify-between"><span class="text-gray-500">Saldo:</span><span class="font-medium text-gray-900 dark:text-white">${fmt(txn.balance)}</span></div>
+                    </div>
+                    <p class="text-[10px] text-center text-gray-400 mt-4 pt-3 border-t dark:border-gray-700">SIMULACIÓN EDUCATIVA — Sin valor financiero real</p>
+                    <div class="flex gap-2 mt-4">
+                        <button onclick="window.print()" class="flex-1 py-2 bg-bank-600 text-white rounded-lg text-sm font-medium hover:bg-bank-500">🖨️ Imprimir</button>
+                        <button onclick="document.getElementById('modal-container').innerHTML=''" class="flex-1 py-2 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-200 rounded-lg text-sm font-medium">Cerrar</button>
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        // Reports
+        function renderReports() {
+            const students = getStudents().filter(s=>s.status==='active');
+            const txns = getTransactions();
+            const topSavers = [...students].sort((a,b)=>b.savings-a.savings).slice(0,5);
+            const settings = getSettings();
+            return `
+            <div class="p-4 md:p-6 fade-in">
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">📊 Reportes</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-100 dark:border-gray-700">
+                        <h3 class="font-semibold text-gray-900 dark:text-white mb-3">Resumen General</h3>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between"><span class="text-gray-500">Dinero total:</span><span class="font-bold">${fmt(students.reduce((a,s)=>a+s.balance,0))}</span></div>
+                            <div class="flex justify-between"><span class="text-gray-500">Ahorro total:</span><span class="font-bold">${fmt(students.reduce((a,s)=>a+s.savings,0))}</span></div>
+                            <div class="flex justify-between"><span class="text-gray-500">Total movimientos:</span><span class="font-bold">${txns.length}</span></div>
+                            <div class="flex justify-between"><span class="text-gray-500">Préstamos activos:</span><span class="font-bold">${getLoans().filter(l=>l.status==='active').length}</span></div>
+                            <div class="flex justify-between"><span class="text-gray-500">Inversiones activas:</span><span class="font-bold">${getInvestments().filter(i=>i.status==='active').length}</span></div>
+                        </div>
+                    </div>
+                    ${settings.showRankings?`<div class="bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-100 dark:border-gray-700">
+                        <h3 class="font-semibold text-gray-900 dark:text-white mb-3">🏆 Mayor Ahorro</h3>
+                        ${topSavers.length===0?'<p class="text-gray-400 text-sm">Sin datos.</p>':`<div class="space-y-2">${topSavers.map((s,i)=>`<div class="flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-gold-400/20 text-gold-600 flex items-center justify-center text-xs font-bold">${i+1}</span><span class="flex-1 text-sm text-gray-700 dark:text-gray-200">${s.name}</span><span class="text-sm font-bold text-gray-900 dark:text-white">${fmt(s.savings)}</span></div>`).join('')}</div>`}
+                    </div>`:''}
+                </div>
+            </div>`;
+        }
+
+        // Cards
+        function renderCards() {
+            const students = getStudents().filter(s=>s.status==='active');
+            return `
+            <div class="p-4 md:p-6 fade-in">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white">🪪 Tarjetas</h2>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="App.generateAllQRs()" class="px-4 py-2 bg-gold-400 text-bank-800 font-semibold rounded-lg text-sm hover:bg-gold-500">📱 GENERAR QR DE TODOS</button>
+                        <button onclick="App.printAllQRs()" class="px-4 py-2 bg-bank-600 text-white font-semibold rounded-lg text-sm hover:bg-bank-500">🖨️ IMPRIMIR TODOS LOS QR</button>
+                        <button onclick="window.print()" class="px-4 py-2 bg-bank-600 text-white font-semibold rounded-lg text-sm hover:bg-bank-500">🖨️ Imprimir Tarjetas</button>
+                    </div>
+                </div>
+                ${students.length===0?'<p class="text-gray-400 text-center py-8">No hay alumnos registrados.</p>':`
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 print-only-grid">
+                    ${students.map(s=>`
+                    <div class="card-bank p-4 aspect-[1.6/1] flex flex-col justify-between">
+                        <div class="flex items-start justify-between"><p class="text-xs opacity-70">🏦 BANCO ESCOLAR VC</p><div id="card-qr-${s.id}" class="bg-white rounded p-1 w-16 h-16 shrink-0" aria-label="Código QR de ${s.name}"></div></div>
+                        <div><p class="font-bold text-base">${s.name}</p><p class="text-sm opacity-80">${accountNum(s.accountIndex)} · ${s.level||'Principiante'}</p></div>
+                        <div class="flex justify-between items-end"><p class="text-lg font-bold">${fmt(s.balance)}</p><button onclick="event.stopPropagation(); App.showQR('${s.id}')" class="px-2 py-1 bg-white text-bank-700 rounded text-xs font-bold">📱 VER QR</button></div>
+                    </div>`).join('')}
+                </div>`}
+            </div>`;
+        }
+
+        // QR generator: payload contains only the stable account and internal student id.
+        function qrPayload(s) { return `${window.location.origin}${window.location.pathname}#student=${encodeURIComponent(s.id)}`; }
+        function qrSafeName(s) { return (s.name||'Alumno').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,''); }
+        function makeQR(host,s,size=180) { host.innerHTML=''; return new QRCode(host,{text:qrPayload(s),width:size,height:size,colorDark:'#0f172a',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M}); }
+        function showQR(id) {
+            const s=getStudents().find(x=>x.id===id); if(!s||typeof QRCode==='undefined') return;
+            const mc=document.getElementById('modal-container');
+            mc.innerHTML=`<div class="modal-backdrop fixed inset-0 bg-black/50 z-[9000] flex items-center justify-center p-4"><div class="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl max-w-md w-full p-6 text-center fade-in"><h3 class="text-lg font-bold text-bank-600">🏦 BANCO ESCOLAR VC</h3><div id="single-qr" class="my-5 flex justify-center"></div><p class="font-bold text-gray-900 dark:text-white">${s.name}</p><p class="text-gray-500">${accountNum(s.accountIndex)}</p><p class="text-[10px] text-gray-400 mt-3">SIMULACIÓN EDUCATIVA</p><div class="flex gap-2 mt-5"><button onclick="App.downloadQR('${s.id}')" class="flex-1 py-2 bg-green-600 text-white rounded-lg text-sm font-medium">📥 DESCARGAR QR</button><button onclick="App.printQR('${s.id}')" class="flex-1 py-2 bg-bank-600 text-white rounded-lg text-sm font-medium">🖨️ IMPRIMIR QR</button></div><button onclick="document.getElementById('modal-container').innerHTML=''" class="w-full mt-2 py-2 bg-gray-200 dark:bg-gray-700 rounded-lg text-sm">✕ CERRAR</button></div></div>`;
+            makeQR(document.getElementById('single-qr'),s,220);
+        }
+        function downloadQR(id) { const s=getStudents().find(x=>x.id===id), host=document.createElement('div'); if(!s)return; makeQR(host,s,500); setTimeout(()=>{const img=host.querySelector('img')||host.querySelector('canvas'); const a=document.createElement('a'); a.href=img.toDataURL?img.toDataURL('image/png'):img.src; a.download=`QR-${accountNum(s.accountIndex)}-${qrSafeName(s)}.png`; a.click();},100); }
+        function printQR(id) { const s=getStudents().find(x=>x.id===id); if(!s)return; showQR(id); setTimeout(()=>window.print(),200); }
+        function generateAllQRs() { const students=getStudents().filter(s=>s.status==='active'); const host=document.getElementById('modal-container'); host.innerHTML=`<div class="modal-backdrop fixed inset-0 bg-black/50 z-[9000] flex items-center justify-center p-4"><div class="bg-white dark:bg-gray-800 rounded-2xl max-w-4xl w-full max-h-[90%] overflow-auto p-6"><h3 class="text-lg font-bold mb-4">📱 QR de todos los alumnos</h3><div id="all-qr-grid" class="qr-grid"></div><button onclick="document.getElementById('modal-container').innerHTML=''" class="mt-4 w-full py-2 bg-gray-200 dark:bg-gray-700 rounded-lg">✕ CERRAR</button></div></div>`; const grid=document.getElementById('all-qr-grid'); students.forEach(s=>{const card=document.createElement('div');card.className='qr-card border rounded-xl p-3 text-center';card.innerHTML=`<div class="qr-host"></div><p class="font-semibold mt-2">${s.name}</p><p class="text-sm text-gray-500">${accountNum(s.accountIndex)}</p><p class="text-[10px] text-gray-400">SIMULACIÓN EDUCATIVA</p>`;grid.appendChild(card);makeQR(card.querySelector('.qr-host'),s,150);}); }
+        function printAllQRs() { generateAllQRs(); setTimeout(()=>window.print(),300); }
+
+        // Settings
+        function renderSettings() {
+            const s = getSettings();
+            return `
+            <div class="p-4 md:p-6 fade-in">
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">⚙️ Configuración</h2>
+                <div class="max-w-lg space-y-6">
+                    <div class="bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
+                        <h3 class="font-semibold text-gray-900 dark:text-white mb-4">General</h3>
+                        <form onsubmit="App.saveSettings(event)" class="space-y-3">
+                            <div><label class="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Nombre del banco</label><input name="bankName" value="${s.bankName}" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"></div>
+                            <div><label class="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Saldo inicial</label><input name="defaultBalance" type="number" value="${s.defaultBalance}" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"></div>
+                            <div><label class="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Interés préstamos %</label><input name="loanInterest" type="number" value="${s.loanInterest}" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"></div>
+                            <div><label class="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Rendimiento inversiones %</label><input name="investmentYield" type="number" value="${s.investmentYield}" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"></div>
+                            <div><label class="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Límite préstamo</label><input name="maxLoan" type="number" value="${s.maxLoan}" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"></div>
+                            <div class="flex items-center gap-3"><input type="checkbox" name="showRankings" id="showRankings" ${s.showRankings?'checked':''}><label for="showRankings" class="text-sm text-gray-700 dark:text-gray-200">Mostrar rankings</label></div>
+                            <div class="flex items-center gap-3"><input type="checkbox" name="darkMode" id="darkModeChk" ${s.darkMode?'checked':''}><label for="darkModeChk" class="text-sm text-gray-700 dark:text-gray-200">Modo oscuro</label></div>
+                            <button type="submit" class="w-full py-2.5 bg-bank-600 text-white font-semibold rounded-lg hover:bg-bank-500">Guardar Configuración</button>
+                        </form>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
+                        <h3 class="font-semibold text-gray-900 dark:text-white mb-4">Datos</h3>
+                        <div class="space-y-3">
+                            <button onclick="App.exportData()" class="w-full py-2.5 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-500 text-sm">💾 Exportar Datos (JSON)</button>
+                            <label class="block w-full py-2.5 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-500 text-sm text-center cursor-pointer">📂 Importar Datos<input type="file" accept=".json" onchange="App.importData(event)" class="hidden"></label>
+                            <button onclick="App.resetSystem()" class="w-full py-2.5 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-500 text-sm">⚠️ Restablecer Sistema</button>
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        function saveSettings(e) {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            const s = getSettings();
+            s.bankName = fd.get('bankName') || s.bankName;
+            s.defaultBalance = parseFloat(fd.get('defaultBalance')) || 0;
+            s.loanInterest = parseFloat(fd.get('loanInterest')) || 0;
+            s.investmentYield = parseFloat(fd.get('investmentYield')) || 0;
+            s.maxLoan = parseFloat(fd.get('maxLoan')) || 1000;
+            s.showRankings = fd.has('showRankings');
+            s.darkMode = fd.has('darkMode');
+            setSettings(s);
+            applyDarkMode();
+            toast('Configuración guardada.');
+            render();
+        }
+
+        function exportData() {
+            const data = { students:getStudents(), transactions:getTransactions(), loans:getLoans(), investments:getInvestments(), transfers:getTransfers(), settings:getSettings() };
+            const blob = new Blob([JSON.stringify(data,null,2)], {type:'application/json'});
+            const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+            a.download = 'banco-escolar-vc-respaldo.json'; a.click();
+            toast('Datos exportados.');
+        }
+
+        function importData(e) {
+            const file = e.target.files[0]; if(!file) return;
+            showModal('Importar Datos', '¿Estás segura? Esto reemplazará todos los datos actuales.', () => {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    try {
+                        const data = JSON.parse(ev.target.result);
+                        if(data.students) setStudents(data.students);
+                        if(data.transactions) setTransactions(data.transactions);
+                        if(data.loans) setLoans(data.loans);
+                        if(data.investments) setInvestments(data.investments);
+                        if(data.transfers) setTransfers(data.transfers);
+                        if(data.settings) { setSettings(data.settings); applyDarkMode(); }
+                        toast('Datos importados exitosamente.');
+                        render();
+                    } catch { toast('Error al importar archivo.','error'); }
+                };
+                reader.readAsText(file);
+            }, 'Importar');
+        }
+
+        function resetSystem() {
+            showModal('⚠️ Restablecer Sistema', 'Esta acción eliminará todos los alumnos y movimientos. ¿Estás segura?', () => {
+                localStorage.removeItem('bvc_students');
+                localStorage.removeItem('bvc_transactions');
+                localStorage.removeItem('bvc_loans');
+                localStorage.removeItem('bvc_investments');
+                localStorage.removeItem('bvc_transfers');
+                toast('Sistema restablecido.');
+                render();
+            }, 'Restablecer');
+        }
+
+        // Help
+        function renderHelp() {
+            const faqs = [
+                ['¿Qué es BANCO ESCOLAR VC?','Es una simulación educativa que permite administrar una economía ficticia en el salón de clases. Todo el dinero es ficticio.'],
+                ['¿Cómo agregar alumnos?','Ve a la sección Alumnos y presiona "+ Agregar Alumno". Completa el formulario con nombre y datos.'],
+                ['¿Cómo depositar?','En Operaciones, selecciona Depósito, elige al alumno, la cantidad y el concepto.'],
+                ['¿Cómo retirar?','En Operaciones, selecciona Retiro. No se puede retirar más del saldo disponible.'],
+                ['¿Cómo crear préstamos?','En Préstamos, selecciona al alumno, cantidad e interés. El sistema calcula el total automáticamente.'],
+                ['¿Cómo invertir?','En Inversiones, selecciona al alumno y la cantidad. El rendimiento se calcula según el porcentaje configurado.'],
+                ['¿Cómo crear metas?','Al agregar un alumno se define su meta de ahorro. El progreso se actualiza con cada depósito/bonificación.'],
+                ['¿Cómo hacer respaldos?','En Configuración > Datos, presiona "Exportar Datos" para descargar un archivo JSON con toda la información.'],
+                ['¿Cómo imprimir tarjetas?','En la sección Tarjetas, presiona "Imprimir Tarjetas" para abrir la vista de impresión del navegador.'],
+            ];
+            return `
+            <div class="p-4 md:p-6 fade-in">
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">📚 Ayuda</h2>
+                <div class="max-w-2xl space-y-3">
+                    ${faqs.map(([q,a])=>`<details class="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 p-4 group"><summary class="font-medium text-gray-900 dark:text-white cursor-pointer">${q}</summary><p class="mt-2 text-sm text-gray-600 dark:text-gray-300">${a}</p></details>`).join('')}
+                </div>
+            </div>`;
+        }
+
+        // Student view (read-only)
+        function renderStudentView() {
+            const s = getStudents().find(st=>st.id===state.currentStudentId);
+            if(!s) return '<p class="p-6">Error.</p>';
+            return renderStudentProfile(s.id);
+        }
+
+        // Demo data
+        function loadDemo() {
+            const avatars = ['👧','👦','👧🏽','👦🏽','🧒'];
+            const names = ['Ana López','Bruno García','Camila Torres','Diego Martínez','Sofía Ramírez'];
+            const students = names.map((name,i) => ({
+                id: genId(), name, shortName: name.split(' ')[0], group:'6°A', level:'Principiante',
+                balance: 500 + i*100, savings: 200 + i*50, goalAmount: 1000, status:'active',
+                accountIndex: i+1, avatar: avatars[i], createdAt: new Date().toISOString()
+            }));
+            setStudents(students);
+            // Create sample transactions
+            const txns = [];
+            students.forEach(s => {
+                txns.push({id:genId(),studentId:s.id,type:'deposit',concept:'Saldo inicial',amount:300,balance:300,date:new Date(Date.now()-86400000*5).toISOString()});
+                txns.push({id:genId(),studentId:s.id,type:'bonus',concept:'Participación',amount:100,balance:400,date:new Date(Date.now()-86400000*3).toISOString()});
+                txns.push({id:genId(),studentId:s.id,type:'deposit',concept:'Ahorro semanal',amount:s.balance-400,balance:s.balance,date:new Date(Date.now()-86400000).toISOString()});
+            });
+            setTransactions(txns);
+            toast('Datos de demostración cargados.');
+            render();
+        }
+
+        function clearDemo() {
+            showModal('Eliminar datos', '¿Eliminar todos los datos de demostración?', () => {
+                localStorage.removeItem('bvc_students');
+                localStorage.removeItem('bvc_transactions');
+                localStorage.removeItem('bvc_loans');
+                localStorage.removeItem('bvc_investments');
+                localStorage.removeItem('bvc_transfers');
+                toast('Datos eliminados.');
+                render();
+            }, 'Eliminar');
+        }
+
+        function deleteStudent(id) {
+            showModal('Eliminar alumno', '¿Estás segura de eliminar este alumno y todos sus movimientos?', () => {
+                setStudents(getStudents().filter(s=>s.id!==id));
+                setTransactions(getTransactions().filter(t=>t.studentId!==id));
+                setLoans(getLoans().filter(l=>l.studentId!==id));
+                setInvestments(getInvestments().filter(i=>i.studentId!==id));
+                toast('Alumno eliminado.');
+                navigate('students');
+            }, 'Eliminar');
+        }
+
+        function printStatement(studentId) {
+            const s = getStudents().find(st=>st.id===studentId);
+            if(!s) return;
+            const txns = getTransactions().filter(t=>t.studentId===s.id).reverse();
+            const w = window.open('','_blank');
+            w.document.write(`<html><head><title>Estado de Cuenta - ${s.name}</title><style>body{font-family:sans-serif;padding:2rem;max-width:700px;margin:auto}table{width:100%;border-collapse:collapse;margin-top:1rem}th,td{border:1px solid #ddd;padding:6px 10px;text-align:left;font-size:12px}th{background:#f5f5f5}.header{text-align:center;margin-bottom:2rem}h1{font-size:18px}p{margin:4px 0;font-size:13px}</style></head><body><div class="header"><h1>🏦 BANCO ESCOLAR VC</h1><p>ESTADO DE CUENTA</p></div><p><b>Alumno:</b> ${s.name}</p><p><b>Cuenta:</b> ${accountNum(s.accountIndex)}</p><p><b>Saldo actual:</b> ${fmt(s.balance)}</p><p><b>Ahorro:</b> ${fmt(s.savings)}</p><table><thead><tr><th>Fecha</th><th>Tipo</th><th>Concepto</th><th>Monto</th><th>Saldo</th></tr></thead><tbody>${txns.map(t=>`<tr><td>${fmtDate(t.date)}</td><td>${t.type}</td><td>${t.concept}</td><td>${t.amount>=0?'+':''}${fmt(Math.abs(t.amount))}</td><td>${fmt(t.balance)}</td></tr>`).join('')}</tbody></table><p style="text-align:center;margin-top:2rem;font-size:10px;color:#999">SIMULACIÓN EDUCATIVA — Sin valor financiero real</p></body></html>`);
+            w.document.close();
+            w.print();
+        }
+
+        // Navigation
+        function navigate(view) {
+            state.currentView = view;
+            state.sidebarOpen = false;
+            render();
+        }
+
+        function login(type) {
+            if(type === 'teacher') { state.userType = 'teacher'; state.currentView = 'dashboard'; }
+            else { state.currentView = 'studentLogin'; }
+            render();
+        }
+
+        function studentEnter() {
+            const sel = document.getElementById('student-select');
+            if(!sel || !sel.value) { toast('Selecciona tu nombre.','warning'); return; }
+            state.userType = 'student';
+            state.currentStudentId = sel.value;
+            state.currentView = 'studentView';
+            render();
+        }
+
+        function logout() { state.userType = null; state.currentView = 'login'; state.currentStudentId = null; render(); }
+        function toggleSidebar() { state.sidebarOpen = !state.sidebarOpen; render(); }
+        function toggleDark() { const s = getSettings(); s.darkMode = !s.darkMode; setSettings(s); applyDarkMode(); render(); }
+        function viewStudent(id) { state.currentView = 'studentProfile'; state.currentStudentId = id; render(); }
+
+        // Main render
+        function render() {
+            const app = document.getElementById('app');
+            let html = '';
+
+            if(state.currentView === 'login') { html = renderLogin(); }
+            else if(state.currentView === 'studentLogin') { html = renderStudentLogin(); }
+            else if(state.userType === 'student') { html = `<div class="no-print">${renderTopbar()}</div><main class="lg:pl-0">${renderStudentView()}</main>`; }
+            else {
+                // Teacher views
+                let content = '';
+                switch(state.currentView) {
+                    case 'dashboard': content = renderDashboard(); break;
+                    case 'students': content = renderStudents(); break;
+                    case 'studentProfile': content = renderStudentProfile(state.currentStudentId); break;
+                    case 'operations': content = renderOperations(); break;
+                    case 'transfers': content = renderTransfers(); break;
+                    case 'loans': content = renderLoans(); break;
+                    case 'investments': content = renderInvestments(); break;
+                    case 'goals': content = renderGoals(); break;
+                    case 'receipts': content = renderReceipts(); break;
+                    case 'reports': content = renderReports(); break;
+                    case 'cards': content = renderCards(); break;
+                    case 'settings': content = renderSettings(); break;
+                    case 'help': content = renderHelp(); break;
+                    default: content = renderDashboard();
+                }
+                html = `${renderSidebar()}<div class="lg:pl-64 min-h-screen">${renderTopbar()}<main>${content}</main></div>`;
+                // Overlay for mobile sidebar
+                if(state.sidebarOpen) html += `<div onclick="App.toggleSidebar()" class="fixed inset-0 bg-black/30 z-40 lg:hidden no-print"></div>`;
+            }
+            app.innerHTML = html;
+            if(typeof lucide !== 'undefined') lucide.createIcons();
+            if(state.currentView === 'cards') {
+                getStudents().filter(s=>s.status==='active').forEach(s => {
+                    const host = document.getElementById(`card-qr-${s.id}`);
+                    if(host) makeQR(host, s, 140);
+                });
+            }
+        }
+
+        // Init
+        function init() {
+            applyDarkMode();
+            const match = window.location.hash.match(/^#student=([^&]+)/);
+            if(match) {
+                const studentId = decodeURIComponent(match[1]);
+                if(getStudents().some(s => s.id === studentId)) {
+                    state.userType = 'teacher';
+                    state.currentStudentId = studentId;
+                    state.currentView = 'studentProfile';
+                }
+            }
+            render();
+        }
+
+        return { init, navigate, login, studentEnter, logout, toggleSidebar, toggleDark, viewStudent, showAddStudent, addStudent, showOpForm, doOperation, doTransfer, createLoan, payLoan, createInvestment, collectInvestment, saveSettings, exportData, importData, resetSystem, loadDemo, clearDemo, deleteStudent, showReceipt, printStatement, showQR, downloadQR, printQR, generateAllQRs, printAllQRs };
+    })();
+
+    document.addEventListener('DOMContentLoaded', App.init);
+    </script>
+ </body>
+</html>
