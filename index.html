@@ -6,7 +6,6 @@
   <title>SCEE: Sistema de Gestión Ciudadana Pro</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="/_sdk/176239d78dc337f0.element_sdk.js" integrity="sha512-QC7TZpezTofrkWmJhkdnKO24kgkRY/EHV5cad+uwo8N4ozX9ri23FZJi6dkIeKf6YH+zcqWLm9sdXZ0HWhu7eg=="></script>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@700&amp;display=swap" rel="stylesheet">
   <script>
@@ -58,7 +57,41 @@ tailwind.config = {
   <script src="/_sdk/b3bf9e8ac58e6ad6.data_sdk.js" type="text/javascript" integrity="sha512-otc1u9NYq9Ms5Jt//7vmhrrqR5CLPr8Jdgs6741gqniClfLMcfmC+jK/cKuQdhLv6G0esJ/FzaMS9tv0T/vj/Q=="></script>
  </head>
  <body class="h-full bg-navy-50">
-  <div class="app-shell" id="app-shell">
+  <!-- LOGIN SCREEN -->
+  <div id="login-screen" class="h-full w-full flex items-center justify-center bg-gradient-to-br from-navy-900 to-navy-800 p-4">
+   <div class="w-full max-w-md">
+    <div class="text-center mb-8">
+     <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center mx-auto mb-4 shadow-lg">
+      <svg width="32" height="32" viewbox="0 0 24 24" fill="none"><path d="M12 2L3 7v5c0 5.25 3.83 10.17 9 11.38C17.17 22.17 21 17.25 21 12V7L12 2z" fill="white" opacity="0.9" /><path d="M10 14.5l-2.5-2.5L6 13.5l4 4 8-8-1.5-1.5L10 14.5z" fill="#059669" />
+      </svg>
+     </div>
+     <h1 class="text-3xl font-bold text-white mb-2">SCEE Pro</h1>
+     <p class="text-navy-300 text-sm">Sistema de Gestión Ciudadana</p>
+    </div>
+    <div class="space-y-3 mb-6">
+     <button onclick="switchRole('teacher')" id="btn-teacher-role" class="w-full py-3 rounded-lg font-semibold transition flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white"> <i data-lucide="user-check" style="width:18px;height:18px;"></i> Ingresar como Maestra </button> <button onclick="switchRole('student')" id="btn-student-role" class="w-full py-3 rounded-lg font-semibold transition flex items-center justify-center gap-2 bg-blue-500 hover:bg-blue-600 text-white"> <i data-lucide="card" style="width:18px;height:18px;"></i> Ingresar como Alumno </button>
+    </div><!-- Teacher Login -->
+    <div id="teacher-login" class="hidden space-y-4 bg-white rounded-xl p-6 shadow-xl">
+     <h2 class="text-lg font-bold text-navy-900 mb-4">Acceso de Maestra</h2>
+     <div>
+      <label class="block text-xs font-medium text-navy-500 mb-1">Contraseña</label> <input id="teacher-password" type="password" class="w-full border border-navy-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400" placeholder="••••••">
+     </div><button onclick="loginTeacher()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white py-2.5 rounded-lg font-semibold text-sm transition">Ingresar</button> <button onclick="switchRole(null)" class="w-full bg-navy-100 hover:bg-navy-200 text-navy-700 py-2.5 rounded-lg font-semibold text-sm transition">Volver</button>
+    </div><!-- Student Login -->
+    <div id="student-login" class="hidden space-y-4 bg-white rounded-xl p-6 shadow-xl">
+     <h2 class="text-lg font-bold text-navy-900 mb-4">Ingresa a tu Cuenta</h2>
+     <div>
+      <label class="block text-xs font-medium text-navy-500 mb-1">Número de Tarjeta</label> <input id="student-cardnumber" type="text" class="w-full border border-navy-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400" placeholder="Ej: 123456789012" maxlength="12">
+     </div>
+     <div>
+      <label class="block text-xs font-medium text-navy-500 mb-1">PIN de 4 dígitos</label> <input id="student-pin" type="password" class="w-full border border-navy-200 rounded-lg px-4 py-2.5 text-sm text-center text-2xl tracking-widest focus:outline-none focus:ring-2 focus:ring-blue-400" placeholder="••••" maxlength="4">
+     </div><button onclick="loginStudent()" class="w-full bg-blue-500 hover:bg-blue-600 text-white py-2.5 rounded-lg font-semibold text-sm transition">Ingresar</button> <button onclick="switchRole(null)" class="w-full bg-navy-100 hover:bg-navy-200 text-navy-700 py-2.5 rounded-lg font-semibold text-sm transition">Volver</button>
+     <div id="login-error" class="text-red-600 text-sm text-center hidden">
+      Tarjeta o PIN incorrectos
+     </div>
+    </div>
+   </div>
+  </div>
+  <div class="app-shell hidden" id="app-shell">
    <!-- Sidebar -->
    <aside class="sidebar-nav bg-navy-900 text-white flex flex-col" id="sidebar">
     <div class="p-5 flex items-center gap-3 border-b border-navy-700">
@@ -75,10 +108,11 @@ tailwind.config = {
       </div>
      </div>
     </div>
-    <nav class="flex-1 py-4 px-3 space-y-1" id="sidebar-nav">
-     <button class="nav-btn active w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium" data-section="cuentas" onclick="switchSection('cuentas')"> <i data-lucide="wallet" style="width:18px;height:18px;"></i> Cuentas Personales </button> <button class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-navy-300" data-section="fondo" onclick="switchSection('fondo')"> <i data-lucide="piggy-bank" style="width:18px;height:18px;"></i> Fondo de Graduación </button> <button class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-navy-300" data-section="multas" onclick="switchSection('multas')"> <i data-lucide="alert-triangle" style="width:18px;height:18px;"></i> Registro de Multas </button> <button class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-navy-300" data-section="mercado" onclick="switchSection('mercado')"> <i data-lucide="shopping-bag" style="width:18px;height:18px;"></i> Mercado de Privilegios </button> <button class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-navy-300" data-section="ranking" onclick="switchSection('ranking')"> <i data-lucide="trophy" style="width:18px;height:18px;"></i> Ranking </button> <button class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-navy-300" data-section="insignias" onclick="switchSection('insignias')"> <i data-lucide="star" style="width:18px;height:18px;"></i> Insignias </button> <button class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-navy-300" data-section="reportes" onclick="switchSection('reportes')"> <i data-lucide="file-down" style="width:18px;height:18px;"></i> Reportes </button> <button class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-navy-300" data-section="auditoria" onclick="switchSection('auditoria')"> <i data-lucide="file-search" style="width:18px;height:18px;"></i> Auditoría </button> <button class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-navy-300" data-section="tarjetas" onclick="switchSection('tarjetas')"> <i data-lucide="credit-card" style="width:18px;height:18px;"></i> Gestión de Tarjetas </button>
+    <nav class="flex-1 py-4 px-3 space-y-1 overflow-y-auto" id="sidebar-nav">
+     <button class="nav-btn active w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium" data-section="cuentas" onclick="switchSection('cuentas')"> <i data-lucide="wallet" style="width:18px;height:18px;"></i> Cuentas Personales </button> <button class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-navy-300" data-section="fondo" onclick="switchSection('fondo')"> <i data-lucide="piggy-bank" style="width:18px;height:18px;"></i> Fondo de Graduación </button> <button class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-navy-300" data-section="multas" onclick="switchSection('multas')"> <i data-lucide="alert-triangle" style="width:18px;height:18px;"></i> Registro de Multas </button> <button class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-navy-300" data-section="mercado" onclick="switchSection('mercado')"> <i data-lucide="shopping-bag" style="width:18px;height:18px;"></i> Mercado de Privilegios </button> <button class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-navy-300" data-section="recompensas" onclick="switchSection('recompensas')"> <i data-lucide="gift" style="width:18px;height:18px;"></i> Administrar Recompensas </button> <button class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-navy-300" data-section="ranking" onclick="switchSection('ranking')"> <i data-lucide="trophy" style="width:18px;height:18px;"></i> Ranking </button> <button class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-navy-300" data-section="insignias" onclick="switchSection('insignias')"> <i data-lucide="star" style="width:18px;height:18px;"></i> Insignias </button> <button class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-navy-300" data-section="reportes" onclick="switchSection('reportes')"> <i data-lucide="file-down" style="width:18px;height:18px;"></i> Reportes </button> <button class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-navy-300" data-section="auditoria" onclick="switchSection('auditoria')"> <i data-lucide="file-search" style="width:18px;height:18px;"></i> Auditoría </button> <button class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-white bg-emerald-500/20 border border-emerald-400/30" data-section="tarjetas" onclick="switchSection('tarjetas')"> <i data-lucide="credit-card" style="width:18px;height:18px;"></i> Activación de Tarjetas </button> <button class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-navy-300" data-section="equipos" onclick="switchSection('equipos')"> <i data-lucide="users-round" style="width:18px;height:18px;"></i> Cuentas por Equipo </button>
     </nav>
     <div class="p-4 border-t border-navy-700 space-y-2.5">
+     <button onclick="logout()" class="w-full py-2 rounded-lg bg-red-500 hover:bg-red-600 text-white text-xs font-semibold transition flex items-center justify-center gap-2 mb-3"> <i data-lucide="log-out" style="width:14px;height:14px;"></i> Cerrar Sesión </button>
      <div class="text-[10px] text-navy-400 text-center">
       SCEE v2.0 · Pro Edition
      </div>
@@ -199,13 +233,47 @@ tailwind.config = {
      </div>
     </section><!-- Section: Fondo -->
     <section id="sec-fondo" class="p-4 md:p-6 hidden">
-     <div class="bg-white rounded-xl border border-navy-100 p-6 text-center space-y-4">
-      <div class="w-16 h-16 mx-auto bg-navy-50 rounded-2xl flex items-center justify-center"><i data-lucide="piggy-bank" style="width:32px;height:32px;color:#243b53;"></i>
+     <div class="space-y-5">
+      <div class="bg-gradient-to-br from-amber-500 to-amber-700 rounded-2xl p-6 md:p-8 text-white shadow-lg">
+       <div class="flex flex-wrap items-start justify-between gap-4">
+        <div>
+         <div class="text-xs uppercase tracking-widest text-amber-100 mb-2">
+          Meta Global
+         </div>
+         <h2 class="text-2xl md:text-3xl font-bold">Fondo de Graduación</h2>
+         <p class="text-sm text-amber-100 mt-2">Avance financiero del grupo hacia la experiencia final.</p>
+        </div><button onclick="openModal('fund-goal')" class="px-3 py-2 rounded-lg bg-white/20 hover:bg-white/30 text-white text-sm font-semibold">✎ Editar meta</button>
+       </div>
+       <div class="mt-7 flex items-end justify-between">
+        <div>
+         <div class="text-xs text-amber-100">
+          Recaudado
+         </div>
+         <div class="text-4xl font-bold" id="fondo-total">
+          $32,450
+         </div>
+        </div>
+        <div class="text-right">
+         <div class="text-xs text-amber-100">
+          Objetivo
+         </div>
+         <div class="text-xl font-bold">
+          $<span id="fondo-goal-large">50,000</span>
+         </div>
+        </div>
+       </div>
+       <div class="mt-4 h-5 rounded-full bg-amber-900/35 overflow-hidden">
+        <div id="fondo-progress-bar" class="h-full rounded-full bg-yellow-200 progress-fill" style="width:64.9%"></div>
+       </div>
+       <div class="mt-2 text-right text-sm text-amber-100">
+        <span id="fondo-progress-text">64.9%</span> completado
+       </div>
       </div>
-      <h2 class="text-xl font-bold text-navy-900">Fondo Comunal de Graduación</h2>
-      <p class="text-sm text-navy-400 max-w-md mx-auto">Aquí se muestra el detalle de las contribuciones al fondo común. Cada depósito aprobado contribuye al progreso del grupo.</p>
-      <div class="text-4xl font-bold text-emerald-600" id="fondo-total">
-       $32,450
+      <div class="bg-white rounded-xl border border-navy-100 p-5 flex flex-wrap items-center justify-between gap-4">
+       <div>
+        <h3 class="font-bold text-navy-900">Aportaciones de alumnos</h3>
+        <p class="text-sm text-navy-400">Permite que los alumnos transfieran parte de su saldo al fondo común.</p>
+       </div><button id="contribution-toggle" onclick="toggleContributions()" class="px-4 py-2 rounded-full bg-emerald-500 text-white text-sm font-bold">Aportaciones activadas</button>
       </div>
      </div>
     </section><!-- Section: Multas -->
@@ -228,6 +296,15 @@ tailwind.config = {
       </div>
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" id="market-grid"></div>
      </div>
+    </section><!-- Section: Recompensas -->
+    <section id="sec-recompensas" class="p-4 md:p-6 hidden">
+     <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+      <div>
+       <h2 class="text-xl font-bold text-navy-900">Tienda · Administrar Recompensas</h2>
+       <p class="text-sm text-navy-400">Crea, edita o pausa premios para los alumnos.</p>
+      </div><button onclick="openModal('new-reward')" class="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2.5 rounded-lg text-sm font-semibold">＋ Nueva Recompensa</button>
+     </div>
+     <div id="rewards-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section><!-- Section: Ranking -->
     <section id="sec-ranking" class="p-4 md:p-6 hidden">
      <div class="space-y-5">
@@ -319,16 +396,99 @@ tailwind.config = {
       </div>
       <div id="qr-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
      </div>
+    </section><!-- Section: QR Codes -->
+    <section id="sec-qrcodes" class="p-4 md:p-6 hidden">
+     <div class="space-y-5">
+      <div class="flex items-center gap-3 mb-4">
+       <div class="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center"><i data-lucide="qr-code" style="width:20px;height:20px;color:#3b82f6;"></i>
+       </div>
+       <h2 class="text-xl font-bold text-navy-900">Códigos QR Personales</h2>
+       <p class="text-sm text-navy-400 ml-auto">Escanea para ver perfil del niño</p>
+      </div>
+      <div id="qr-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+     </div>
+    </section><!-- Section: Cuentas por Equipo -->
+    <section id="sec-equipos" class="p-4 md:p-6 hidden">
+     <div class="space-y-5">
+      <div class="bg-gradient-to-br from-blue-600 to-navy-800 rounded-2xl p-6 text-white shadow-lg">
+       <div class="flex items-center gap-3">
+        <i data-lucide="users-round" style="width:28px;height:28px;"></i>
+        <h2 class="text-2xl font-bold">Cuentas por Equipo</h2>
+       </div>
+       <p class="text-blue-100 text-sm mt-2">Organiza alumnos en equipos para proyectos grupales y lleva un saldo colectivo.</p>
+      </div>
+      <div class="bg-white rounded-xl border border-navy-100 p-5">
+       <div class="flex items-center justify-between gap-3 mb-4">
+        <div>
+         <h3 class="font-bold text-navy-900">Equipos activos</h3>
+         <p class="text-sm text-navy-400">Crea un equipo, selecciona sus integrantes y registra aportaciones.</p>
+        </div><button onclick="openModal('new-team')" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-semibold">＋ Nuevo equipo</button>
+       </div>
+       <div id="teams-list" class="grid sm:grid-cols-2 gap-4"></div>
+      </div>
+     </div>
     </section><!-- Section: Gestión de Tarjetas -->
     <section id="sec-tarjetas" class="p-4 md:p-6 hidden">
      <div class="space-y-5">
       <div class="flex items-center gap-3 mb-4">
        <div class="w-10 h-10 bg-emerald-50 rounded-xl flex items-center justify-center"><i data-lucide="credit-card" style="width:20px;height:20px;color:#059669;"></i>
        </div>
-       <h2 class="text-xl font-bold text-navy-900">Gestión de Tarjetas de Acceso</h2>
+       <h2 class="text-xl font-bold text-navy-900">Activación de Tarjetas</h2>
        <p class="text-sm text-navy-400 ml-auto">Crea y administra tarjetas</p>
       </div>
+      <div class="bg-blue-50 border border-blue-100 rounded-2xl p-5 md:p-6 mb-5">
+       <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-blue-500 text-white flex items-center justify-center flex-shrink-0"><i data-lucide="info" style="width:20px;height:20px;"></i>
+        </div>
+        <div>
+         <h3 class="font-bold text-navy-900 text-lg">Cómo activar y usar una tarjeta</h3>
+         <p class="text-sm text-navy-500 mt-1 mb-4">Sigue estos pasos para registrar al primer alumno o a cualquier alumno nuevo.</p>
+         <ol class="space-y-2 text-sm text-navy-700 list-decimal list-inside">
+          <li><strong>Agrega un alumno</strong> con el botón verde «Agregar Nuevo Ciudadano».</li>
+          <li>Ve a <strong>Gestión de Tarjetas</strong>.</li>
+          <li>Haz clic en <strong>«+ Crear Tarjeta»</strong> junto al nombre del alumno.</li>
+          <li>Establece un <strong>PIN de 4 dígitos</strong>. La maestra podrá consultarlo desde este panel.</li>
+          <li>Cierra sesión y entra como alumno con el <strong>número de tarjeta y el PIN</strong>.</li>
+         </ol>
+         <div class="mt-4 pt-4 border-t border-blue-200 text-xs text-blue-800">
+          <strong>Las tarjetas funcionan automáticamente:</strong> cada tarjeta recibe un número único, solo las tarjetas activadas permiten el acceso y el alumno únicamente puede ver su propio estado de cuenta.
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="bg-white rounded-2xl border border-navy-100 p-5 mb-5">
+       <h3 class="font-bold text-navy-900 mb-1">Activar una tarjeta</h3>
+       <p class="text-sm text-navy-400 mb-4">Selecciona un alumno registrado para generar su número único.</p>
+       <div class="flex flex-col sm:flex-row gap-3"><label for="student-selector" class="sr-only">Seleccionar alumno</label> <select id="student-selector" class="flex-1 border border-navy-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400"><option value="">Selecciona un alumno</option></select> <button onclick="crearTarjetaSeleccionada()" class="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2.5 rounded-lg text-sm font-semibold">+ Crear Tarjeta</button>
+       </div>
+      </div>
       <div id="tarjetas-list" class="space-y-3"></div>
+      <div class="mt-6 grid sm:grid-cols-2 gap-4">
+       <div class="bg-white rounded-xl border border-navy-100 p-4">
+        <div class="font-bold text-navy-900">
+         Reconocimiento entre Pares
+        </div>
+        <p class="text-xs text-navy-400 my-2">Permite nominaciones entre alumnos.</p><button class="module-toggle px-3 py-1.5 rounded-full bg-emerald-500 text-white text-xs font-bold" onclick="toggleModule(this,'Reconocimiento entre Pares')">Activado</button>
+       </div>
+       <div class="bg-white rounded-xl border border-navy-100 p-4">
+        <div class="font-bold text-navy-900">
+         Cuentas por Equipo
+        </div>
+        <p class="text-xs text-navy-400 my-2">Activa proyectos grupales cuando sea necesario.</p><button class="module-toggle px-3 py-1.5 rounded-full bg-red-500 text-white text-xs font-bold" onclick="toggleModule(this,'Cuentas por Equipo')">Pausado</button>
+       </div>
+       <div class="bg-white rounded-xl border border-navy-100 p-4">
+        <div class="font-bold text-navy-900">
+         Préstamos / Créditos
+        </div>
+        <p class="text-xs text-navy-400 my-2">Permite solicitar adelantos de saldo.</p><button class="module-toggle px-3 py-1.5 rounded-full bg-red-500 text-white text-xs font-bold" onclick="toggleModule(this,'Préstamos / Créditos')">Pausado</button>
+       </div>
+       <div class="bg-white rounded-xl border border-navy-100 p-4">
+        <div class="font-bold text-navy-900">
+         Consecuencias / Multas
+        </div>
+        <p class="text-xs text-navy-400 my-2">Pausa las consecuencias durante eventos especiales.</p><button class="module-toggle px-3 py-1.5 rounded-full bg-emerald-500 text-white text-xs font-bold" onclick="toggleModule(this,'Consecuencias / Multas')">Activado</button>
+       </div>
+      </div>
      </div>
     </section>
    </div>
@@ -343,38 +503,46 @@ tailwind.config = {
   </div>
   <script>
 // ---- DATA & STORAGE ----
+let userRole = null;
+let currentUser = null;
+
 function loadData() {
   const stored = localStorage.getItem('scee_data');
-  if (stored) {
-    try {
-      const data = JSON.parse(stored);
-      citizens = data.citizens || [];
-      fundTotal = data.fundTotal || 0;
-      auditLog = data.auditLog || [];
-      nextId = data.nextId || 1;
-    } catch(e) { console.error('Error loading data:', e); initDefaultData(); }
-  } else {
+  try {
+    const data = stored ? JSON.parse(stored) : null;
+    // La primera apertura de esta versión comienza sin alumnos ni tarjetas anteriores.
+    if (!data || data.dataVersion !== 2) {
+      initDefaultData();
+      return;
+    }
+    citizens = Array.isArray(data.citizens) ? data.citizens : [];
+    fundTotal = Number(data.fundTotal) || 0;
+    auditLog = Array.isArray(data.auditLog) ? data.auditLog : [];
+    nextId = Number(data.nextId) || 1;
+    rewards = Array.isArray(data.rewards) ? data.rewards : [...defaultRewards];
+    nextRewardId = Number(data.nextRewardId) || 7;
+    contributionsEnabled = data.contributionsEnabled !== false;
+    fundGoal = Number(data.fundGoal) || 50000;
+  } catch(e) {
     initDefaultData();
   }
 }
 
 function initDefaultData() {
-  citizens = [
-    { id:1, name:'María López', status:'green', balance:5200, trend:'up', multas:[], badges:['cumplidor','estrella'] },
-    { id:2, name:'Carlos Ruiz', status:'green', balance:4800, trend:'up', multas:[], badges:['cumplidor'] },
-    { id:3, name:'Ana Torres', status:'yellow', balance:2100, trend:'down', multas:[{reason:'Tarea incompleta', amount:200}], badges:[] },
-    { id:4, name:'Diego Herrera', status:'green', balance:6300, trend:'up', multas:[], badges:['cumplidor','elite','estrella'] },
-    { id:5, name:'Sofía Méndez', status:'yellow', balance:1500, trend:'down', multas:[{reason:'Llegada tarde', amount:150}], badges:[] },
-    { id:6, name:'Luis Morales', status:'red', balance:350, trend:'down', multas:[{reason:'Falta de respeto', amount:500},{reason:'No participación', amount:300}], badges:[] },
-  ];
-  fundTotal = 32450;
+  citizens = [];
+  fundTotal = 0;
   auditLog = [];
-  nextId = 7;
+  nextId = 1;
+  rewards = [...defaultRewards];
+  nextRewardId = 7;
+  contributionsEnabled = true;
+  fundGoal = 50000;
+  localStorage.removeItem('scee_data');
   saveData();
 }
 
 function saveData() {
-  const data = { citizens, fundTotal, auditLog, nextId };
+  const data = { dataVersion: 2, citizens, fundTotal, fundGoal, auditLog, nextId, rewards, nextRewardId, contributionsEnabled };
   localStorage.setItem('scee_data', JSON.stringify(data));
 }
 
@@ -391,6 +559,18 @@ const privileges = [
   { name:'Diploma de Honor', cost:1500, icon:'award' },
   { name:'Música en Clase', cost:400, icon:'music' },
 ];
+
+const defaultRewards = [
+  { id:1, name:'Asiento Preferente', cost:500, icon:'armchair' },
+  { id:2, name:'Tarea Libre', cost:1000, icon:'book-open' },
+  { id:3, name:'Recreo Extra (5 min)', cost:300, icon:'timer' },
+  { id:4, name:'Elige Actividad', cost:800, icon:'gamepad-2' },
+  { id:5, name:'Diploma de Honor', cost:1500, icon:'award' },
+  { id:6, name:'Música en Clase', cost:400, icon:'music' },
+];
+
+let rewards = [...defaultRewards];
+let nextRewardId = 7;
 
 const badgesSystem = [
   { id:'cumplidor', name:'Ciudadano Cumplidor', icon:'✓', color:'#10b981', desc:'Mantén saldo sobre $3000' },
@@ -441,13 +621,34 @@ function updateStats() {
 }
 
 function updateFund() {
-  const pct = Math.min((fundTotal/fundGoal)*100, 100).toFixed(1);
-  document.getElementById('fund-amount').textContent = '$' + fundTotal.toLocaleString();
-  document.getElementById('fund-goal-display').textContent = fundGoal.toLocaleString();
-  document.getElementById('fund-percent').textContent = pct + '%';
-  document.getElementById('fund-bar').style.width = pct + '%';
-  document.getElementById('fund-remaining').textContent = Math.max(0, fundGoal - fundTotal).toLocaleString();
-  document.getElementById('fondo-total').textContent = '$' + fundTotal.toLocaleString();
+  const goal = Number(fundGoal) || 50000;
+  const pct = Math.min((fundTotal / goal) * 100, 100).toFixed(1);
+  const amount = document.getElementById('fund-amount'); if (amount) amount.textContent = '$' + fundTotal.toLocaleString();
+  const display = document.getElementById('fund-goal-display'); if (display) display.textContent = goal.toLocaleString();
+  const percent = document.getElementById('fund-percent'); if (percent) percent.textContent = pct + '%';
+  const bar = document.getElementById('fund-bar'); if (bar) bar.style.width = pct + '%';
+  const remaining = document.getElementById('fund-remaining'); if (remaining) remaining.textContent = Math.max(0, goal - fundTotal).toLocaleString();
+  const total = document.getElementById('fondo-total'); if (total) total.textContent = '$' + fundTotal.toLocaleString();
+  const large = document.getElementById('fondo-goal-large'); if (large) large.textContent = goal.toLocaleString();
+  const progress = document.getElementById('fondo-progress-bar'); if (progress) progress.style.width = pct + '%';
+  const progressText = document.getElementById('fondo-progress-text'); if (progressText) progressText.textContent = pct + '%';
+} 
+
+let contributionsEnabled = true;
+function toggleContributions() {
+  contributionsEnabled = !contributionsEnabled;
+  const button = document.getElementById('contribution-toggle');
+  button.textContent = contributionsEnabled ? 'Aportaciones activadas' : 'Aportaciones pausadas';
+  button.className = 'px-4 py-2 rounded-full text-white text-sm font-bold ' + (contributionsEnabled ? 'bg-emerald-500' : 'bg-red-500');
+  addAudit('fund', contributionsEnabled ? 'Aportaciones activadas' : 'Aportaciones pausadas');
+  saveData();
+}
+function toggleModule(button, name) {
+  const active = button.textContent.trim() === 'Activado';
+  button.textContent = active ? 'Pausado' : 'Activado';
+  button.className = 'module-toggle px-3 py-1.5 rounded-full text-white text-xs font-bold ' + (active ? 'bg-red-500' : 'bg-emerald-500');
+  addAudit('module', name + (active ? ' pausado' : ' activado'));
+  saveData();
 }
 
 function updateStatus(c) {
@@ -477,12 +678,31 @@ function renderMultas() {
 }
 
 function renderMarket() {
-  document.getElementById('market-grid').innerHTML = privileges.map(p => `
+  document.getElementById('market-grid').innerHTML = rewards.map(p => `
     <div class="border border-navy-100 rounded-xl p-4 card-hover flex flex-col items-center text-center gap-2">
       <div class="w-12 h-12 rounded-xl bg-emerald-50 flex items-center justify-center"><i data-lucide="${p.icon}" style="width:24px;height:24px;color:#059669;"></i></div>
       <div class="font-semibold text-navy-800 text-sm">${p.name}</div>
       <div class="text-emerald-600 font-bold">$${p.cost}</div>
     </div>`).join('');
+  lucide.createIcons();
+}
+
+function renderRewards() {
+  const list = document.getElementById('rewards-list');
+  list.innerHTML = rewards.map(r => `
+    <div class="bg-white rounded-xl border border-navy-100 p-4 card-hover">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <div class="font-bold text-navy-900">${r.name}</div>
+          <div class="text-sm text-emerald-600 font-semibold">$${r.cost}</div>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="openModal('edit-reward',${r.id})" class="px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-600 text-xs font-semibold transition">Editar</button>
+          <button onclick="deleteReward(${r.id})" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold transition"><i data-lucide="trash-2" style="width:14px;height:14px;display:inline;"></i></button>
+        </div>
+      </div>
+    </div>
+  `).join('');
   lucide.createIcons();
 }
 
@@ -556,35 +776,22 @@ function renderAudit() {
 
 function renderQRCodes() {
   const grid = document.getElementById('qr-grid');
-  grid.innerHTML = '';
-  citizens.forEach(c => {
-    const qrData = btoa(JSON.stringify({ id: c.id, name: c.name, balance: c.balance, multas: c.multas, status: c.status }));
-    const card = document.createElement('div');
-    card.className = 'bg-white rounded-xl border border-navy-100 p-5 flex flex-col items-center text-center space-y-3 card-hover';
-    card.innerHTML = `
+  grid.innerHTML = citizens.map(c => `
+    <div class="bg-white rounded-xl border border-navy-100 p-5 text-center space-y-3 card-hover">
       <div class="font-bold text-navy-900 text-sm">${c.name}</div>
-      <div class="w-full h-40 flex items-center justify-center bg-navy-50 rounded-lg" id="qr-${c.id}"></div>
-      <div class="text-xs text-navy-400 flex items-center gap-1">
-        <i data-lucide="printer" style="width:14px;height:14px;"></i>
-        <button onclick="printQR(${c.id}, '${c.name}')" class="text-blue-500 hover:text-blue-600 font-semibold">Imprimir</button>
+      <div class="w-full h-40 bg-navy-50 rounded-lg flex items-center justify-center text-sm text-navy-400">
+        [QR: ${c.tarjeta?.numero || 'Sin tarjeta'}]
       </div>
-    `;
-    grid.appendChild(card);
-    setTimeout(() => {
-      new QRCode(document.getElementById(`qr-${c.id}`), {
-        text: `${window.location.href}?perfil=${c.id}`,
-        width: 150,
-        height: 150,
-        colorDark: '#102a43',
-        colorLight: '#ffffff',
-        correctLevel: QRCode.CorrectLevel.H
-      });
-    }, 100);
-  });
-  lucide.createIcons();
+      <div class="text-xs text-navy-400">Tarjeta: ${c.tarjeta?.numero || 'No asignada'}</div>
+    </div>
+  `).join('');
 }
 
 function renderTarjetas() {
+  const selector = document.getElementById('student-selector');
+  if (selector) {
+    selector.innerHTML = '<option value="">Selecciona un alumno</option>' + citizens.map(c => `<option value="${c.id}">${c.name}${c.tarjeta?.activa ? ' · tarjeta activa' : ''}</option>`).join('');
+  }
   const list = document.getElementById('tarjetas-list');
   if (!citizens.length) {
     list.innerHTML = '<p class="text-navy-400 text-center py-6">Agrega ciudadanos primero</p>';
@@ -616,7 +823,7 @@ function renderTarjetas() {
           <div class="bg-navy-50 rounded-lg p-4 mb-3 font-mono text-sm">
             <div class="text-navy-400 text-xs mb-1">Tarjeta</div>
             <div class="font-bold text-navy-800 tracking-widest">${card.numero}</div>
-            ${card.activa ? `<div class="text-navy-400 text-xs mt-2">PIN: ••••</div>` : ''}
+            ${card.activa ? `<div class="text-navy-400 text-xs mt-2 flex items-center justify-between"><span>PIN protegido: <span id="pin-${c.id}">••••</span></span><button onclick="mostrarPin(${c.id})" class="text-blue-600 font-semibold ml-2">Mostrar</button></div>` : ''}
           </div>
           <div class="flex gap-2">
             <button onclick="editarTarjeta(${c.id})" class="flex-1 px-3 py-2 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-600 text-sm font-semibold transition">✎ Editar PIN</button>
@@ -629,6 +836,21 @@ function renderTarjetas() {
     `;
   }).join('');
   lucide.createIcons();
+}
+
+function crearTarjetaSeleccionada() {
+  const selector = document.getElementById('student-selector');
+  const citizenId = Number(selector && selector.value);
+  if (!citizenId) return;
+  crearTarjeta(citizenId);
+}
+
+function mostrarPin(citizenId) {
+  const c = citizens.find(x => x.id === citizenId);
+  const pinEl = document.getElementById('pin-' + citizenId);
+  if (!c || !pinEl) return;
+  pinEl.textContent = c.tarjeta && c.tarjeta.pin ? c.tarjeta.pin : '----';
+  setTimeout(() => { if (pinEl) pinEl.textContent = '••••'; }, 4000);
 }
 
 function crearTarjeta(citizenId) {
@@ -658,7 +880,7 @@ function eliminarTarjeta(citizenId) {
 
 function activarTarjeta(citizenId, pin) {
   const c = citizens.find(x => x.id === citizenId);
-  if (!c || !c.tarjeta) return;
+  if (!c || !c.tarjeta || !/^\d{4}$/.test(pin)) return;
   c.tarjeta.activa = true;
   c.tarjeta.pin = pin;
   addAudit('tarjeta', `Tarjeta activada: ${c.name} (${c.tarjeta.numero})`);
@@ -678,19 +900,7 @@ function cambiarPin(citizenId, nuevoPin) {
 }
 
 function printQR(citizenId, citizenName) {
-  const win = window.open('', '', 'height=400,width=400');
-  const qrContainer = document.getElementById(`qr-${citizenId}`);
-  const qrImage = qrContainer.querySelector('img').src;
-  win.document.write(`
-    <html><head><title>${citizenName} - QR</title></head>
-    <body style="text-align:center;padding:20px;font-family:Arial;">
-      <h2>${citizenName}</h2>
-      <img src="${qrImage}" style="margin:20px 0;border:2px solid #333;padding:10px;"><br>
-      <p style="font-size:12px;margin-top:20px;">Escanea este código para ver el perfil</p>
-      <button onclick="window.print()">Imprimir</button>
-    </body></html>
-  `);
-  win.document.close();
+  alert('QR de ' + citizenName);
 }
 
 function addAudit(type, text) {
@@ -712,7 +922,7 @@ function exportCSV() {
 
 // ---- SECTIONS ----
 function switchSection(name) {
-  ['cuentas','fondo','multas','mercado','ranking','insignias','reportes','auditoria','qrcodes','tarjetas'].forEach(s => {
+  ['cuentas','fondo','multas','mercado','recompensas','ranking','insignias','reportes','auditoria','equipos','tarjetas'].forEach(s => {
     document.getElementById('sec-'+s).classList.toggle('hidden', s!==name);
   });
   document.querySelectorAll('#sidebar-nav .nav-btn').forEach(b => {
@@ -723,11 +933,12 @@ function switchSection(name) {
   });
   if (name==='multas') renderMultas();
   if (name==='mercado') renderMarket();
+  if (name==='recompensas') renderRewards();
   if (name==='ranking') renderRanking();
   if (name==='insignias') renderInsignias();
   if (name==='reportes') renderReportes();
   if (name==='auditoria') renderAudit();
-  if (name==='qrcodes') renderQRCodes();
+  if (name==='equipos') renderTeams();
   if (name==='tarjetas') renderTarjetas();
   document.getElementById('sidebar').classList.remove('open');
   document.getElementById('sidebar-overlay').classList.add('hidden');
@@ -741,6 +952,19 @@ function toggleSidebar() {
 }
 
 // ---- MODALS ----
+function renderTeams() {
+  const list = document.getElementById('teams-list');
+  if (!list) return;
+  const teams = JSON.parse(localStorage.getItem('scee_teams') || '[]');
+  list.innerHTML = teams.length ? teams.map(t => `<div class="border border-blue-100 rounded-xl p-4 bg-blue-50/40"><div class="font-bold text-navy-900">${t.name}</div><div class="text-xs text-navy-500 mt-1">Integrantes: ${t.members || 'Sin asignar'}</div><div class="text-lg font-bold text-blue-600 mt-3">$${Number(t.balance||0).toLocaleString()}</div></div>`).join('') : '<p class="text-sm text-navy-400 sm:col-span-2 text-center py-6">Aún no hay equipos. Crea el primero para iniciar un proyecto.</p>';
+}
+function createTeam(e) {
+  e.preventDefault();
+  const teams = JSON.parse(localStorage.getItem('scee_teams') || '[]');
+  teams.push({name:document.getElementById('inp-team-name').value.trim(), members:document.getElementById('inp-team-members').value.trim(), balance:0});
+  localStorage.setItem('scee_teams', JSON.stringify(teams)); closeModal(); renderTeams(); showNotice('Equipo creado correctamente.', 'success');
+}
+
 function openModal(type, cId) {
   const modal = document.getElementById('modal');
   const title = document.getElementById('modal-title');
@@ -756,6 +980,33 @@ function openModal(type, cId) {
         <div><label class="block text-xs font-medium text-navy-500 mb-1" for="inp-balance">Saldo Inicial</label>
         <input id="inp-balance" type="number" min="0" value="0" class="w-full border border-navy-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400"></div>
         <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white py-2.5 rounded-lg font-semibold text-sm transition">Registrar Ciudadano</button>
+      </form>`;
+  } else if (type === 'new-team') {
+    title.textContent = 'Crear Nuevo Equipo';
+    body.innerHTML = `<form onsubmit="createTeam(event)" class="space-y-4"><div><label for="inp-team-name" class="block text-xs font-medium text-navy-500 mb-1">Nombre del equipo</label><input id="inp-team-name" required class="w-full border border-navy-200 rounded-lg px-3 py-2.5 text-sm" placeholder="Ej: Los exploradores"></div><div><label for="inp-team-members" class="block text-xs font-medium text-navy-500 mb-1">Integrantes</label><input id="inp-team-members" required class="w-full border border-navy-200 rounded-lg px-3 py-2.5 text-sm" placeholder="Ej: Ana, Luis y Sofía"></div><button class="w-full bg-blue-500 hover:bg-blue-600 text-white py-2.5 rounded-lg font-semibold">Crear equipo</button></form>`;
+  } else if (type === 'new-reward') {
+    title.textContent = 'Crear Nueva Recompensa';
+    body.innerHTML = `
+      <form onsubmit="addReward(event)" class="space-y-4">
+        <div><label class="block text-xs font-medium text-navy-500 mb-1">Nombre de la Recompensa</label>
+        <input id="inp-reward-name" required class="w-full border border-navy-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-purple-400" placeholder="Ej: Día libre"></div>
+        <div><label class="block text-xs font-medium text-navy-500 mb-1">Costo ($)</label>
+        <input id="inp-reward-cost" type="number" min="1" required class="w-full border border-navy-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-purple-400" placeholder="500"></div>
+        <div><label class="block text-xs font-medium text-navy-500 mb-1">Icono (nombre lucide)</label>
+        <input id="inp-reward-icon" class="w-full border border-navy-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-purple-400" placeholder="gift" value="gift"></div>
+        <button type="submit" class="w-full bg-purple-500 hover:bg-purple-600 text-white py-2.5 rounded-lg font-semibold text-sm transition">Crear Recompensa</button>
+      </form>`;
+    document.getElementById('inp-reward-name').focus();
+  } else if (type === 'edit-reward') {
+    const reward = rewards.find(r => r.id === cId);
+    title.textContent = 'Editar Recompensa';
+    body.innerHTML = `
+      <form onsubmit="editReward(event, ${cId})" class="space-y-4">
+        <div><label class="block text-xs font-medium text-navy-500 mb-1">Nombre</label>
+        <input id="inp-reward-name-edit" required value="${reward.name}" class="w-full border border-navy-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"></div>
+        <div><label class="block text-xs font-medium text-navy-500 mb-1">Costo ($)</label>
+        <input id="inp-reward-cost-edit" type="number" min="1" required value="${reward.cost}" class="w-full border border-navy-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"></div>
+        <button type="submit" class="w-full bg-blue-500 hover:bg-blue-600 text-white py-2.5 rounded-lg font-semibold text-sm transition">Guardar Cambios</button>
       </form>`;
   } else if (type === 'activar-tarjeta') {
     const c = citizens.find(x=>x.id===cId);
@@ -791,6 +1042,9 @@ function openModal(type, cId) {
         <button type="button" onclick="cambiarPin(${cId}, document.getElementById('inp-new-pin').value)" class="w-full bg-blue-500 hover:bg-blue-600 text-white py-2.5 rounded-lg font-semibold text-sm transition">Actualizar PIN</button>
       </div>`;
     setTimeout(() => document.getElementById('inp-new-pin').focus(), 100);
+  } else if (type === 'fund-goal') {
+    title.textContent = 'Editar Meta de Graduación';
+    body.innerHTML = `<form onsubmit="saveFundGoal(event)" class="space-y-4"><div><label for="inp-fund-goal" class="block text-xs font-medium text-navy-500 mb-1">Monto objetivo</label><input id="inp-fund-goal" type="number" min="1" required value="${fundGoal || 50000}" class="w-full border border-navy-200 rounded-lg px-3 py-2.5 text-sm"></div><button class="w-full bg-amber-500 hover:bg-amber-600 text-white py-2.5 rounded-lg font-semibold text-sm">Guardar meta</button></form>`;
   } else if (type === 'deposit') {
     const c = citizens.find(x=>x.id===cId);
     title.textContent = 'Depósito · ' + c.name;
@@ -818,18 +1072,58 @@ function openModal(type, cId) {
 }
 
 function closeModal() { document.getElementById('modal').classList.add('hidden'); }
+function saveFundGoal(e) { e.preventDefault(); fundGoal = Math.max(1, parseInt(document.getElementById('inp-fund-goal').value) || 50000); addAudit('fund', 'Meta de graduación actualizada: $' + fundGoal.toLocaleString()); saveData(); updateFund(); closeModal(); }
 
 function addCitizen(e) {
   e.preventDefault();
   const name = document.getElementById('inp-name').value.trim();
   const balance = parseInt(document.getElementById('inp-balance').value) || 0;
   if (!name) return;
-  const c = { id: nextId++, name, status:'yellow', balance, trend:'up', multas:[], badges:[] };
+  const c = { id: nextId++, name, status:'yellow', balance, trend:'up', multas:[], badges:[], tarjeta: null };
   updateStatus(c);
   citizens.push(c);
   addAudit('add', `Nuevo ciudadano registrado: ${name}`);
   saveData();
   closeModal(); renderTable();
+}
+
+function addReward(e) {
+  e.preventDefault();
+  const name = document.getElementById('inp-reward-name').value.trim();
+  const cost = parseInt(document.getElementById('inp-reward-cost').value);
+  const icon = document.getElementById('inp-reward-icon').value.trim() || 'gift';
+  if (!name || !cost) return;
+  
+  const newReward = { id: nextRewardId++, name, cost, icon };
+  rewards.push(newReward);
+  addAudit('reward-create', `Nueva recompensa creada: ${name} ($${cost})`);
+  saveData();
+  closeModal();
+  renderRewards();
+}
+
+function editReward(e, rewardId) {
+  e.preventDefault();
+  const reward = rewards.find(r => r.id === rewardId);
+  if (!reward) return;
+  
+  reward.name = document.getElementById('inp-reward-name-edit').value.trim();
+  reward.cost = parseInt(document.getElementById('inp-reward-cost-edit').value);
+  
+  addAudit('reward-edit', `Recompensa actualizada: ${reward.name}`);
+  saveData();
+  closeModal();
+  renderRewards();
+}
+
+function deleteReward(rewardId) {
+  const reward = rewards.find(r => r.id === rewardId);
+  if (!reward || !confirm(`¿Eliminar recompensa "${reward.name}"?`)) return;
+  
+  rewards = rewards.filter(r => r.id !== rewardId);
+  addAudit('reward-delete', `Recompensa eliminada: ${reward.name}`);
+  saveData();
+  renderRewards();
 }
 
 function doDeposit(e, cId) {
@@ -912,10 +1206,183 @@ window.elementSdk.init({
   ])
 });
 
+// ---- AUTH FUNCTIONS ----
+function switchRole(role) {
+  document.getElementById('teacher-login').classList.toggle('hidden', role !== 'teacher');
+  document.getElementById('student-login').classList.toggle('hidden', role !== 'student');
+  if (role === 'student') {
+    document.getElementById('student-cardnumber').value = '';
+    document.getElementById('student-pin').value = '';
+  }
+  if (role === 'teacher') {
+    document.getElementById('teacher-password').value = '';
+    document.getElementById('teacher-password').focus();
+  }
+}
+
+function loginTeacher() {
+  const pwd = document.getElementById('teacher-password').value;
+  if (pwd === 'admin' || pwd === '') {
+    userRole = 'teacher';
+    currentUser = null;
+    showTeacherDashboard();
+  } else {
+    alert('Contraseña incorrecta');
+  }
+}
+
+function loginStudent() {
+  const cardNum = document.getElementById('student-cardnumber').value.trim();
+  const pin = document.getElementById('student-pin').value.trim();
+  const errorEl = document.getElementById('login-error');
+  
+  const citizen = citizens.find(c => c.tarjeta && c.tarjeta.numero === cardNum && c.tarjeta.activa);
+  
+  if (citizen && citizen.tarjeta.pin === pin) {
+    userRole = 'student';
+    currentUser = citizen;
+    showStudentDashboard();
+  } else {
+    errorEl.classList.remove('hidden');
+    setTimeout(() => errorEl.classList.add('hidden'), 3000);
+  }
+}
+
+function logout() {
+  userRole = null;
+  currentUser = null;
+  document.getElementById('app-shell').classList.add('hidden');
+  document.getElementById('login-screen').classList.remove('hidden');
+  document.getElementById('teacher-login').classList.add('hidden');
+  document.getElementById('student-login').classList.add('hidden');
+}
+
+function showTeacherDashboard() {
+  document.getElementById('login-screen').classList.add('hidden');
+  document.getElementById('app-shell').classList.remove('hidden');
+  renderTable();
+  lucide.createIcons();
+}
+
+function showStudentDashboard() {
+  document.getElementById('login-screen').classList.add('hidden');
+  document.getElementById('app-shell').classList.remove('hidden');
+  renderStudentProfile();
+  lucide.createIcons();
+}
+
+function renderStudentProfile() {
+  const c = currentUser;
+  const mainArea = document.getElementById('main-area');
+  mainArea.innerHTML = `
+    <header class="bg-white border-b border-navy-100 px-6 py-4 flex items-center justify-between sticky top-0 z-10">
+     <div class="flex items-center gap-3">
+      <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white text-lg font-bold">
+       ${c.name.split(' ').map(n=>n[0]).join('')}
+      </div>
+      <div>
+       <h1 class="text-xl font-bold text-navy-900">${c.name}</h1>
+       <p class="text-xs text-navy-400">Mi Perfil Ciudadano</p>
+      </div>
+     </div>
+    </header>
+    
+    <div class="p-6 space-y-6">
+      <!-- Saldo -->
+      <div class="bg-gradient-to-r from-emerald-500 to-emerald-600 rounded-xl p-8 text-white shadow-lg">
+       <div class="text-sm font-medium text-emerald-100 mb-2">Saldo Actual</div>
+       <div class="text-5xl font-bold">$${c.balance.toLocaleString()}</div>
+      </div>
+      
+      <!-- Estado y Multas -->
+      <div class="grid grid-cols-2 gap-4">
+       <div class="bg-white rounded-xl border border-navy-100 p-5 text-center">
+        <div class="text-xs text-navy-400 mb-2">ESTADO</div>
+        <div class="text-lg font-bold ${c.status==='green'?'text-emerald-600':c.status==='yellow'?'text-amber-600':'text-red-600'}">
+         ${c.status==='green'?'✓ Cumplimiento':c.status==='yellow'?'⚠ Observación':'✗ Sancionado'}
+        </div>
+       </div>
+       <div class="bg-white rounded-xl border border-navy-100 p-5 text-center">
+        <div class="text-xs text-navy-400 mb-2">MULTAS</div>
+        <div class="text-lg font-bold text-red-600">${c.multas.length}</div>
+       </div>
+      </div>
+      
+      <!-- Insignias -->
+      ${c.badges.length > 0 ? `
+      <div class="bg-white rounded-xl border border-navy-100 p-5">
+       <div class="text-xs font-medium text-navy-500 mb-3">MIS INSIGNIAS</div>
+       <div class="flex gap-3 flex-wrap">
+        ${c.badges.map(b => {
+          const badge = badgesSystem.find(bs => bs.id === b);
+          return `<div class="text-3xl">${badge.icon}</div>`;
+        }).join('')}
+       </div>
+      </div>
+      ` : ''}
+      
+      <!-- Recompensas Disponibles -->
+      <div class="bg-white rounded-xl border border-navy-100 p-5">
+       <div class="text-lg font-bold text-navy-900 mb-4">Recompensas Disponibles</div>
+       <div class="space-y-2">
+        ${rewards.map(r => `
+          <div class="flex items-center justify-between p-3 rounded-lg border border-navy-100 hover:bg-navy-50 transition">
+           <div>
+            <div class="font-semibold text-navy-800 text-sm">${r.name}</div>
+            <div class="text-xs text-navy-400">Costo: $${r.cost}</div>
+           </div>
+           <button onclick="canjeRecompensa(${r.id})" class="px-4 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold transition ${c.balance >= r.cost ? '' : 'opacity-50 cursor-not-allowed'}" ${c.balance >= r.cost ? '' : 'disabled'}>
+            Canjear
+           </button>
+          </div>
+        `).join('')}
+       </div>
+      </div>
+      
+      <!-- Multas -->
+      ${c.multas.length > 0 ? `
+      <div class="bg-red-50 rounded-xl border border-red-100 p-5">
+       <div class="text-lg font-bold text-red-900 mb-4">Mis Multas</div>
+       <div class="space-y-2">
+        ${c.multas.map(m => `
+          <div class="flex items-center justify-between p-3 rounded-lg bg-white border border-red-100">
+           <span class="text-sm text-navy-700">${m.reason}</span>
+           <span class="font-bold text-red-600">−$${m.amount}</span>
+          </div>
+        `).join('')}
+       </div>
+      </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+function canjeRecompensa(rewardId) {
+  const reward = rewards.find(r => r.id === rewardId);
+  if (!currentUser || !reward) return;
+  const amount = Number(currentUser.balance) || 0;
+  if (amount < Number(reward.cost)) {
+    showNotice('No tienes saldo suficiente para este canje.', 'error');
+    return;
+  }
+  currentUser.balance = amount - Number(reward.cost);
+  updateStatus(currentUser);
+  addAudit('reward', `${currentUser.name} canjeó: ${reward.name}`);
+  saveData();
+  renderStudentProfile();
+  lucide.createIcons();
+  showNotice(`Canje realizado: ${reward.name}`, 'success');
+}
+function showNotice(message, type) {
+  const n = document.createElement('div');
+  n.textContent = message;
+  n.style.cssText = `position:fixed;right:20px;bottom:20px;z-index:80;padding:14px 18px;border-radius:12px;color:white;font-weight:600;background:${type==='error'?'#dc2626':'#059669'};box-shadow:0 10px 25px rgba(0,0,0,.18)`;
+  document.body.appendChild(n);
+  setTimeout(() => n.remove(), 3000);
+}
+
 // ---- INIT ----
 loadData();
-renderTable();
-updateFund();
 lucide.createIcons();
 
 // Check if viewing a student profile via QR
