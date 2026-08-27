@@ -1,1451 +1,223 @@
-<!doctype html>
-<html lang="es" class="h-full">
- <head><script>window["__codeletBootstrap__"]=JSON.parse('{"A":"A","B":"20260826-23-89b1525","C":{"Abril Fatface":"YACgEZbkUVE,0","Alfa Slab One":"YACgEYS9sJU,0","Anton":"YACgEcYqQ-A,0","Archivo":"YAHO2-t-jNE,0","Arial":"YAGyDvJ_4Ts,0","Bebas Neue":"YACgESME5ew,0","Bricolage Grotesque":"YAFyMcdwzpc,0","Canva Sans":"YAFLd8sKbwc,2","Caveat":"YALBs2ploWQ,0","Comic Sans MS":"YAHO2VMiyZo,0","Cormorant Garamond":"YAFdJhX-538,0","Courier New":"YAGzXiGs0_8,0","DM Sans":"YAD1aU3sLnI,0","DM Serif Display":"YAD1aYG82rc,0","Forum":"YACgEcnnqB4,0","Fraunces":"YAEul-FRQw4,0","Georgia":"YAGzXkO0pEM,0","Helvetica Neue":"YAFcf6CtJfI,0","Impact":"YAFcfnjI7Vk,0","Inter":"YAFdJvSyp_k,3","Iowan Old Style":"YAGNIFa8j9o,0","Jacques Francois":"YAHO2a5g66Q,0","JetBrains Mono":"YAFdJksXcAk,0","Libre Baskerville":"YACgEUFdPdA,0","Manrope":"YAHO2b2feC4,0","Merriweather":"YACgEXvHxxs,0","Montserrat":"YADLjI9qxTA,0","Nunito":"YACgEX8C5Gg,0","Oleo Script":"YACgEQQ14jI,0","Phantom Sans":"YAHO2E8Pb88,0","Playfair Display":"YACgEYmuCJE,0","Poppins":"YAFdJjbTu24,1","Press Start 2P":"YAFyGr-8pmQ,0","Quicksand":"YADWjpfPmdk,0","Raleway":"YACgEVg3xZg,0","Segoe UI":"YAHNdRD1Klw,0","Source Sans 3":"YAG4lO1Mj10,0","Spectral":"YAHO2rVUHIM,0","Times New Roman":"YAGzXW3gftg,0","Times":"YAGzXW3gftg,0","Ubuntu":"YACgERDU--Q,0","Work Sans":"YAGXhLOKv44,0","Yellowtail":"YACgEYG4kG4,0","ui-monospace":"YADlN8CFZ8Q,0","ui-sans-serif":"YACkoN-xg4g,0"}}');</script><script src="/_sdk/50d846425a1e5082.telemetry_sdk.js" integrity="sha512-Otbex+ztlVbcEGql0rXGd/3E3ee/hqAntg6DeuUEMG6pIPbXGOSvZbFZVzknAXi1tH/itQ+ijEhOTr2aWj6CXg=="></script>
+<!DOCTYPE html>
+<html lang="es">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SCEE: Sistema de Gestión Ciudadana Pro</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
-  <script src="/_sdk/176239d78dc337f0.element_sdk.js" integrity="sha512-QC7TZpezTofrkWmJhkdnKO24kgkRY/EHV5cad+uwo8N4ozX9ri23FZJi6dkIeKf6YH+zcqWLm9sdXZ0HWhu7eg=="></script>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@700&amp;display=swap" rel="stylesheet">
+  <title>SCEE Pro - Banco Escolar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #f4f7fe;
+      --sidebar-bg: #ffffff;
+      --card-bg: #ffffff;
+      --primary: #4318ff;
+      --primary-hover: #3311cc;
+      --secondary: #6ad2ff;
+      --text-main: #2b3674;
+      --text-muted: #a3edd9;
+      --text-sub: #707ebe;
+      --success: #01b574;
+      --danger: #ee5d50;
+      --warning: #ffb547;
+      --border-radius: 20px;
+      --shadow-sm: 0px 18px 40px rgba(112, 144, 176, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background-color: var(--bg-main); color: var(--text-main); display: flex; min-height: 100vh; }
+
+    /* Modal Login Maestra */
+    #login-modal {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(11, 14, 39, 0.8); backdrop-filter: blur(8px);
+      display: flex; justify-content: center; align-items: center; z-index: 1000;
+    }
+    .login-card {
+      background: #fff; padding: 40px; border-radius: var(--border-radius);
+      box-shadow: var(--shadow-sm); text-align: center; width: 340px;
+    }
+    .login-card h2 { color: var(--text-main); margin-bottom: 8px; font-weight: 800; }
+    .login-card p { color: var(--text-sub); font-size: 14px; margin-bottom: 24px; }
+    .login-card input {
+      width: 100%; padding: 14px; border: 2px solid #e0e5f2; border-radius: 14px;
+      font-size: 18px; text-align: center; margin-bottom: 16px; outline: none; transition: 0.2s;
+    }
+    .login-card input:focus { border-color: var(--primary); }
+    .btn {
+      width: 100%; padding: 14px; border: none; border-radius: 14px;
+      background: var(--primary); color: white; font-weight: 700; font-size: 15px;
+      cursor: pointer; transition: 0.2s;
+    }
+    .btn:hover { background: var(--primary-hover); }
+
+    /* Layout Principal */
+    .sidebar { width: 280px; background: #fff; padding: 30px 20px; display: flex; flex-direction: column; justify-content: space-between; }
+    .brand { font-size: 20px; font-weight: 800; color: var(--primary); display: flex; align-items: center; gap: 10px; margin-bottom: 40px; }
+    .main-content { flex: 1; padding: 40px; overflow-y: auto; }
+
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+    header h1 { font-size: 28px; font-weight: 800; }
+    .status-badge { background: #e6faf5; color: var(--success); padding: 8px 16px; border-radius: 30px; font-weight: 700; font-size: 13px; }
+
+    /* Cards Grid */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-bottom: 30px; }
+    .card { background: var(--card-bg); padding: 24px; border-radius: var(--border-radius); box-shadow: var(--shadow-sm); }
+    .card-title { color: var(--text-sub); font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+    .card-value { font-size: 28px; font-weight: 800; color: var(--text-main); }
+
+    /* Fondo de Graduación Dinámico */
+    .goal-card {
+      background: linear-gradient(135deg, #868CFF 0%, #4318FF 100%);
+      color: white; border-radius: var(--border-radius); padding: 30px; margin-bottom: 30px;
+      box-shadow: 0px 20px 30px rgba(67, 24, 255, 0.3); position: relative;
+    }
+    .goal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+    .goal-title { font-size: 18px; font-weight: 700; opacity: 0.9; }
+    .edit-btn { background: rgba(255,255,255,0.2); border: none; color: white; padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 600; }
+    .progress-bar-bg { background: rgba(255,255,255,0.2); height: 14px; border-radius: 10px; overflow: hidden; margin: 15px 0 10px 0; }
+    .progress-bar-fill { background: #00f2fe; height: 100%; width: 0%; transition: width 0.5s ease; }
+
+    /* Tabla de Alumnos */
+    .table-card { background: white; padding: 24px; border-radius: var(--border-radius); box-shadow: var(--shadow-sm); }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th { color: var(--text-sub); font-size: 13px; padding: 12px 16px; border-bottom: 2px solid #e0e5f2; }
+    td { padding: 16px; border-bottom: 1px solid #e0e5f2; font-weight: 600; }
+    .badge { padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+    .badge-ok { background: #e6faf5; color: var(--success); }
+    .action-btn { background: #f4f7fe; border: none; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-weight: 700; margin-right: 5px; }
+    .action-btn.add { color: var(--success); }
+    .action-btn.remove { color: var(--danger); }
+  </style>
+</head>
+<body>
+
+  <div id="login-modal">
+    <div class="login-card">
+      <h2>Acceso Maestra</h2>
+      <p>SCEE Pro · Banco Escolar</p>
+      <input type="password" id="pin-input" placeholder="PIN de 3 dígitos" maxlength="4">
+      <button class="btn" onclick="validarPin()">Ingresar</button>
+    </div>
+  </div>
+
+  <aside class="sidebar">
+    <div>
+      <div class="brand">🏦 SCEE Pro</div>
+      <p style="color: var(--text-sub); font-size: 13px;">Profe Mtra. María Fernanda</p>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header>
+      <div>
+        <h1>Sistema de Gestión Ciudadana</h1>
+        <p style="color: var(--text-sub);">Día de Banco Escolar</p>
+      </div>
+      <span class="status-badge">● Sistema Activo</span>
+    </header>
+
+    <div class="goal-card">
+      <div class="goal-header">
+        <span class="goal-title">🎓 Fondo Comunal de Graduación</span>
+        <button class="edit-btn" onclick="cambiarMeta()">✏️ Cambiar Meta</button>
+      </div>
+      <h2 id="recaudado-txt" style="font-size: 36px;">$0</h2>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progress-bar"></div>
+      </div>
+      <p style="font-size: 14px; opacity: 0.9;" id="meta-info">Meta: $50,000 | Progreso: 0%</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-title">Total Ciudadanos</div>
+        <div class="card-value" id="total-alumnos">0</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Saldo Promedio</div>
+        <div class="card-value" id="saldo-promedio">$0</div>
+      </div>
+    </div>
+
+    <div class="table-card">
+      <h3 style="margin-bottom: 20px;">Movimientos de Alumnos</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Ciudadano (Alumno)</th>
+            <th>Estatus</th>
+            <th>Saldo Actual</th>
+            <th>Acciones Rápidas</th>
+          </tr>
+        </thead>
+        <tbody id="alumnos-list"></tbody>
+      </table>
+    </div>
+  </main>
+
   <script>
-tailwind.config = {
-  theme: {
-    extend: {
-      colors: {
-        navy: { 50:'#f0f4f8', 100:'#d9e2ec', 200:'#bcccdc', 300:'#9fb3c8', 400:'#6e8ca0', 500:'#486581', 600:'#334e68', 700:'#243b53', 800:'#1a2e44', 900:'#102a43' },
-        emerald: { 400:'#34d399', 500:'#10b981', 600:'#059669' },
-        danger: { 400:'#f87171', 500:'#ef4444', 600:'#dc2626' },
-        amber: { 400:'#fbbf24', 500:'#f59e0b', 600:'#d97706' },
-        blue: { 50:'#eff6ff', 400:'#60a5fa', 500:'#3b82f6', 600:'#2563eb' }
+    // Datos Base Iniciales
+    let metaGraduacion = 50000;
+    let alumnos = [
+      { id: 1, nombre: "Alumno 1", saldo: 4500, estatus: "Cumplimiento" },
+      { id: 2, nombre: "Alumno 2", saldo: 3200, estatus: "Cumplimiento" },
+      { id: 3, nombre: "Alumno 3", saldo: 5100, estatus: "Cumplimiento" }
+    ];
+
+    function validarPin() {
+      const pin = document.getElementById('pin-input').value;
+      if (pin === '123') {
+        document.getElementById('login-modal').style.display = 'none';
+        render();
+      } else {
+        alert('PIN Incorrecto (Pista: 123)');
       }
     }
-  }
-}
-</script>
-  <style>
-  html, body { height: 100%; margin: 0; font-family: 'DM Sans', sans-serif; }
-  .app-shell { height: 100%; width: 100%; display: flex; overflow: hidden; }
-  .sidebar-nav { width: 260px; min-width: 260px; }
-  .main-area { flex: 1; overflow-y: auto; }
-  .status-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
-  .trend-up { color: #059669; }
-  .trend-down { color: #dc2626; }
-  .progress-fill { transition: width 0.8s cubic-bezier(0.4,0,0.2,1); }
-  .nav-btn { transition: all 0.2s; }
-  .nav-btn:hover, .nav-btn.active { background: rgba(255,255,255,0.12); }
-  .card-hover { transition: box-shadow 0.2s, transform 0.2s; }
-  .card-hover:hover { box-shadow: 0 8px 25px rgba(16,42,67,0.10); transform: translateY(-1px); }
-  @keyframes fadeUp { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
-  .fade-up { animation: fadeUp 0.5s ease both; }
-  .fade-up-1 { animation-delay: 0.05s; }
-  .fade-up-2 { animation-delay: 0.1s; }
-  .fade-up-3 { animation-delay: 0.15s; }
-  .fade-up-4 { animation-delay: 0.2s; }
-  .medal { display: inline-block; font-size: 28px; margin-right: 8px; }
-  .insignia-card { perspective: 1000px; }
-  .insignia-card:hover { transform: scale(1.05); }
-  .modal-overlay { position:fixed; inset:0; background:rgba(16,42,67,0.45); z-index:50; display:flex; align-items:center; justify-content:center; }
-  .modal-box { background:#fff; border-radius:16px; padding:32px; width:90%; max-width:440px; box-shadow:0 20px 60px rgba(0,0,0,0.18); }
-  @media(max-width:768px) {
-    .sidebar-nav { position:fixed; left:-280px; z-index:40; transition:left 0.3s; height:100%; }
-    .sidebar-nav.open { left:0; }
-    .sidebar-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.3); z-index:39; }
-  }
-</style>
-  <style>body { box-sizing: border-box; }</style>
-  <script src="/_sdk/b3bf9e8ac58e6ad6.data_sdk.js" type="text/javascript" integrity="sha512-otc1u9NYq9Ms5Jt//7vmhrrqR5CLPr8Jdgs6741gqniClfLMcfmC+jK/cKuQdhLv6G0esJ/FzaMS9tv0T/vj/Q=="></script>
- </head>
- <body class="h-full bg-navy-50">
-  <!-- LOGIN SCREEN -->
-  <div id="login-screen" class="h-full w-full flex items-center justify-center bg-gradient-to-br from-navy-900 to-navy-800 p-4">
-   <div class="w-full max-w-md">
-    <div class="text-center mb-8">
-     <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center mx-auto mb-4 shadow-lg">
-      <svg width="32" height="32" viewbox="0 0 24 24" fill="none"><path d="M12 2L3 7v5c0 5.25 3.83 10.17 9 11.38C17.17 22.17 21 17.25 21 12V7L12 2z" fill="white" opacity="0.9" /><path d="M10 14.5l-2.5-2.5L6 13.5l4 4 8-8-1.5-1.5L10 14.5z" fill="#059669" />
-      </svg>
-     </div>
-     <h1 class="text-3xl font-bold text-white mb-2">SCEE Pro</h1>
-     <p class="text-navy-300 text-sm">Sistema de Gestión Ciudadana</p>
-    </div>
-    <div class="space-y-3 mb-6">
-     <button onclick="switchRole('teacher')" id="btn-teacher-role" class="w-full py-3 rounded-lg font-semibold transition flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white"> <i data-lucide="user-check" style="width:18px;height:18px;"></i> Ingresar como Maestra </button> <button onclick="switchRole('student')" id="btn-student-role" class="w-full py-3 rounded-lg font-semibold transition flex items-center justify-center gap-2 bg-blue-500 hover:bg-blue-600 text-white"> <i data-lucide="card" style="width:18px;height:18px;"></i> Ingresar como Alumno </button>
-    </div><!-- Teacher Login -->
-    <div id="teacher-login" class="hidden space-y-4 bg-white rounded-xl p-6 shadow-xl">
-     <h2 class="text-lg font-bold text-navy-900 mb-4">Acceso de Maestra</h2>
-     <div>
-      <label class="block text-xs font-medium text-navy-500 mb-1">Contraseña</label> <input id="teacher-password" type="password" class="w-full border border-navy-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400" placeholder="••••••">
-     </div><button onclick="loginTeacher()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white py-2.5 rounded-lg font-semibold text-sm transition">Ingresar</button> <button onclick="switchRole(null)" class="w-full bg-navy-100 hover:bg-navy-200 text-navy-700 py-2.5 rounded-lg font-semibold text-sm transition">Volver</button>
-    </div><!-- Student Login -->
-    <div id="student-login" class="hidden space-y-4 bg-white rounded-xl p-6 shadow-xl">
-     <h2 class="text-lg font-bold text-navy-900 mb-4">Ingresa a tu Cuenta</h2>
-     <div>
-      <label class="block text-xs font-medium text-navy-500 mb-1">Número de Tarjeta</label> <input id="student-cardnumber" type="text" class="w-full border border-navy-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400" placeholder="Ej: 123456789012" maxlength="12">
-     </div>
-     <div>
-      <label class="block text-xs font-medium text-navy-500 mb-1">PIN de 4 dígitos</label> <input id="student-pin" type="password" class="w-full border border-navy-200 rounded-lg px-4 py-2.5 text-sm text-center text-2xl tracking-widest focus:outline-none focus:ring-2 focus:ring-blue-400" placeholder="••••" maxlength="4">
-     </div><button onclick="loginStudent()" class="w-full bg-blue-500 hover:bg-blue-600 text-white py-2.5 rounded-lg font-semibold text-sm transition">Ingresar</button> <button onclick="switchRole(null)" class="w-full bg-navy-100 hover:bg-navy-200 text-navy-700 py-2.5 rounded-lg font-semibold text-sm transition">Volver</button>
-     <div id="login-error" class="text-red-600 text-sm text-center hidden">
-      Tarjeta o PIN incorrectos
-     </div>
-    </div>
-   </div>
-  </div>
-  <div class="app-shell hidden" id="app-shell">
-   <!-- Sidebar -->
-   <aside class="sidebar-nav bg-navy-900 text-white flex flex-col" id="sidebar">
-    <div class="p-5 flex items-center gap-3 border-b border-navy-700">
-     <div class="w-11 h-11 rounded-lg bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center flex-shrink-0 shadow-lg">
-      <svg width="24" height="24" viewbox="0 0 24 24" fill="none"><path d="M12 2L3 7v5c0 5.25 3.83 10.17 9 11.38C17.17 22.17 21 17.25 21 12V7L12 2z" fill="white" opacity="0.9" /><path d="M10 14.5l-2.5-2.5L6 13.5l4 4 8-8-1.5-1.5L10 14.5z" fill="#059669" />
-      </svg>
-     </div>
-     <div>
-      <div class="font-bold text-sm tracking-wide" id="sidebar-title">
-       SCEE
-      </div>
-      <div class="text-[11px] text-navy-300" id="sidebar-school">
-       Gestión Ciudadana
-      </div>
-     </div>
-    </div>
-    <nav class="flex-1 py-4 px-3 space-y-1 overflow-y-auto" id="sidebar-nav">
-     <button class="nav-btn active w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium" data-section="cuentas" onclick="switchSection('cuentas')"> <i data-lucide="wallet" style="width:18px;height:18px;"></i> Cuentas Personales </button> <button class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-navy-300" data-section="fondo" onclick="switchSection('fondo')"> <i data-lucide="piggy-bank" style="width:18px;height:18px;"></i> Fondo de Graduación </button> <button class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-navy-300" data-section="multas" onclick="switchSection('multas')"> <i data-lucide="alert-triangle" style="width:18px;height:18px;"></i> Registro de Multas </button> <button class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-navy-300" data-section="mercado" onclick="switchSection('mercado')"> <i data-lucide="shopping-bag" style="width:18px;height:18px;"></i> Mercado de Privilegios </button> <button class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-navy-300" data-section="recompensas" onclick="switchSection('recompensas')"> <i data-lucide="gift" style="width:18px;height:18px;"></i> Administrar Recompensas </button> <button class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-navy-300" data-section="ranking" onclick="switchSection('ranking')"> <i data-lucide="trophy" style="width:18px;height:18px;"></i> Ranking </button> <button class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-navy-300" data-section="insignias" onclick="switchSection('insignias')"> <i data-lucide="star" style="width:18px;height:18px;"></i> Insignias </button> <button class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-navy-300" data-section="reportes" onclick="switchSection('reportes')"> <i data-lucide="file-down" style="width:18px;height:18px;"></i> Reportes </button> <button class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-navy-300" data-section="auditoria" onclick="switchSection('auditoria')"> <i data-lucide="file-search" style="width:18px;height:18px;"></i> Auditoría </button> <button class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-white bg-emerald-500/20 border border-emerald-400/30" data-section="tarjetas" onclick="switchSection('tarjetas')"> <i data-lucide="credit-card" style="width:18px;height:18px;"></i> Activación de Tarjetas </button> <button class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-navy-300" data-section="equipos" onclick="switchSection('equipos')"> <i data-lucide="users-round" style="width:18px;height:18px;"></i> Cuentas por Equipo </button>
-    </nav>
-    <div class="p-4 border-t border-navy-700 space-y-2.5">
-     <button onclick="logout()" class="w-full py-2 rounded-lg bg-red-500 hover:bg-red-600 text-white text-xs font-semibold transition flex items-center justify-center gap-2 mb-3"> <i data-lucide="log-out" style="width:14px;height:14px;"></i> Cerrar Sesión </button>
-     <div class="text-[10px] text-navy-400 text-center">
-      SCEE v2.0 · Pro Edition
-     </div>
-     <div class="pt-2 px-2 border-t border-navy-600/30 text-center">
-      <div class="text-[9px] text-navy-400 mb-1.5 tracking-wide">
-       Diseñado por
-      </div>
-      <div class="text-sm font-semibold bg-gradient-to-r from-emerald-300 to-emerald-400 bg-clip-text text-transparent leading-snug">
-       María Fernanda<br>
-        Flores Valenzuela
-      </div>
-      <div class="text-[8px] text-navy-500 mt-1.5 italic">
-       Maestra de Educación
-      </div>
-     </div>
-    </div>
-   </aside>
-   <div class="sidebar-overlay hidden" id="sidebar-overlay" onclick="toggleSidebar()"></div>
-   <div class="main-area" id="main-area">
-    <header class="bg-white border-b border-navy-100 px-6 py-4 flex items-center justify-between sticky top-0 z-10">
-     <div class="flex items-center gap-3">
-      <button class="md:hidden p-2 rounded-lg hover:bg-navy-50" onclick="toggleSidebar()"> <i data-lucide="menu" style="width:20px;height:20px;color:#243b53;"></i> </button>
-      <div>
-       <h1 class="text-lg md:text-xl font-bold text-navy-900" id="main-title">SCEE: Sistema de Gestión Ciudadana</h1>
-       <p class="text-xs text-navy-400" id="main-subtitle">Panel de Administración · Día de Banco</p>
-      </div>
-     </div>
-     <div class="flex items-center gap-3">
-      <span class="hidden sm:flex items-center gap-1.5 text-xs bg-emerald-500/10 text-emerald-600 px-3 py-1.5 rounded-full font-semibold"> <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Sistema Activo </span>
-     </div>
-    </header><!-- Section: Cuentas -->
-    <section id="sec-cuentas" class="p-4 md:p-6 space-y-5">
-     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
-      <div class="bg-white rounded-xl p-4 border border-navy-100 card-hover fade-up fade-up-1">
-       <div class="flex items-center justify-between mb-2">
-        <span class="text-xs text-navy-400 font-medium">Total Ciudadanos</span>
-        <div class="w-8 h-8 rounded-lg bg-navy-50 flex items-center justify-center"><i data-lucide="users" style="width:16px;height:16px;color:#486581;"></i>
-        </div>
-       </div>
-       <div class="text-2xl font-bold text-navy-900" id="stat-total">
-        6
-       </div>
-      </div>
-      <div class="bg-white rounded-xl p-4 border border-navy-100 card-hover fade-up fade-up-2">
-       <div class="flex items-center justify-between mb-2">
-        <span class="text-xs text-navy-400 font-medium">En Cumplimiento</span>
-        <div class="w-8 h-8 rounded-lg bg-emerald-50 flex items-center justify-center"><i data-lucide="check-circle" style="width:16px;height:16px;color:#059669;"></i>
-        </div>
-       </div>
-       <div class="text-2xl font-bold text-emerald-600" id="stat-green">
-        3
-       </div>
-      </div>
-      <div class="bg-white rounded-xl p-4 border border-navy-100 card-hover fade-up fade-up-3">
-       <div class="flex items-center justify-between mb-2">
-        <span class="text-xs text-navy-400 font-medium">En Observación</span>
-        <div class="w-8 h-8 rounded-lg bg-amber-50 flex items-center justify-center"><i data-lucide="eye" style="width:16px;height:16px;color:#d97706;"></i>
-        </div>
-       </div>
-       <div class="text-2xl font-bold text-amber-500" id="stat-yellow">
-        2
-       </div>
-      </div>
-      <div class="bg-white rounded-xl p-4 border border-navy-100 card-hover fade-up fade-up-4">
-       <div class="flex items-center justify-between mb-2">
-        <span class="text-xs text-navy-400 font-medium">Sancionados</span>
-        <div class="w-8 h-8 rounded-lg bg-red-50 flex items-center justify-center"><i data-lucide="alert-circle" style="width:16px;height:16px;color:#dc2626;"></i>
-        </div>
-       </div>
-       <div class="text-2xl font-bold text-danger-500" id="stat-red">
-        1
-       </div>
-      </div>
-     </div>
-     <div class="bg-gradient-to-r from-navy-800 to-navy-900 rounded-xl p-5 md:p-6 text-white fade-up fade-up-2" id="fund-widget">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-       <div>
-        <div class="text-xs text-navy-300 font-medium mb-1 flex items-center gap-1.5">
-         <i data-lucide="landmark" style="width:14px;height:14px;"></i> Fondo Comunal de Graduación
-        </div>
-        <div class="text-3xl md:text-4xl font-bold" id="fund-amount">
-         $32,450
-        </div>
-        <div class="text-xs text-navy-300 mt-1">
-         Meta: $<span id="fund-goal-display">50,000</span>
-        </div>
-       </div>
-       <div class="flex-1 max-w-md">
-        <div class="flex justify-between text-xs text-navy-300 mb-1.5"><span>Progreso</span> <span id="fund-percent">64.9%</span>
-        </div>
-        <div class="h-3 bg-navy-700 rounded-full overflow-hidden">
-         <div class="progress-fill h-full bg-gradient-to-r from-emerald-400 to-emerald-500 rounded-full" id="fund-bar" style="width:64.9%"></div>
-        </div>
-        <div class="text-[11px] text-navy-400 mt-1.5">
-         Faltan $<span id="fund-remaining">17,550</span> para la meta
-        </div>
-       </div>
-      </div>
-     </div>
-     <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-      <h2 class="text-base font-bold text-navy-800">Movimientos Ciudadanos</h2><button onclick="openModal('add')" class="flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition shadow-sm shadow-emerald-200"> <i data-lucide="user-plus" style="width:16px;height:16px;"></i> Agregar Nuevo Ciudadano </button>
-     </div>
-     <div class="bg-white rounded-xl border border-navy-100 overflow-hidden fade-up fade-up-3">
-      <div class="overflow-x-auto">
-       <table class="w-full text-sm">
-        <thead>
-         <tr class="bg-navy-50/60 text-navy-500 text-xs uppercase tracking-wider">
-          <th class="text-left px-5 py-3 font-semibold">Ciudadano</th>
-          <th class="text-center px-3 py-3 font-semibold">Estatus</th>
-          <th class="text-right px-5 py-3 font-semibold">Saldo Actual</th>
-          <th class="text-center px-3 py-3 font-semibold">Tendencia</th>
-          <th class="text-center px-5 py-3 font-semibold">Acciones</th>
-         </tr>
-        </thead>
-        <tbody id="citizens-table"></tbody>
-       </table>
-      </div>
-     </div>
-    </section><!-- Section: Fondo -->
-    <section id="sec-fondo" class="p-4 md:p-6 hidden">
-     <div class="space-y-5">
-      <div class="bg-gradient-to-br from-amber-500 to-amber-700 rounded-2xl p-6 md:p-8 text-white shadow-lg">
-       <div class="flex flex-wrap items-start justify-between gap-4">
-        <div>
-         <div class="text-xs uppercase tracking-widest text-amber-100 mb-2">
-          Meta Global
-         </div>
-         <h2 class="text-2xl md:text-3xl font-bold">Fondo de Graduación</h2>
-         <p class="text-sm text-amber-100 mt-2">Avance financiero del grupo hacia la experiencia final.</p>
-        </div><button onclick="openModal('fund-goal')" class="px-3 py-2 rounded-lg bg-white/20 hover:bg-white/30 text-white text-sm font-semibold">✎ Editar meta</button>
-       </div>
-       <div class="mt-7 flex items-end justify-between">
-        <div>
-         <div class="text-xs text-amber-100">
-          Recaudado
-         </div>
-         <div class="text-4xl font-bold" id="fondo-total">
-          $32,450
-         </div>
-        </div>
-        <div class="text-right">
-         <div class="text-xs text-amber-100">
-          Objetivo
-         </div>
-         <div class="text-xl font-bold">
-          $<span id="fondo-goal-large">50,000</span>
-         </div>
-        </div>
-       </div>
-       <div class="mt-4 h-5 rounded-full bg-amber-900/35 overflow-hidden">
-        <div id="fondo-progress-bar" class="h-full rounded-full bg-yellow-200 progress-fill" style="width:64.9%"></div>
-       </div>
-       <div class="mt-2 text-right text-sm text-amber-100">
-        <span id="fondo-progress-text">64.9%</span> completado
-       </div>
-      </div>
-      <div class="bg-white rounded-xl border border-navy-100 p-5 flex flex-wrap items-center justify-between gap-4">
-       <div>
-        <h3 class="font-bold text-navy-900">Aportaciones de alumnos</h3>
-        <p class="text-sm text-navy-400">Permite que los alumnos transfieran parte de su saldo al fondo común.</p>
-       </div><button id="contribution-toggle" onclick="toggleContributions()" class="px-4 py-2 rounded-full bg-emerald-500 text-white text-sm font-bold">Aportaciones activadas</button>
-      </div>
-     </div>
-    </section><!-- Section: Multas -->
-    <section id="sec-multas" class="p-4 md:p-6 hidden">
-     <div class="bg-white rounded-xl border border-navy-100 p-6 space-y-4">
-      <div class="flex items-center gap-3 mb-2">
-       <div class="w-10 h-10 bg-red-50 rounded-xl flex items-center justify-center"><i data-lucide="alert-triangle" style="width:20px;height:20px;color:#dc2626;"></i>
-       </div>
-       <h2 class="text-xl font-bold text-navy-900">Registro de Multas</h2>
-      </div>
-      <div id="multas-list" class="space-y-2"></div>
-     </div>
-    </section><!-- Section: Mercado -->
-    <section id="sec-mercado" class="p-4 md:p-6 hidden">
-     <div class="bg-white rounded-xl border border-navy-100 p-6">
-      <div class="flex items-center gap-3 mb-5">
-       <div class="w-10 h-10 bg-emerald-50 rounded-xl flex items-center justify-center"><i data-lucide="shopping-bag" style="width:20px;height:20px;color:#059669;"></i>
-       </div>
-       <h2 class="text-xl font-bold text-navy-900">Mercado de Privilegios</h2>
-      </div>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" id="market-grid"></div>
-     </div>
-    </section><!-- Section: Recompensas -->
-    <section id="sec-recompensas" class="p-4 md:p-6 hidden">
-     <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-      <div>
-       <h2 class="text-xl font-bold text-navy-900">Tienda · Administrar Recompensas</h2>
-       <p class="text-sm text-navy-400">Crea, edita o pausa premios para los alumnos.</p>
-      </div><button onclick="openModal('new-reward')" class="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2.5 rounded-lg text-sm font-semibold">＋ Nueva Recompensa</button>
-     </div>
-     <div id="rewards-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-    </section><!-- Section: Ranking -->
-    <section id="sec-ranking" class="p-4 md:p-6 hidden">
-     <div class="space-y-5">
-      <div class="bg-gradient-to-r from-amber-500 to-amber-600 rounded-xl p-6 text-white mb-6 shadow-lg">
-       <div class="flex items-center gap-3 mb-3">
-        <i data-lucide="trophy" style="width:28px;height:28px;"></i>
-        <h2 class="text-2xl font-bold">Ranking de Ciudadanos</h2>
-       </div>
-       <p class="text-amber-100 text-sm">Top ciudadanos por saldo acumulado</p>
-      </div>
-      <div id="ranking-list" class="space-y-2"></div>
-     </div>
-    </section><!-- Section: Insignias -->
-    <section id="sec-insignias" class="p-4 md:p-6 hidden">
-     <div class="space-y-5">
-      <div class="flex items-center gap-3 mb-4">
-       <div class="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center"><i data-lucide="star" style="width:20px;height:20px;color:#3b82f6;"></i>
-       </div>
-       <h2 class="text-xl font-bold text-navy-900">Sistema de Insignias</h2>
-      </div>
-      <div id="insignias-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-     </div>
-    </section><!-- Section: Reportes -->
-    <section id="sec-reportes" class="p-4 md:p-6 hidden">
-     <div class="space-y-5">
-      <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
-       <div>
-        <h2 class="text-xl font-bold text-navy-900">Reportes</h2>
-        <p class="text-sm text-navy-400">Exporta datos en CSV para análisis</p>
-       </div><button onclick="exportCSV()" class="flex items-center gap-2 bg-navy-800 hover:bg-navy-900 text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition"> <i data-lucide="download" style="width:16px;height:16px;"></i> Descargar CSV </button>
-      </div>
-      <div class="grid sm:grid-cols-2 gap-4">
-       <div class="bg-white rounded-xl border border-navy-100 p-5 card-hover">
-        <div class="text-3xl font-bold text-navy-900 mb-1" id="report-total-citizens">
-         6
-        </div>
-        <div class="text-sm text-navy-400">
-         Total de Ciudadanos
-        </div>
-       </div>
-       <div class="bg-white rounded-xl border border-navy-100 p-5 card-hover">
-        <div class="text-3xl font-bold text-navy-900 mb-1" id="report-total-multas">
-         0
-        </div>
-        <div class="text-sm text-navy-400">
-         Multas Registradas
-        </div>
-       </div>
-       <div class="bg-white rounded-xl border border-navy-100 p-5 card-hover">
-        <div class="text-3xl font-bold text-emerald-600 mb-1" id="report-fund">
-         $32,450
-        </div>
-        <div class="text-sm text-navy-400">
-         Fondo Comunal
-        </div>
-       </div>
-       <div class="bg-white rounded-xl border border-navy-100 p-5 card-hover">
-        <div class="text-3xl font-bold text-navy-900 mb-1" id="report-avg-balance">
-         $4,075
-        </div>
-        <div class="text-sm text-navy-400">
-         Saldo Promedio
-        </div>
-       </div>
-      </div>
-      <div class="bg-white rounded-xl border border-navy-100 p-5 mt-4">
-       <h3 class="font-bold text-navy-900 mb-4">Resumen por Ciudadano</h3>
-       <div id="report-detail" class="text-sm space-y-2 max-h-96 overflow-y-auto"></div>
-      </div>
-     </div>
-    </section><!-- Section: Auditoría -->
-    <section id="sec-auditoria" class="p-4 md:p-6 hidden">
-     <div class="bg-white rounded-xl border border-navy-100 p-6">
-      <div class="flex items-center gap-3 mb-5">
-       <div class="w-10 h-10 bg-navy-50 rounded-xl flex items-center justify-center"><i data-lucide="file-search" style="width:20px;height:20px;color:#243b53;"></i>
-       </div>
-       <h2 class="text-xl font-bold text-navy-900">Auditoría General</h2>
-      </div>
-      <div id="audit-log" class="space-y-2 text-sm"></div>
-     </div>
-    </section><!-- Section: QR Codes -->
-    <section id="sec-qrcodes" class="p-4 md:p-6 hidden">
-     <div class="space-y-5">
-      <div class="flex items-center gap-3 mb-4">
-       <div class="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center"><i data-lucide="qr-code" style="width:20px;height:20px;color:#3b82f6;"></i>
-       </div>
-       <h2 class="text-xl font-bold text-navy-900">Códigos QR Personales</h2>
-       <p class="text-sm text-navy-400 ml-auto">Escanea para ver perfil del niño</p>
-      </div>
-      <div id="qr-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-     </div>
-    </section><!-- Section: QR Codes -->
-    <section id="sec-qrcodes" class="p-4 md:p-6 hidden">
-     <div class="space-y-5">
-      <div class="flex items-center gap-3 mb-4">
-       <div class="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center"><i data-lucide="qr-code" style="width:20px;height:20px;color:#3b82f6;"></i>
-       </div>
-       <h2 class="text-xl font-bold text-navy-900">Códigos QR Personales</h2>
-       <p class="text-sm text-navy-400 ml-auto">Escanea para ver perfil del niño</p>
-      </div>
-      <div id="qr-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-     </div>
-    </section><!-- Section: Cuentas por Equipo -->
-    <section id="sec-equipos" class="p-4 md:p-6 hidden">
-     <div class="space-y-5">
-      <div class="bg-gradient-to-br from-blue-600 to-navy-800 rounded-2xl p-6 text-white shadow-lg">
-       <div class="flex items-center gap-3">
-        <i data-lucide="users-round" style="width:28px;height:28px;"></i>
-        <h2 class="text-2xl font-bold">Cuentas por Equipo</h2>
-       </div>
-       <p class="text-blue-100 text-sm mt-2">Organiza alumnos en equipos para proyectos grupales y lleva un saldo colectivo.</p>
-      </div>
-      <div class="bg-white rounded-xl border border-navy-100 p-5">
-       <div class="flex items-center justify-between gap-3 mb-4">
-        <div>
-         <h3 class="font-bold text-navy-900">Equipos activos</h3>
-         <p class="text-sm text-navy-400">Crea un equipo, selecciona sus integrantes y registra aportaciones.</p>
-        </div><button onclick="openModal('new-team')" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-semibold">＋ Nuevo equipo</button>
-       </div>
-       <div id="teams-list" class="grid sm:grid-cols-2 gap-4"></div>
-      </div>
-     </div>
-    </section><!-- Section: Gestión de Tarjetas -->
-    <section id="sec-tarjetas" class="p-4 md:p-6 hidden">
-     <div class="space-y-5">
-      <div class="flex items-center gap-3 mb-4">
-       <div class="w-10 h-10 bg-emerald-50 rounded-xl flex items-center justify-center"><i data-lucide="credit-card" style="width:20px;height:20px;color:#059669;"></i>
-       </div>
-       <h2 class="text-xl font-bold text-navy-900">Activación de Tarjetas</h2>
-       <p class="text-sm text-navy-400 ml-auto">Crea y administra tarjetas</p>
-      </div>
-      <div class="bg-blue-50 border border-blue-100 rounded-2xl p-5 md:p-6 mb-5">
-       <div class="flex items-start gap-3">
-        <div class="w-10 h-10 rounded-xl bg-blue-500 text-white flex items-center justify-center flex-shrink-0"><i data-lucide="info" style="width:20px;height:20px;"></i>
-        </div>
-        <div>
-         <h3 class="font-bold text-navy-900 text-lg">Cómo activar y usar una tarjeta</h3>
-         <p class="text-sm text-navy-500 mt-1 mb-4">Sigue estos pasos para registrar al primer alumno o a cualquier alumno nuevo.</p>
-         <ol class="space-y-2 text-sm text-navy-700 list-decimal list-inside">
-          <li><strong>Agrega un alumno</strong> con el botón verde «Agregar Nuevo Ciudadano».</li>
-          <li>Ve a <strong>Gestión de Tarjetas</strong>.</li>
-          <li>Haz clic en <strong>«+ Crear Tarjeta»</strong> junto al nombre del alumno.</li>
-          <li>Establece un <strong>PIN de 4 dígitos</strong>. La maestra podrá consultarlo desde este panel.</li>
-          <li>Cierra sesión y entra como alumno con el <strong>número de tarjeta y el PIN</strong>.</li>
-         </ol>
-         <div class="mt-4 pt-4 border-t border-blue-200 text-xs text-blue-800">
-          <strong>Las tarjetas funcionan automáticamente:</strong> cada tarjeta recibe un número único, solo las tarjetas activadas permiten el acceso y el alumno únicamente puede ver su propio estado de cuenta.
-         </div>
-        </div>
-       </div>
-      </div>
-      <div class="bg-white rounded-2xl border border-navy-100 p-5 mb-5">
-       <h3 class="font-bold text-navy-900 mb-1">Activar una tarjeta</h3>
-       <p class="text-sm text-navy-400 mb-4">Selecciona un alumno registrado para generar su número único.</p>
-       <div class="flex flex-col sm:flex-row gap-3"><label for="student-selector" class="sr-only">Seleccionar alumno</label> <select id="student-selector" class="flex-1 border border-navy-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400"><option value="">Selecciona un alumno</option></select> <button onclick="crearTarjetaSeleccionada()" class="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2.5 rounded-lg text-sm font-semibold">+ Crear Tarjeta</button>
-       </div>
-      </div>
-      <div id="tarjetas-list" class="space-y-3"></div>
-      <div class="mt-6 grid sm:grid-cols-2 gap-4">
-       <div class="bg-white rounded-xl border border-navy-100 p-4">
-        <div class="font-bold text-navy-900">
-         Reconocimiento entre Pares
-        </div>
-        <p class="text-xs text-navy-400 my-2">Permite nominaciones entre alumnos.</p><button class="module-toggle px-3 py-1.5 rounded-full bg-emerald-500 text-white text-xs font-bold" onclick="toggleModule(this,'Reconocimiento entre Pares')">Activado</button>
-       </div>
-       <div class="bg-white rounded-xl border border-navy-100 p-4">
-        <div class="font-bold text-navy-900">
-         Cuentas por Equipo
-        </div>
-        <p class="text-xs text-navy-400 my-2">Activa proyectos grupales cuando sea necesario.</p><button class="module-toggle px-3 py-1.5 rounded-full bg-red-500 text-white text-xs font-bold" onclick="toggleModule(this,'Cuentas por Equipo')">Pausado</button>
-       </div>
-       <div class="bg-white rounded-xl border border-navy-100 p-4">
-        <div class="font-bold text-navy-900">
-         Préstamos / Créditos
-        </div>
-        <p class="text-xs text-navy-400 my-2">Permite solicitar adelantos de saldo.</p><button class="module-toggle px-3 py-1.5 rounded-full bg-red-500 text-white text-xs font-bold" onclick="toggleModule(this,'Préstamos / Créditos')">Pausado</button>
-       </div>
-       <div class="bg-white rounded-xl border border-navy-100 p-4">
-        <div class="font-bold text-navy-900">
-         Consecuencias / Multas
-        </div>
-        <p class="text-xs text-navy-400 my-2">Pausa las consecuencias durante eventos especiales.</p><button class="module-toggle px-3 py-1.5 rounded-full bg-emerald-500 text-white text-xs font-bold" onclick="toggleModule(this,'Consecuencias / Multas')">Activado</button>
-       </div>
-      </div>
-     </div>
-    </section>
-   </div>
-  </div><!-- Modal -->
-  <div class="modal-overlay hidden" id="modal">
-   <div class="modal-box">
-    <div class="flex items-center justify-between mb-5">
-     <h3 class="text-lg font-bold text-navy-900" id="modal-title">Agregar Ciudadano</h3><button onclick="closeModal()" class="p-1 rounded-lg hover:bg-navy-50 text-navy-400"><i data-lucide="x" style="width:20px;height:20px;"></i></button>
-    </div>
-    <div id="modal-body"></div>
-   </div>
-  </div>
-  <script>
-// ---- DATA & STORAGE ----
-let userRole = null;
-let currentUser = null;
 
-function loadData() {
-  const stored = localStorage.getItem('scee_data');
-  try {
-    const data = stored ? JSON.parse(stored) : null;
-    // La primera apertura de esta versión comienza sin alumnos ni tarjetas anteriores.
-    if (!data || data.dataVersion !== 2) {
-      initDefaultData();
-      return;
+    function cambiarMeta() {
+      const nuevaMeta = prompt("Ingresa el nuevo monto de la Meta de Graduación:", metaGraduacion);
+      if (nuevaMeta && !isNaN(nuevaMeta)) {
+        metaGraduacion = parseFloat(nuevaMeta);
+        render();
+      }
     }
-    citizens = Array.isArray(data.citizens) ? data.citizens : [];
-    fundTotal = Number(data.fundTotal) || 0;
-    auditLog = Array.isArray(data.auditLog) ? data.auditLog : [];
-    nextId = Number(data.nextId) || 1;
-    rewards = Array.isArray(data.rewards) ? data.rewards : [...defaultRewards];
-    nextRewardId = Number(data.nextRewardId) || 7;
-    contributionsEnabled = data.contributionsEnabled !== false;
-    fundGoal = Number(data.fundGoal) || 50000;
-  } catch(e) {
-    initDefaultData();
-  }
-}
 
-function initDefaultData() {
-  citizens = [];
-  fundTotal = 0;
-  auditLog = [];
-  nextId = 1;
-  rewards = [...defaultRewards];
-  nextRewardId = 7;
-  contributionsEnabled = true;
-  fundGoal = 50000;
-  localStorage.removeItem('scee_data');
-  saveData();
-}
+    function ajustarSaldo(id, cantidad) {
+      const alumno = alumnos.find(a => a.id === id);
+      if (alumno) {
+        alumno.saldo += cantidad;
+        if (alumno.saldo < 0) alumno.saldo = 0;
+        render();
+      }
+    }
 
-function saveData() {
-  const data = { dataVersion: 2, citizens, fundTotal, fundGoal, auditLog, nextId, rewards, nextRewardId, contributionsEnabled };
-  localStorage.setItem('scee_data', JSON.stringify(data));
-}
+    function render() {
+      const totalFondo = alumnos.reduce((acc, a) => acc + a.saldo, 0);
+      const porcentaje = Math.min(((totalFondo / metaGraduacion) * 100), 100).toFixed(1);
 
-let citizens = [];
-let fundTotal = 0;
-let auditLog = [];
-let nextId = 1;
+      document.getElementById('recaudado-txt').innerText = `$${totalFondo.toLocaleString()}`;
+      document.getElementById('meta-info').innerText = `Meta: $${metaGraduacion.toLocaleString()} | Progreso: ${porcentaje}%`;
+      document.getElementById('progress-bar').style.width = `${porcentaje}%`;
 
-const privileges = [
-  { name:'Asiento Preferente', cost:500, icon:'armchair' },
-  { name:'Tarea Libre', cost:1000, icon:'book-open' },
-  { name:'Recreo Extra (5 min)', cost:300, icon:'timer' },
-  { name:'Elige Actividad', cost:800, icon:'gamepad-2' },
-  { name:'Diploma de Honor', cost:1500, icon:'award' },
-  { name:'Música en Clase', cost:400, icon:'music' },
-];
+      document.getElementById('total-alumnos').innerText = alumnos.length;
+      document.getElementById('saldo-promedio').innerText = `$${(totalFondo / (alumnos.length || 1)).toFixed(0)}`;
 
-const defaultRewards = [
-  { id:1, name:'Asiento Preferente', cost:500, icon:'armchair' },
-  { id:2, name:'Tarea Libre', cost:1000, icon:'book-open' },
-  { id:3, name:'Recreo Extra (5 min)', cost:300, icon:'timer' },
-  { id:4, name:'Elige Actividad', cost:800, icon:'gamepad-2' },
-  { id:5, name:'Diploma de Honor', cost:1500, icon:'award' },
-  { id:6, name:'Música en Clase', cost:400, icon:'music' },
-];
-
-let rewards = [...defaultRewards];
-let nextRewardId = 7;
-
-const badgesSystem = [
-  { id:'cumplidor', name:'Ciudadano Cumplidor', icon:'✓', color:'#10b981', desc:'Mantén saldo sobre $3000' },
-  { id:'elite', name:'Élite de la Clase', icon:'👑', color:'#f59e0b', desc:'Saldo mayor a $6000' },
-  { id:'estrella', name:'Estrella de Oro', icon:'⭐', color:'#fbbf24', desc:'Cero multas en el periodo' },
-  { id:'disciplina', name:'Disciplina Perfecta', icon:'🛡️', color:'#3b82f6', desc:'10 depósitos consecutivos' },
-];
-
-// ---- RENDER ----
-function renderTable() {
-  const tb = document.getElementById('citizens-table');
-  tb.innerHTML = '';
-  citizens.forEach(c => {
-    const statusColor = c.status === 'green' ? '#10b981' : c.status === 'yellow' ? '#f59e0b' : '#ef4444';
-    const statusLabel = c.status === 'green' ? 'Cumplimiento' : c.status === 'yellow' ? 'Observación' : 'Sancionado';
-    const trendIcon = c.trend === 'up' ? '↑' : '↓';
-    const trendClass = c.trend === 'up' ? 'trend-up' : 'trend-down';
-    const row = document.createElement('tr');
-    row.className = 'border-t border-navy-50 hover:bg-navy-50/40 transition';
-    row.innerHTML = `
-      <td class="px-5 py-3.5 font-medium text-navy-800 flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-full bg-navy-100 flex items-center justify-center text-xs font-bold text-navy-600">${c.name.split(' ').map(n=>n[0]).join('')}</div>
-        ${c.name}
-      </td>
-      <td class="text-center px-3 py-3.5">
-        <span class="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full" style="background:${statusColor}15;color:${statusColor}">
-          <span class="status-dot" style="background:${statusColor};width:8px;height:8px;"></span>${statusLabel}
-        </span>
-      </td>
-      <td class="text-right px-5 py-3.5 font-bold text-navy-800">$${c.balance.toLocaleString()}</td>
-      <td class="text-center px-3 py-3.5 text-lg font-bold ${trendClass}">${trendIcon}</td>
-      <td class="text-center px-5 py-3.5">
-        <div class="flex items-center justify-center gap-1.5">
-          <button onclick="openModal('deposit',${c.id})" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-600 text-xs font-semibold transition">+Depósito</button>
-          <button onclick="openModal('withdraw',${c.id})" class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-danger-500 text-xs font-semibold transition">−Multa</button>
-        </div>
-      </td>`;
-    tb.appendChild(row);
-  });
-  updateStats();
-}
-
-function updateStats() {
-  document.getElementById('stat-total').textContent = citizens.length;
-  document.getElementById('stat-green').textContent = citizens.filter(c=>c.status==='green').length;
-  document.getElementById('stat-yellow').textContent = citizens.filter(c=>c.status==='yellow').length;
-  document.getElementById('stat-red').textContent = citizens.filter(c=>c.status==='red').length;
-}
-
-function updateFund() {
-  const goal = Number(fundGoal) || 50000;
-  const pct = Math.min((fundTotal / goal) * 100, 100).toFixed(1);
-  const amount = document.getElementById('fund-amount'); if (amount) amount.textContent = '$' + fundTotal.toLocaleString();
-  const display = document.getElementById('fund-goal-display'); if (display) display.textContent = goal.toLocaleString();
-  const percent = document.getElementById('fund-percent'); if (percent) percent.textContent = pct + '%';
-  const bar = document.getElementById('fund-bar'); if (bar) bar.style.width = pct + '%';
-  const remaining = document.getElementById('fund-remaining'); if (remaining) remaining.textContent = Math.max(0, goal - fundTotal).toLocaleString();
-  const total = document.getElementById('fondo-total'); if (total) total.textContent = '$' + fundTotal.toLocaleString();
-  const large = document.getElementById('fondo-goal-large'); if (large) large.textContent = goal.toLocaleString();
-  const progress = document.getElementById('fondo-progress-bar'); if (progress) progress.style.width = pct + '%';
-  const progressText = document.getElementById('fondo-progress-text'); if (progressText) progressText.textContent = pct + '%';
-} 
-
-let contributionsEnabled = true;
-function toggleContributions() {
-  contributionsEnabled = !contributionsEnabled;
-  const button = document.getElementById('contribution-toggle');
-  button.textContent = contributionsEnabled ? 'Aportaciones activadas' : 'Aportaciones pausadas';
-  button.className = 'px-4 py-2 rounded-full text-white text-sm font-bold ' + (contributionsEnabled ? 'bg-emerald-500' : 'bg-red-500');
-  addAudit('fund', contributionsEnabled ? 'Aportaciones activadas' : 'Aportaciones pausadas');
-  saveData();
-}
-function toggleModule(button, name) {
-  const active = button.textContent.trim() === 'Activado';
-  button.textContent = active ? 'Pausado' : 'Activado';
-  button.className = 'module-toggle px-3 py-1.5 rounded-full text-white text-xs font-bold ' + (active ? 'bg-red-500' : 'bg-emerald-500');
-  addAudit('module', name + (active ? ' pausado' : ' activado'));
-  saveData();
-}
-
-function updateStatus(c) {
-  if (c.balance >= 3000) c.status = 'green';
-  else if (c.balance >= 1000) c.status = 'yellow';
-  else c.status = 'red';
-  updateBadges(c);
-}
-
-function updateBadges(c) {
-  c.badges = [];
-  if (c.balance >= 3000) c.badges.push('cumplidor');
-  if (c.balance > 6000) c.badges.push('elite');
-  if (c.multas.length === 0) c.badges.push('estrella');
-}
-
-function renderMultas() {
-  const el = document.getElementById('multas-list');
-  const allMultas = [];
-  citizens.forEach(c => c.multas.forEach(m => allMultas.push({ citizen: c.name, ...m })));
-  if (!allMultas.length) { el.innerHTML = '<p class="text-navy-400 text-sm py-4 text-center">No hay multas registradas.</p>'; return; }
-  el.innerHTML = allMultas.map(m => `
-    <div class="flex items-center justify-between p-3 rounded-lg bg-red-50/60 border border-red-100">
-      <div><span class="font-semibold text-navy-800">${m.citizen}</span><span class="text-navy-400 mx-2">·</span><span class="text-sm text-navy-500">${m.reason}</span></div>
-      <span class="font-bold text-danger-500 text-sm">−$${m.amount}</span>
-    </div>`).join('');
-}
-
-function renderMarket() {
-  document.getElementById('market-grid').innerHTML = rewards.map(p => `
-    <div class="border border-navy-100 rounded-xl p-4 card-hover flex flex-col items-center text-center gap-2">
-      <div class="w-12 h-12 rounded-xl bg-emerald-50 flex items-center justify-center"><i data-lucide="${p.icon}" style="width:24px;height:24px;color:#059669;"></i></div>
-      <div class="font-semibold text-navy-800 text-sm">${p.name}</div>
-      <div class="text-emerald-600 font-bold">$${p.cost}</div>
-    </div>`).join('');
-  lucide.createIcons();
-}
-
-function renderRewards() {
-  const list = document.getElementById('rewards-list');
-  list.innerHTML = rewards.map(r => `
-    <div class="bg-white rounded-xl border border-navy-100 p-4 card-hover">
-      <div class="flex items-center justify-between mb-3">
-        <div>
-          <div class="font-bold text-navy-900">${r.name}</div>
-          <div class="text-sm text-emerald-600 font-semibold">$${r.cost}</div>
-        </div>
-        <div class="flex gap-2">
-          <button onclick="openModal('edit-reward',${r.id})" class="px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-600 text-xs font-semibold transition">Editar</button>
-          <button onclick="deleteReward(${r.id})" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold transition"><i data-lucide="trash-2" style="width:14px;height:14px;display:inline;"></i></button>
-        </div>
-      </div>
-    </div>
-  `).join('');
-  lucide.createIcons();
-}
-
-function renderRanking() {
-  const sorted = [...citizens].sort((a,b) => b.balance - a.balance);
-  const medals = ['🥇', '🥈', '🥉', '⭐', '💫', '✨'];
-  const html = sorted.map((c, i) => `
-    <div class="flex items-center justify-between p-4 rounded-lg bg-white border border-navy-100 card-hover">
-      <div class="flex items-center gap-3">
-        <span class="text-2xl">${medals[i]}</span>
-        <div>
-          <div class="font-bold text-navy-900">#${i+1} ${c.name}</div>
-          <div class="text-xs text-navy-400">${c.status === 'green' ? '✓ Cumplimiento' : c.status === 'yellow' ? '⚠ Observación' : '✗ Sancionado'}</div>
-        </div>
-      </div>
-      <div class="text-right">
-        <div class="font-bold text-lg text-navy-900">$${c.balance.toLocaleString()}</div>
-        <div class="text-xs text-navy-400">${c.multas.length} multas</div>
-      </div>
-    </div>`).join('');
-  document.getElementById('ranking-list').innerHTML = html;
-}
-
-function renderInsignias() {
-  const html = badgesSystem.map(b => {
-    const earnedBy = citizens.filter(c => c.badges.includes(b.id));
-    const earned = earnedBy.length > 0;
-    return `
-      <div class="insignia-card border ${earned ? 'border-yellow-300 bg-yellow-50' : 'border-navy-100 bg-navy-50'} rounded-xl p-4 text-center transition">
-        <div class="text-4xl mb-2">${b.icon}</div>
-        <div class="font-bold text-navy-900 text-sm">${b.name}</div>
-        <div class="text-[11px] text-navy-400 mt-1 mb-3">${b.desc}</div>
-        <div class="text-xs font-semibold ${earned ? 'text-yellow-600' : 'text-navy-400'}">
-          ${earned ? `${earnedBy.length} ciudadano${earnedBy.length>1?'s':''} 🎖️` : 'Sin desbloquear'}
-        </div>
-      </div>
-    `;
-  }).join('');
-  document.getElementById('insignias-grid').innerHTML = html;
-}
-
-function renderReportes() {
-  const totalMultas = citizens.reduce((sum, c) => sum + c.multas.length, 0);
-  const avgBalance = Math.round(citizens.reduce((sum, c) => sum + c.balance, 0) / citizens.length);
-  document.getElementById('report-total-citizens').textContent = citizens.length;
-  document.getElementById('report-total-multas').textContent = totalMultas;
-  document.getElementById('report-fund').textContent = '$' + fundTotal.toLocaleString();
-  document.getElementById('report-avg-balance').textContent = '$' + avgBalance.toLocaleString();
-  
-  const detail = citizens.map(c => `
-    <div class="flex justify-between items-start p-2 rounded border-l-2 ${c.status === 'green' ? 'border-emerald-500 bg-emerald-50/30' : c.status === 'yellow' ? 'border-amber-500 bg-amber-50/30' : 'border-red-500 bg-red-50/30'}">
-      <div>
-        <span class="font-semibold text-navy-900">${c.name}</span>
-        <div class="text-[11px] text-navy-500">${c.multas.length} multa${c.multas.length!==1?'s':''} · ${c.badges.length} insignia${c.badges.length!==1?'s':''}</div>
-      </div>
-      <span class="font-bold text-navy-900">$${c.balance.toLocaleString()}</span>
-    </div>
-  `).join('');
-  document.getElementById('report-detail').innerHTML = detail;
-}
-
-function renderAudit() {
-  const el = document.getElementById('audit-log');
-  if (!auditLog.length) { el.innerHTML = '<p class="text-navy-400 text-center py-4">Sin movimientos registrados aún.</p>'; return; }
-  el.innerHTML = auditLog.slice().reverse().map(a => `
-    <div class="flex items-start gap-3 p-3 rounded-lg bg-navy-50/50">
-      <div class="w-2 h-2 mt-1.5 rounded-full flex-shrink-0 ${a.type==='deposit'?'bg-emerald-500':a.type==='multa'?'bg-red-500':'bg-navy-400'}"></div>
-      <div><span class="text-navy-700">${a.text}</span><div class="text-[11px] text-navy-400 mt-0.5">${a.time}</div></div>
-    </div>`).join('');
-}
-
-function renderQRCodes() {
-  const grid = document.getElementById('qr-grid');
-  grid.innerHTML = citizens.map(c => `
-    <div class="bg-white rounded-xl border border-navy-100 p-5 text-center space-y-3 card-hover">
-      <div class="font-bold text-navy-900 text-sm">${c.name}</div>
-      <div class="w-full h-40 bg-navy-50 rounded-lg flex items-center justify-center text-sm text-navy-400">
-        [QR: ${c.tarjeta?.numero || 'Sin tarjeta'}]
-      </div>
-      <div class="text-xs text-navy-400">Tarjeta: ${c.tarjeta?.numero || 'No asignada'}</div>
-    </div>
-  `).join('');
-}
-
-function renderTarjetas() {
-  const selector = document.getElementById('student-selector');
-  if (selector) {
-    selector.innerHTML = '<option value="">Selecciona un alumno</option>' + citizens.map(c => `<option value="${c.id}">${c.name}${c.tarjeta?.activa ? ' · tarjeta activa' : ''}</option>`).join('');
-  }
-  const list = document.getElementById('tarjetas-list');
-  if (!citizens.length) {
-    list.innerHTML = '<p class="text-navy-400 text-center py-6">Agrega ciudadanos primero</p>';
-    return;
-  }
-  
-  list.innerHTML = citizens.map(c => {
-    const card = c.tarjeta || {};
-    const hasCard = !!card.numero;
-    const statusColor = !hasCard ? '#94a3b8' : !card.activa ? '#f59e0b' : '#10b981';
-    const statusLabel = !hasCard ? 'Sin tarjeta' : !card.activa ? 'Pendiente' : 'Activa';
-    
-    return `
-      <div class="bg-white rounded-xl border border-navy-100 p-5 card-hover">
-        <div class="flex items-center justify-between mb-4">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-navy-100 flex items-center justify-center text-xs font-bold text-navy-600">${c.name.split(' ').map(n=>n[0]).join('')}</div>
-            <div class="text-left">
-              <div class="font-bold text-navy-900">${c.name}</div>
-              <div class="text-xs text-navy-400">Saldo: $${c.balance.toLocaleString()}</div>
-            </div>
-          </div>
-          <span class="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full" style="background:${statusColor}15;color:${statusColor}">
-            <span class="w-2 h-2 rounded-full" style="background:${statusColor};"></span>${statusLabel}
-          </span>
-        </div>
-        
-        ${hasCard ? `
-          <div class="bg-navy-50 rounded-lg p-4 mb-3 font-mono text-sm">
-            <div class="text-navy-400 text-xs mb-1">Tarjeta</div>
-            <div class="font-bold text-navy-800 tracking-widest">${card.numero}</div>
-            ${card.activa ? `<div class="text-navy-400 text-xs mt-2 flex items-center justify-between"><span>PIN protegido: <span id="pin-${c.id}">••••</span></span><button onclick="mostrarPin(${c.id})" class="text-blue-600 font-semibold ml-2">Mostrar</button></div>` : ''}
-          </div>
-          <div class="flex gap-2">
-            <button onclick="editarTarjeta(${c.id})" class="flex-1 px-3 py-2 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-600 text-sm font-semibold transition">✎ Editar PIN</button>
-            <button onclick="eliminarTarjeta(${c.id})" class="px-3 py-2 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-sm font-semibold transition"><i data-lucide="trash-2" style="width:14px;height:14px;display:inline;"></i></button>
-          </div>
-        ` : `
-          <button onclick="crearTarjeta(${c.id})" class="w-full px-4 py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-semibold transition">+ Crear Tarjeta</button>
-        `}
-      </div>
-    `;
-  }).join('');
-  lucide.createIcons();
-}
-
-function crearTarjetaSeleccionada() {
-  const selector = document.getElementById('student-selector');
-  const citizenId = Number(selector && selector.value);
-  if (!citizenId) return;
-  crearTarjeta(citizenId);
-}
-
-function mostrarPin(citizenId) {
-  const c = citizens.find(x => x.id === citizenId);
-  const pinEl = document.getElementById('pin-' + citizenId);
-  if (!c || !pinEl) return;
-  pinEl.textContent = c.tarjeta && c.tarjeta.pin ? c.tarjeta.pin : '----';
-  setTimeout(() => { if (pinEl) pinEl.textContent = '••••'; }, 4000);
-}
-
-function crearTarjeta(citizenId) {
-  const c = citizens.find(x => x.id === citizenId);
-  if (!c) return;
-  
-  // Generar número de tarjeta aleatorio (12 dígitos)
-  const numero = Array.from({length: 12}, () => Math.floor(Math.random() * 10)).join('');
-  c.tarjeta = { numero, activa: false, pin: null };
-  
-  openModal('activar-tarjeta', citizenId);
-}
-
-function editarTarjeta(citizenId) {
-  openModal('cambiar-pin', citizenId);
-}
-
-function eliminarTarjeta(citizenId) {
-  const c = citizens.find(x => x.id === citizenId);
-  if (c && confirm(`¿Eliminar tarjeta de ${c.name}?`)) {
-    c.tarjeta = null;
-    addAudit('delete', `Tarjeta eliminada: ${c.name}`);
-    saveData();
-    renderTarjetas();
-  }
-}
-
-function activarTarjeta(citizenId, pin) {
-  const c = citizens.find(x => x.id === citizenId);
-  if (!c || !c.tarjeta || !/^\d{4}$/.test(pin)) return;
-  c.tarjeta.activa = true;
-  c.tarjeta.pin = pin;
-  addAudit('tarjeta', `Tarjeta activada: ${c.name} (${c.tarjeta.numero})`);
-  saveData();
-  closeModal();
-  renderTarjetas();
-}
-
-function cambiarPin(citizenId, nuevoPin) {
-  const c = citizens.find(x => x.id === citizenId);
-  if (!c || !c.tarjeta) return;
-  c.tarjeta.pin = nuevoPin;
-  addAudit('tarjeta', `PIN actualizado: ${c.name}`);
-  saveData();
-  closeModal();
-  renderTarjetas();
-}
-
-function printQR(citizenId, citizenName) {
-  alert('QR de ' + citizenName);
-}
-
-function addAudit(type, text) {
-  auditLog.push({ type, text, time: new Date().toLocaleString('es-MX') });
-  renderAudit();
-}
-
-function exportCSV() {
-  let csv = 'Ciudadano,Estatus,Saldo,Multas,Insignias\n';
-  citizens.forEach(c => {
-    csv += `"${c.name}","${c.status}",${c.balance},${c.multas.length},${c.badges.length}\n`;
-  });
-  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-  const link = document.createElement('a');
-  link.href = URL.createObjectURL(blob);
-  link.download = `SCEE_Reporte_${new Date().toISOString().split('T')[0]}.csv`;
-  link.click();
-}
-
-// ---- SECTIONS ----
-function switchSection(name) {
-  ['cuentas','fondo','multas','mercado','recompensas','ranking','insignias','reportes','auditoria','equipos','tarjetas'].forEach(s => {
-    document.getElementById('sec-'+s).classList.toggle('hidden', s!==name);
-  });
-  document.querySelectorAll('#sidebar-nav .nav-btn').forEach(b => {
-    const active = b.dataset.section === name;
-    b.classList.toggle('active', active);
-    b.classList.toggle('text-navy-300', !active);
-    b.classList.toggle('text-white', active);
-  });
-  if (name==='multas') renderMultas();
-  if (name==='mercado') renderMarket();
-  if (name==='recompensas') renderRewards();
-  if (name==='ranking') renderRanking();
-  if (name==='insignias') renderInsignias();
-  if (name==='reportes') renderReportes();
-  if (name==='auditoria') renderAudit();
-  if (name==='equipos') renderTeams();
-  if (name==='tarjetas') renderTarjetas();
-  document.getElementById('sidebar').classList.remove('open');
-  document.getElementById('sidebar-overlay').classList.add('hidden');
-}
-
-function toggleSidebar() {
-  const sb = document.getElementById('sidebar');
-  const ov = document.getElementById('sidebar-overlay');
-  sb.classList.toggle('open');
-  ov.classList.toggle('hidden');
-}
-
-// ---- MODALS ----
-function renderTeams() {
-  const list = document.getElementById('teams-list');
-  if (!list) return;
-  const teams = JSON.parse(localStorage.getItem('scee_teams') || '[]');
-  list.innerHTML = teams.length ? teams.map(t => `<div class="border border-blue-100 rounded-xl p-4 bg-blue-50/40"><div class="font-bold text-navy-900">${t.name}</div><div class="text-xs text-navy-500 mt-1">Integrantes: ${t.members || 'Sin asignar'}</div><div class="text-lg font-bold text-blue-600 mt-3">$${Number(t.balance||0).toLocaleString()}</div></div>`).join('') : '<p class="text-sm text-navy-400 sm:col-span-2 text-center py-6">Aún no hay equipos. Crea el primero para iniciar un proyecto.</p>';
-}
-function createTeam(e) {
-  e.preventDefault();
-  const teams = JSON.parse(localStorage.getItem('scee_teams') || '[]');
-  teams.push({name:document.getElementById('inp-team-name').value.trim(), members:document.getElementById('inp-team-members').value.trim(), balance:0});
-  localStorage.setItem('scee_teams', JSON.stringify(teams)); closeModal(); renderTeams(); showNotice('Equipo creado correctamente.', 'success');
-}
-
-function openModal(type, cId) {
-  const modal = document.getElementById('modal');
-  const title = document.getElementById('modal-title');
-  const body = document.getElementById('modal-body');
-  modal.classList.remove('hidden');
-
-  if (type === 'add') {
-    title.textContent = 'Agregar Nuevo Ciudadano';
-    body.innerHTML = `
-      <form onsubmit="addCitizen(event)" class="space-y-4">
-        <div><label class="block text-xs font-medium text-navy-500 mb-1" for="inp-name">Nombre Completo</label>
-        <input id="inp-name" required class="w-full border border-navy-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400" placeholder="Ej: Juan Pérez"></div>
-        <div><label class="block text-xs font-medium text-navy-500 mb-1" for="inp-balance">Saldo Inicial</label>
-        <input id="inp-balance" type="number" min="0" value="0" class="w-full border border-navy-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400"></div>
-        <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white py-2.5 rounded-lg font-semibold text-sm transition">Registrar Ciudadano</button>
-      </form>`;
-  } else if (type === 'new-team') {
-    title.textContent = 'Crear Nuevo Equipo';
-    body.innerHTML = `<form onsubmit="createTeam(event)" class="space-y-4"><div><label for="inp-team-name" class="block text-xs font-medium text-navy-500 mb-1">Nombre del equipo</label><input id="inp-team-name" required class="w-full border border-navy-200 rounded-lg px-3 py-2.5 text-sm" placeholder="Ej: Los exploradores"></div><div><label for="inp-team-members" class="block text-xs font-medium text-navy-500 mb-1">Integrantes</label><input id="inp-team-members" required class="w-full border border-navy-200 rounded-lg px-3 py-2.5 text-sm" placeholder="Ej: Ana, Luis y Sofía"></div><button class="w-full bg-blue-500 hover:bg-blue-600 text-white py-2.5 rounded-lg font-semibold">Crear equipo</button></form>`;
-  } else if (type === 'new-reward') {
-    title.textContent = 'Crear Nueva Recompensa';
-    body.innerHTML = `
-      <form onsubmit="addReward(event)" class="space-y-4">
-        <div><label class="block text-xs font-medium text-navy-500 mb-1">Nombre de la Recompensa</label>
-        <input id="inp-reward-name" required class="w-full border border-navy-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-purple-400" placeholder="Ej: Día libre"></div>
-        <div><label class="block text-xs font-medium text-navy-500 mb-1">Costo ($)</label>
-        <input id="inp-reward-cost" type="number" min="1" required class="w-full border border-navy-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-purple-400" placeholder="500"></div>
-        <div><label class="block text-xs font-medium text-navy-500 mb-1">Icono (nombre lucide)</label>
-        <input id="inp-reward-icon" class="w-full border border-navy-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-purple-400" placeholder="gift" value="gift"></div>
-        <button type="submit" class="w-full bg-purple-500 hover:bg-purple-600 text-white py-2.5 rounded-lg font-semibold text-sm transition">Crear Recompensa</button>
-      </form>`;
-    document.getElementById('inp-reward-name').focus();
-  } else if (type === 'edit-reward') {
-    const reward = rewards.find(r => r.id === cId);
-    title.textContent = 'Editar Recompensa';
-    body.innerHTML = `
-      <form onsubmit="editReward(event, ${cId})" class="space-y-4">
-        <div><label class="block text-xs font-medium text-navy-500 mb-1">Nombre</label>
-        <input id="inp-reward-name-edit" required value="${reward.name}" class="w-full border border-navy-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"></div>
-        <div><label class="block text-xs font-medium text-navy-500 mb-1">Costo ($)</label>
-        <input id="inp-reward-cost-edit" type="number" min="1" required value="${reward.cost}" class="w-full border border-navy-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"></div>
-        <button type="submit" class="w-full bg-blue-500 hover:bg-blue-600 text-white py-2.5 rounded-lg font-semibold text-sm transition">Guardar Cambios</button>
-      </form>`;
-  } else if (type === 'activar-tarjeta') {
-    const c = citizens.find(x=>x.id===cId);
-    title.textContent = 'Activar Tarjeta · ' + c.name;
-    body.innerHTML = `
-      <div class="space-y-4">
-        <div class="bg-navy-50 rounded-lg p-4 font-mono text-sm text-center">
-          <div class="text-navy-400 text-xs mb-2">Número de Tarjeta</div>
-          <div class="font-bold text-navy-800 tracking-widest text-lg">${c.tarjeta.numero}</div>
-        </div>
-        <div>
-          <label class="block text-xs font-medium text-navy-500 mb-2">Ingresa un PIN de 4 dígitos</label>
-          <input id="inp-pin" type="password" maxlength="4" pattern="[0-9]{4}" required class="w-full border border-navy-200 rounded-lg px-3 py-2.5 text-sm text-center text-2xl tracking-widest focus:outline-none focus:ring-2 focus:ring-emerald-400" placeholder="••••">
-          <div class="text-xs text-navy-400 mt-2">Escribe exactamente 4 números (0-9)</div>
-        </div>
-        <button type="button" onclick="activarTarjeta(${cId}, document.getElementById('inp-pin').value)" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white py-2.5 rounded-lg font-semibold text-sm transition">Activar Tarjeta</button>
-        <p class="text-xs text-navy-400 text-center">El niño podrá ver el PIN siempre que lo necesite.</p>
-      </div>`;
-    setTimeout(() => document.getElementById('inp-pin').focus(), 100);
-  } else if (type === 'cambiar-pin') {
-    const c = citizens.find(x=>x.id===cId);
-    title.textContent = 'Cambiar PIN · ' + c.name;
-    body.innerHTML = `
-      <div class="space-y-4">
-        <div class="bg-navy-50 rounded-lg p-4 font-mono text-sm text-center mb-4">
-          <div class="text-navy-400 text-xs mb-2">Tarjeta</div>
-          <div class="font-bold text-navy-800 tracking-widest">${c.tarjeta.numero}</div>
-        </div>
-        <div>
-          <label class="block text-xs font-medium text-navy-500 mb-2">Nuevo PIN (4 dígitos)</label>
-          <input id="inp-new-pin" type="password" maxlength="4" pattern="[0-9]{4}" required class="w-full border border-navy-200 rounded-lg px-3 py-2.5 text-sm text-center text-2xl tracking-widest focus:outline-none focus:ring-2 focus:ring-blue-400" placeholder="••••">
-        </div>
-        <button type="button" onclick="cambiarPin(${cId}, document.getElementById('inp-new-pin').value)" class="w-full bg-blue-500 hover:bg-blue-600 text-white py-2.5 rounded-lg font-semibold text-sm transition">Actualizar PIN</button>
-      </div>`;
-    setTimeout(() => document.getElementById('inp-new-pin').focus(), 100);
-  } else if (type === 'fund-goal') {
-    title.textContent = 'Editar Meta de Graduación';
-    body.innerHTML = `<form onsubmit="saveFundGoal(event)" class="space-y-4"><div><label for="inp-fund-goal" class="block text-xs font-medium text-navy-500 mb-1">Monto objetivo</label><input id="inp-fund-goal" type="number" min="1" required value="${fundGoal || 50000}" class="w-full border border-navy-200 rounded-lg px-3 py-2.5 text-sm"></div><button class="w-full bg-amber-500 hover:bg-amber-600 text-white py-2.5 rounded-lg font-semibold text-sm">Guardar meta</button></form>`;
-  } else if (type === 'deposit') {
-    const c = citizens.find(x=>x.id===cId);
-    title.textContent = 'Depósito · ' + c.name;
-    body.innerHTML = `
-      <form onsubmit="doDeposit(event,${cId})" class="space-y-4">
-        <div><label class="block text-xs font-medium text-navy-500 mb-1" for="inp-dep">Monto del Depósito</label>
-        <input id="inp-dep" type="number" min="1" required class="w-full border border-navy-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400" placeholder="500"></div>
-        <div><label class="block text-xs font-medium text-navy-500 mb-1" for="inp-dep-reason">Motivo</label>
-        <input id="inp-dep-reason" class="w-full border border-navy-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400" placeholder="Ej: Tarea extra, buen comportamiento"></div>
-        <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white py-2.5 rounded-lg font-semibold text-sm transition">Confirmar Depósito</button>
-      </form>`;
-  } else if (type === 'withdraw') {
-    const c = citizens.find(x=>x.id===cId);
-    title.textContent = 'Multa · ' + c.name;
-    body.innerHTML = `
-      <form onsubmit="doWithdraw(event,${cId})" class="space-y-4">
-        <div><label class="block text-xs font-medium text-navy-500 mb-1" for="inp-wd">Monto de la Multa</label>
-        <input id="inp-wd" type="number" min="1" required class="w-full border border-navy-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400" placeholder="200"></div>
-        <div><label class="block text-xs font-medium text-navy-500 mb-1" for="inp-wd-reason">Motivo</label>
-        <input id="inp-wd-reason" required class="w-full border border-navy-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400" placeholder="Ej: Llegada tarde, tarea incompleta"></div>
-        <button type="submit" class="w-full bg-danger-500 hover:bg-danger-600 text-white py-2.5 rounded-lg font-semibold text-sm transition">Aplicar Multa</button>
-      </form>`;
-  }
-  lucide.createIcons();
-}
-
-function closeModal() { document.getElementById('modal').classList.add('hidden'); }
-function saveFundGoal(e) { e.preventDefault(); fundGoal = Math.max(1, parseInt(document.getElementById('inp-fund-goal').value) || 50000); addAudit('fund', 'Meta de graduación actualizada: $' + fundGoal.toLocaleString()); saveData(); updateFund(); closeModal(); }
-
-function addCitizen(e) {
-  e.preventDefault();
-  const name = document.getElementById('inp-name').value.trim();
-  const balance = parseInt(document.getElementById('inp-balance').value) || 0;
-  if (!name) return;
-  const c = { id: nextId++, name, status:'yellow', balance, trend:'up', multas:[], badges:[], tarjeta: null };
-  updateStatus(c);
-  citizens.push(c);
-  addAudit('add', `Nuevo ciudadano registrado: ${name}`);
-  saveData();
-  closeModal(); renderTable();
-}
-
-function addReward(e) {
-  e.preventDefault();
-  const name = document.getElementById('inp-reward-name').value.trim();
-  const cost = parseInt(document.getElementById('inp-reward-cost').value);
-  const icon = document.getElementById('inp-reward-icon').value.trim() || 'gift';
-  if (!name || !cost) return;
-  
-  const newReward = { id: nextRewardId++, name, cost, icon };
-  rewards.push(newReward);
-  addAudit('reward-create', `Nueva recompensa creada: ${name} ($${cost})`);
-  saveData();
-  closeModal();
-  renderRewards();
-}
-
-function editReward(e, rewardId) {
-  e.preventDefault();
-  const reward = rewards.find(r => r.id === rewardId);
-  if (!reward) return;
-  
-  reward.name = document.getElementById('inp-reward-name-edit').value.trim();
-  reward.cost = parseInt(document.getElementById('inp-reward-cost-edit').value);
-  
-  addAudit('reward-edit', `Recompensa actualizada: ${reward.name}`);
-  saveData();
-  closeModal();
-  renderRewards();
-}
-
-function deleteReward(rewardId) {
-  const reward = rewards.find(r => r.id === rewardId);
-  if (!reward || !confirm(`¿Eliminar recompensa "${reward.name}"?`)) return;
-  
-  rewards = rewards.filter(r => r.id !== rewardId);
-  addAudit('reward-delete', `Recompensa eliminada: ${reward.name}`);
-  saveData();
-  renderRewards();
-}
-
-function doDeposit(e, cId) {
-  e.preventDefault();
-  const amount = parseInt(document.getElementById('inp-dep').value);
-  const reason = document.getElementById('inp-dep-reason').value || 'Depósito';
-  if (!amount || amount <= 0) return;
-  const c = citizens.find(x=>x.id===cId);
-  c.balance += amount;
-  c.trend = 'up';
-  fundTotal += Math.round(amount * 0.1);
-  updateStatus(c);
-  addAudit('deposit', `${c.name}: +$${amount} (${reason})`);
-  saveData();
-  closeModal(); renderTable(); updateFund();
-}
-
-function doWithdraw(e, cId) {
-  e.preventDefault();
-  const amount = parseInt(document.getElementById('inp-wd').value);
-  const reason = document.getElementById('inp-wd-reason').value || 'Multa';
-  if (!amount || amount <= 0) return;
-  const c = citizens.find(x=>x.id===cId);
-  c.balance = Math.max(0, c.balance - amount);
-  c.trend = 'down';
-  c.multas.push({ reason, amount });
-  updateStatus(c);
-  addAudit('multa', `${c.name}: −$${amount} (${reason})`);
-  saveData();
-  closeModal(); renderTable();
-}
-
-// ---- ELEMENT SDK ----
-const defaultConfig = {
-  main_title: 'SCEE: Sistema de Gestión Ciudadana',
-  graduation_goal: '50000',
-  school_name: 'Escuela Primaria Federal',
-  background_color: '#f0f4f8',
-  surface_color: '#ffffff',
-  text_color: '#102a43',
-  primary_action_color: '#10b981',
-  secondary_action_color: '#486581',
-  font_family: 'DM Sans',
-  font_size: 14
-};
-
-function applyConfig(config) {
-  const t = (k) => config[k] || defaultConfig[k];
-  document.getElementById('main-title').textContent = t('main_title');
-  document.getElementById('sidebar-school').textContent = t('school_name');
-  fundGoal = parseInt(t('graduation_goal')) || 50000;
-  updateFund();
-  document.getElementById('app-shell').style.background = t('background_color');
-  const ff = t('font_family') + ', DM Sans, sans-serif';
-  document.body.style.fontFamily = ff;
-  const bs = parseInt(t('font_size')) || 14;
-  document.body.style.fontSize = bs + 'px';
-  document.getElementById('main-title').style.fontSize = (bs * 1.4) + 'px';
-}
-
-window.elementSdk.init({
-  defaultConfig,
-  onConfigChange: async (config) => { applyConfig(config); },
-  mapToCapabilities: (config) => ({
-    recolorables: [
-      { get:()=>config.background_color||defaultConfig.background_color, set:(v)=>{config.background_color=v;window.elementSdk.setConfig({background_color:v})} },
-      { get:()=>config.surface_color||defaultConfig.surface_color, set:(v)=>{config.surface_color=v;window.elementSdk.setConfig({surface_color:v})} },
-      { get:()=>config.text_color||defaultConfig.text_color, set:(v)=>{config.text_color=v;window.elementSdk.setConfig({text_color:v})} },
-      { get:()=>config.primary_action_color||defaultConfig.primary_action_color, set:(v)=>{config.primary_action_color=v;window.elementSdk.setConfig({primary_action_color:v})} },
-      { get:()=>config.secondary_action_color||defaultConfig.secondary_action_color, set:(v)=>{config.secondary_action_color=v;window.elementSdk.setConfig({secondary_action_color:v})} },
-    ],
-    borderables: [],
-    fontEditable: { get:()=>config.font_family||defaultConfig.font_family, set:(v)=>{config.font_family=v;window.elementSdk.setConfig({font_family:v})} },
-    fontSizeable: { get:()=>config.font_size||defaultConfig.font_size, set:(v)=>{config.font_size=v;window.elementSdk.setConfig({font_size:v})} },
-  }),
-  mapToEditPanelValues: (config) => new Map([
-    ['main_title', config.main_title || defaultConfig.main_title],
-    ['graduation_goal', config.graduation_goal || defaultConfig.graduation_goal],
-    ['school_name', config.school_name || defaultConfig.school_name],
-  ])
-});
-
-// ---- AUTH FUNCTIONS ----
-function switchRole(role) {
-  document.getElementById('teacher-login').classList.toggle('hidden', role !== 'teacher');
-  document.getElementById('student-login').classList.toggle('hidden', role !== 'student');
-  if (role === 'student') {
-    document.getElementById('student-cardnumber').value = '';
-    document.getElementById('student-pin').value = '';
-  }
-  if (role === 'teacher') {
-    document.getElementById('teacher-password').value = '';
-    document.getElementById('teacher-password').focus();
-  }
-}
-
-function loginTeacher() {
-  const pwd = document.getElementById('teacher-password').value;
-  if (pwd === 'admin' || pwd === '') {
-    userRole = 'teacher';
-    currentUser = null;
-    showTeacherDashboard();
-  } else {
-    alert('Contraseña incorrecta');
-  }
-}
-
-function loginStudent() {
-  const cardNum = document.getElementById('student-cardnumber').value.trim();
-  const pin = document.getElementById('student-pin').value.trim();
-  const errorEl = document.getElementById('login-error');
-  
-  const citizen = citizens.find(c => c.tarjeta && c.tarjeta.numero === cardNum && c.tarjeta.activa);
-  
-  if (citizen && citizen.tarjeta.pin === pin) {
-    userRole = 'student';
-    currentUser = citizen;
-    showStudentDashboard();
-  } else {
-    errorEl.classList.remove('hidden');
-    setTimeout(() => errorEl.classList.add('hidden'), 3000);
-  }
-}
-
-function logout() {
-  userRole = null;
-  currentUser = null;
-  document.getElementById('app-shell').classList.add('hidden');
-  document.getElementById('login-screen').classList.remove('hidden');
-  document.getElementById('teacher-login').classList.add('hidden');
-  document.getElementById('student-login').classList.add('hidden');
-}
-
-function showTeacherDashboard() {
-  document.getElementById('login-screen').classList.add('hidden');
-  document.getElementById('app-shell').classList.remove('hidden');
-  renderTable();
-  lucide.createIcons();
-}
-
-function showStudentDashboard() {
-  document.getElementById('login-screen').classList.add('hidden');
-  document.getElementById('app-shell').classList.remove('hidden');
-  renderStudentProfile();
-  lucide.createIcons();
-}
-
-function renderStudentProfile() {
-  const c = currentUser;
-  const mainArea = document.getElementById('main-area');
-  mainArea.innerHTML = `
-    <header class="bg-white border-b border-navy-100 px-6 py-4 flex items-center justify-between sticky top-0 z-10">
-     <div class="flex items-center gap-3">
-      <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white text-lg font-bold">
-       ${c.name.split(' ').map(n=>n[0]).join('')}
-      </div>
-      <div>
-       <h1 class="text-xl font-bold text-navy-900">${c.name}</h1>
-       <p class="text-xs text-navy-400">Mi Perfil Ciudadano</p>
-      </div>
-     </div>
-    </header>
-    
-    <div class="p-6 space-y-6">
-      <!-- Saldo -->
-      <div class="bg-gradient-to-r from-emerald-500 to-emerald-600 rounded-xl p-8 text-white shadow-lg">
-       <div class="text-sm font-medium text-emerald-100 mb-2">Saldo Actual</div>
-       <div class="text-5xl font-bold">$${c.balance.toLocaleString()}</div>
-      </div>
-      
-      <!-- Estado y Multas -->
-      <div class="grid grid-cols-2 gap-4">
-       <div class="bg-white rounded-xl border border-navy-100 p-5 text-center">
-        <div class="text-xs text-navy-400 mb-2">ESTADO</div>
-        <div class="text-lg font-bold ${c.status==='green'?'text-emerald-600':c.status==='yellow'?'text-amber-600':'text-red-600'}">
-         ${c.status==='green'?'✓ Cumplimiento':c.status==='yellow'?'⚠ Observación':'✗ Sancionado'}
-        </div>
-       </div>
-       <div class="bg-white rounded-xl border border-navy-100 p-5 text-center">
-        <div class="text-xs text-navy-400 mb-2">MULTAS</div>
-        <div class="text-lg font-bold text-red-600">${c.multas.length}</div>
-       </div>
-      </div>
-      
-      <!-- Insignias -->
-      ${c.badges.length > 0 ? `
-      <div class="bg-white rounded-xl border border-navy-100 p-5">
-       <div class="text-xs font-medium text-navy-500 mb-3">MIS INSIGNIAS</div>
-       <div class="flex gap-3 flex-wrap">
-        ${c.badges.map(b => {
-          const badge = badgesSystem.find(bs => bs.id === b);
-          return `<div class="text-3xl">${badge.icon}</div>`;
-        }).join('')}
-       </div>
-      </div>
-      ` : ''}
-      
-      <!-- Recompensas Disponibles -->
-      <div class="bg-white rounded-xl border border-navy-100 p-5">
-       <div class="text-lg font-bold text-navy-900 mb-4">Recompensas Disponibles</div>
-       <div class="space-y-2">
-        ${rewards.map(r => `
-          <div class="flex items-center justify-between p-3 rounded-lg border border-navy-100 hover:bg-navy-50 transition">
-           <div>
-            <div class="font-semibold text-navy-800 text-sm">${r.name}</div>
-            <div class="text-xs text-navy-400">Costo: $${r.cost}</div>
-           </div>
-           <button onclick="canjeRecompensa(${r.id})" class="px-4 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold transition ${c.balance >= r.cost ? '' : 'opacity-50 cursor-not-allowed'}" ${c.balance >= r.cost ? '' : 'disabled'}>
-            Canjear
-           </button>
-          </div>
-        `).join('')}
-       </div>
-      </div>
-      
-      <!-- Multas -->
-      ${c.multas.length > 0 ? `
-      <div class="bg-red-50 rounded-xl border border-red-100 p-5">
-       <div class="text-lg font-bold text-red-900 mb-4">Mis Multas</div>
-       <div class="space-y-2">
-        ${c.multas.map(m => `
-          <div class="flex items-center justify-between p-3 rounded-lg bg-white border border-red-100">
-           <span class="text-sm text-navy-700">${m.reason}</span>
-           <span class="font-bold text-red-600">−$${m.amount}</span>
-          </div>
-        `).join('')}
-       </div>
-      </div>
-      ` : ''}
-    </div>
-  `;
-}
-
-function canjeRecompensa(rewardId) {
-  const reward = rewards.find(r => r.id === rewardId);
-  if (!currentUser || !reward) return;
-  const amount = Number(currentUser.balance) || 0;
-  if (amount < Number(reward.cost)) {
-    showNotice('No tienes saldo suficiente para este canje.', 'error');
-    return;
-  }
-  currentUser.balance = amount - Number(reward.cost);
-  updateStatus(currentUser);
-  addAudit('reward', `${currentUser.name} canjeó: ${reward.name}`);
-  saveData();
-  renderStudentProfile();
-  lucide.createIcons();
-  showNotice(`Canje realizado: ${reward.name}`, 'success');
-}
-function showNotice(message, type) {
-  const n = document.createElement('div');
-  n.textContent = message;
-  n.style.cssText = `position:fixed;right:20px;bottom:20px;z-index:80;padding:14px 18px;border-radius:12px;color:white;font-weight:600;background:${type==='error'?'#dc2626':'#059669'};box-shadow:0 10px 25px rgba(0,0,0,.18)`;
-  document.body.appendChild(n);
-  setTimeout(() => n.remove(), 3000);
-}
-
-// ---- INIT ----
-loadData();
-lucide.createIcons();
-
-// Check if viewing a student profile via QR
-const params = new URLSearchParams(window.location.search);
-if (params.has('perfil')) {
-  const citizenId = parseInt(params.get('perfil'));
-  const citizen = citizens.find(c => c.id === citizenId);
-  if (citizen) {
-    showStudentProfile(citizen);
-  }
-}
-
-function showStudentProfile(citizen) {
-  const html = `
-    <div style="max-width:500px;margin:40px auto;font-family:'DM Sans',Arial;padding:20px;">
-      <div style="background:linear-gradient(135deg,#486581 0%,#243b53 100%);color:white;border-radius:16px;padding:30px;text-align:center;margin-bottom:20px;">
-        <div style="font-size:48px;margin-bottom:10px;">${citizen.name.split(' ').map(n=>n[0]).join('')}</div>
-        <h1 style="margin:0;font-size:28px;">${citizen.name}</h1>
-        <p style="margin:10px 0 0;opacity:0.9;">Perfil Ciudadano</p>
-      </div>
-      <div style="background:white;border-radius:12px;border:1px solid #ddd;padding:20px;margin-bottom:20px;">
-        <div style="margin-bottom:20px;">
-          <div style="font-size:12px;color:#666;margin-bottom:5px;">SALDO ACTUAL</div>
-          <div style="font-size:32px;font-weight:bold;color:#10b981;">$${citizen.balance.toLocaleString()}</div>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:20px;">
-          <div style="background:#f3f4f6;border-radius:8px;padding:15px;text-align:center;">
-            <div style="font-size:12px;color:#666;margin-bottom:5px;">ESTADO</div>
-            <div style="font-weight:bold;color:${citizen.status==='green'?'#10b981':citizen.status==='yellow'?'#f59e0b':'#ef4444'}">${citizen.status==='green'?'✓ Cumplimiento':citizen.status==='yellow'?'⚠ Observación':'✗ Sancionado'}</div>
-          </div>
-          <div style="background:#f3f4f6;border-radius:8px;padding:15px;text-align:center;">
-            <div style="font-size:12px;color:#666;margin-bottom:5px;">MULTAS</div>
-            <div style="font-weight:bold;font-size:20px;color:#dc2626;">${citizen.multas.length}</div>
-          </div>
-        </div>
-        ${citizen.badges.length > 0 ? `
-        <div>
-          <div style="font-size:12px;color:#666;margin-bottom:8px;">INSIGNIAS</div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            ${citizen.badges.map(b => {
-              const badge = badgesSystem.find(bs => bs.id === b);
-              return `<div style="background:#${b==='cumplidor'?'d1fae5':b==='elite'?'fef3c7':b==='estrella'?'fef3c7':'dbeafe'};border-radius:6px;padding:8px 12px;text-align:center;"><span style="font-size:20px;">${badge.icon}</span></div>`;
-            }).join('')}
-          </div>
-        </div>
-        ` : ''}
-      </div>
-      ${citizen.multas.length > 0 ? `
-      <div style="background:#fee2e2;border:1px solid #fca5a5;border-radius:12px;padding:20px;">
-        <h3 style="margin:0 0 15px;color:#991b1b;">Multas Registradas</h3>
-        ${citizen.multas.map(m => `
-          <div style="background:white;border-radius:8px;padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;">
-            <span style="color:#374151;">${m.reason}</span>
-            <span style="font-weight:bold;color:#dc2626;">−$${m.amount}</span>
-          </div>
-        `).join('')}
-      </div>
-      ` : ''}
-    </div>
-  `;
-  document.body.innerHTML = html;
-  document.body.style.background = '#f9fafb';
-}
-</script>
- </body>
+      const tbody = document.getElementById('alumnos-list');
+      tbody.innerHTML = '';
+      alumnos.forEach(a => {
+        tbody.innerHTML += `
+          <tr>
+            <td>${a.nombre}</td>
+            <td><span class="badge badge-ok">${a.estatus}</span></td>
+            <td>$${a.saldo.toLocaleString()}</td>
+            <td>
+              <button class="action-btn add" onclick="ajustarSaldo(${a.id}, 50)">+$50</button>
+              <button class="action-btn remove" onclick="ajustarSaldo(${a.id}, -20)">-$20</button>
+            </td>
+          </tr>
+        `;
+      });
+    }
+  </script>
+</body>
 </html>
