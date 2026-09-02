@@ -1,33 +1,350 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <title>Banco Escolar VC</title>
-  <style>
-    body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f9; color: #333; }
-    header { background: #004085; color: white; text-align: center; padding: 15px; }
-    nav { display: flex; background: #002752; }
-    nav button { flex: 1; padding: 12px; background: none; border: none; color: white; font-weight: bold; cursor: pointer; }
-    nav button:hover, nav button.active { background: #004085; }
-    .container { padding: 20px; max-width: 600px; margin: auto; }
-    .tab-content { display: none; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-    .tab-content.active { display: block; }
-    input, select, button { width: 100%; padding: 10px; margin: 8px 0; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
-    button.btn-main { background: #28a745; color: white; border: none; font-weight: bold; cursor: pointer; }
-    button.btn-main:hover { background: #218838; }
-    ul { list-style: none; padding: 0; }
-    li { background: #e9ecef; margin: 8px 0; padding: 10px; border-radius: 4px; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco Escolar - Plataforma Educativa</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #27ae60;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --bg: #f4f7f6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: var(--primary);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: var(--primary);
+            color: white;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .btn-green { background-color: var(--secondary); }
+        .btn-red { background-color: var(--danger); }
+        .btn-yellow { background-color: var(--warning); }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+            font-size: 0.9em;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .badge {
+            background: #e0e0e0;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+    </style>
 </head>
 <body>
 
-  <header>
-    <h1>Banco Escolar VC</h1>
-  </header>
+<div class="container">
+    <h1>🏦 Banco Escolar</h1>
 
-  <nav>
-    <button class="nav-btn active" onclick="verPestana('inicio', this)">Inicio</button>
-    <button class="nav-btn" onclick="verPestana('alumnos', this)">Alumnos</button>
-    <button class="nav-btn" onclick="verPestana('depositos', this)">Depósitos</button>
-    <button class="nav-btn" onclick="verPestana('retiros', this)">Retiros</button>
-    <button class="nav-
+    <div class="grid">
+        <div class="card">
+            <h2>➕ Registrar Alumno</h2>
+            <form id="form-registro">
+                <input type="text" id="nombre" placeholder="Nombre completo del alumno" required>
+                <input type="number" id="pin" placeholder="Clave de activación (4 dígitos)" min="1000" max="9999" required>
+                <button type="submit" class="btn-green">Guardar Alumno</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>⚖️ Gestión de Saldos</h2>
+            <select id="select-alumno">
+                <option value="">-- Seleccionar Alumno --</option>
+            </select>
+
+            <div style="margin-top: 15px;">
+                <label><strong>➕ Bonificación (Fondo Escolar):</strong></label>
+                <input type="number" id="monto-bono" placeholder="Monto $">
+                <button onclick="abonar()" class="btn-green">Abonar Dinero</button>
+            </div>
+
+            <hr style="margin: 15px 0;">
+
+            <div>
+                <label><strong>⚠️ Aplicar Multa:</strong></label>
+                <input type="text" id="motivo-multa" placeholder="Motivo (Ej: Desorden, Tarea incompleta)">
+                <input type="number" id="monto-multa" placeholder="Monto $">
+                <button onclick="multar()" class="btn-red">Aplicar Multa</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🛍️ Tienda de Recompensas</h2>
+            
+            <details style="margin-bottom: 15px;">
+                <summary style="cursor:pointer; font-weight:bold;">⚙️ Agregar/Editar Recompensa</summary>
+                <input type="text" id="rec-nombre" placeholder="Nombre de la recompensa">
+                <input type="number" id="rec-precio" placeholder="Precio $">
+                <button onclick="agregarRecompensa()" class="btn-yellow">Guardar Recompensa</button>
+            </details>
+
+            <label><strong>Canjear Recompensa:</strong></label>
+            <select id="select-recompensa">
+                <option value="">-- Seleccionar Recompensa --</option>
+            </select>
+            <button onclick="canjearIndividual()" class="btn-green">Canjear a Alumno Seleccionado</button>
+            <button onclick="canjearGrupal()" class="btn-yellow">Canjear a TODO el Grupo</button>
+
+            <ul id="lista-recompensas" style="margin-top: 15px; padding-left: 20px;"></ul>
+        </div>
+    </div>
+
+    <div class="card" style="margin-top: 20px;">
+        <h2>📋 Registro de Cuentas Escolares</h2>
+        <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Alumno</th>
+                        <th>Tarjeta (16 Dígitos)</th>
+                        <th>Clave (PIN)</th>
+                        <th>Saldo Escolar</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-alumnos">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    let alumnos = JSON.parse(localStorage.getItem('alumnos')) || [];
+    let recompensas = JSON.parse(localStorage.getItem('recompensas')) || [
+        { nombre: "Punto extra en examen", precio: 100 },
+        { nombre: "10 minutos de juego", precio: 50 }
+    ];
+
+    function generarTarjeta() {
+        let tarjeta = '';
+        for (let i = 0; i < 16; i++) {
+            tarjeta += Math.floor(Math.random() * 10);
+        }
+        return tarjeta;
+    }
+
+    document.getElementById('form-registro').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const nombre = document.getElementById('nombre').value;
+        const pin = document.getElementById('pin').value;
+
+        if (pin.length !== 4) {
+            alert('La clave debe ser de exactamente 4 dígitos.');
+            return;
+        }
+
+        const nuevoAlumno = {
+            id: Date.now(),
+            nombre: nombre,
+            tarjeta: generarTarjeta(),
+            pin: pin,
+            saldo: 0
+        };
+
+        alumnos.push(nuevoAlumno);
+        guardarYActualizar();
+        this.reset();
+    });
+
+    function actualizarVistas() {
+        // Tabla de alumnos
+        const tabla = document.getElementById('tabla-alumnos');
+        const select = document.getElementById('select-alumno');
+        tabla.innerHTML = '';
+        select.innerHTML = '<option value="">-- Seleccionar Alumno --</option>';
+
+        alumnos.forEach((al, index) => {
+            tabla.innerHTML += `
+                <tr>
+                    <td><strong>${al.nombre}</strong></td>
+                    <td><span class="badge">${al.tarjeta.match(/.{1,4}/g).join('-')}</span></td>
+                    <td><span class="badge">${al.pin}</span></td>
+                    <td style="color: green; font-weight: bold;">$${al.saldo}</td>
+                    <td><button onclick="eliminarAlumno(${index})" class="btn-red" style="padding: 2px 8px; width: auto;">Eliminar</button></td>
+                </tr>
+            `;
+
+            select.innerHTML += `<option value="${al.id}">${al.nombre} ($${al.saldo})</option>`;
+        });
+
+        // Lista y Select de recompensas
+        const selectRec = document.getElementById('select-recompensa');
+        const listaRec = document.getElementById('lista-recompensas');
+        selectRec.innerHTML = '<option value="">-- Seleccionar Recompensa --</option>';
+        listaRec.innerHTML = '';
+
+        recompensas.forEach((rec, index) => {
+            selectRec.innerHTML += `<option value="${index}">${rec.nombre} - $${rec.precio}</option>`;
+            listaRec.innerHTML += `
+                <li>
+                    ${rec.nombre} - <strong>$${rec.precio}</strong> 
+                    <a href="#" onclick="eliminarRecompensa(${index})" style="color:red; margin-left:10px;">[Quitar]</a>
+                </li>
+            `;
+        });
+    }
+
+    function abonar() {
+        const id = document.getElementById('select-alumno').value;
+        const monto = parseFloat(document.getElementById('monto-bono').value);
+        if (!id || isNaN(monto) || monto <= 0) return alert('Selecciona un alumno e ingresa un monto válido.');
+
+        const alumno = alumnos.find(a => a.id == id);
+        alumno.saldo += monto;
+        guardarYActualizar();
+        document.getElementById('monto-bono').value = '';
+    }
+
+    function multar() {
+        const id = document.getElementById('select-alumno').value;
+        const monto = parseFloat(document.getElementById('monto-multa').value);
+        const motivo = document.getElementById('motivo-multa').value;
+
+        if (!id || isNaN(monto) || monto <= 0) return alert('Selecciona un alumno e ingresa un monto válido.');
+
+        const alumno = alumnos.find(a => a.id == id);
+        alumno.saldo = Math.max(0, alumno.saldo - monto);
+        alert(`Multa aplicada a ${alumno.nombre} por: "${motivo}". Se descontaron $${monto}.`);
+        guardarYActualizar();
+        document.getElementById('monto-multa').value = '';
+        document.getElementById('motivo-multa').value = '';
+    }
+
+    function agregarRecompensa() {
+        const nombre = document.getElementById('rec-nombre').value;
+        const precio = parseFloat(document.getElementById('rec-precio').value);
+
+        if (!nombre || isNaN(precio) || precio <= 0) return alert('Ingresa datos válidos para la recompensa.');
+
+        recompensas.push({ nombre, precio });
+        localStorage.setItem('recompensas', JSON.stringify(recompensas));
+        actualizarVistas();
+        document.getElementById('rec-nombre').value = '';
+        document.getElementById('rec-precio').value = '';
+    }
+
+    function eliminarRecompensa(index) {
+        recompensas.splice(index, 1);
+        localStorage.setItem('recompensas', JSON.stringify(recompensas));
+        actualizarVistas();
+    }
+
+    function canjearIndividual() {
+        const idAlumno = document.getElementById('select-alumno').value;
+        const indexRec = document.getElementById('select-recompensa').value;
+
+        if (!idAlumno || indexRec === "") return alert('Selecciona un alumno y una recompensa.');
+
+        const alumno = alumnos.find(a => a.id == idAlumno);
+        const recompensa = recompensas[indexRec];
+
+        if (alumno.saldo < recompensa.precio) return alert('El alumno no tiene suficiente saldo.');
+
+        alumno.saldo -= recompensa.precio;
+        alert(`¡Canje exitoso! ${alumno.nombre} adquirió: ${recompensa.nombre}`);
+        guardarYActualizar();
+    }
+
+    function canjearGrupal() {
+        const indexRec = document.getElementById('select-recompensa').value;
+        if (indexRec === "") return alert('Selecciona una recompensa.');
+
+        const recompensa = recompensas[indexRec];
+        let procesados = 0;
+
+        alumnos.forEach(alumno => {
+            if (alumno.saldo >= recompensa.precio) {
+                alumno.saldo -= recompensa.precio;
+                procesados++;
+            }
+        });
+
+        alert(`Canje grupal realizado para ${procesados} alumnos que contaban con saldo suficiente.`);
+        guardarYActualizar();
+    }
+
+    function eliminarAlumno(index) {
+        if (confirm('¿Eliminar este alumno?')) {
+            alumnos.splice(index, 1);
+            guardarYActualizar();
+        }
+    }
+
+    function guardarYActualizar() {
+        localStorage.setItem('alumnos', JSON.stringify(alumnos));
+        actualizarVistas();
+    }
+
+    // Carga inicial
+    actualizarVistas();
+</script>
+
+</body>
+</html>
