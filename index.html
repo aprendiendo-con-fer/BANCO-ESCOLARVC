@@ -2,338 +2,48 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SCEE Pro v2.0 - Banco Escolar</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <title>Banco Escolar VC</title>
   <style>
-    :root {
-      --bg-main: #f4f7fe;
-      --sidebar-bg: #ffffff;
-      --card-bg: #ffffff;
-      --primary: #4318ff;
-      --primary-hover: #3311cc;
-      --text-main: #2b3674;
-      --text-sub: #707ebe;
-      --success: #01b574;
-      --danger: #ee5d50;
-      --warning: #ffb547;
-      --border-radius: 20px;
-      --shadow-sm: 0px 18px 40px rgba(112, 144, 176, 0.12);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
-    body { background-color: var(--bg-main); color: var(--text-main); display: flex; min-height: 100vh; }
-
-    /* Login Modal */
-    #login-modal {
-      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(11, 14, 39, 0.85); backdrop-filter: blur(8px);
-      display: flex; justify-content: center; align-items: center; z-index: 1000;
-    }
-    .login-card {
-      background: #fff; padding: 40px; border-radius: var(--border-radius);
-      box-shadow: var(--shadow-sm); text-align: center; width: 360px;
-    }
-    .login-card h2 { color: var(--text-main); font-weight: 800; }
-    .login-card p { color: var(--text-sub); font-size: 14px; margin-bottom: 24px; }
-    .login-card input {
-      width: 100%; padding: 14px; border: 2px solid #e0e5f2; border-radius: 14px;
-      font-size: 18px; text-align: center; margin-bottom: 16px; outline: none;
-    }
-    .login-card input:focus { border-color: var(--primary); }
-    .btn-main {
-      width: 100%; padding: 14px; border: none; border-radius: 14px;
-      background: var(--primary); color: white; font-weight: 700; font-size: 15px; cursor: pointer;
-    }
-
-    /* Layout */
-    .sidebar { width: 280px; background: #fff; padding: 30px 20px; display: flex; flex-direction: column; }
-    .brand { font-size: 20px; font-weight: 800; color: var(--primary); margin-bottom: 30px; display: flex; align-items: center; gap: 10px; }
-    .nav-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-    .nav-item {
-      padding: 12px 16px; border-radius: 14px; font-weight: 600; font-size: 14px; color: var(--text-sub);
-      cursor: pointer; transition: 0.2s; display: flex; align-items: center; gap: 12px;
-    }
-    .nav-item:hover, .nav-item.active { background: var(--bg-main); color: var(--primary); font-weight: 700; }
-    
-    .main-content { flex: 1; padding: 35px; overflow-y: auto; height: 100vh; }
-    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
-    .status-badge { background: #e6faf5; color: var(--success); padding: 8px 16px; border-radius: 30px; font-weight: 700; font-size: 13px; }
-
-    /* UI Components */
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; margin-bottom: 25px; }
-    .card { background: var(--card-bg); padding: 20px; border-radius: var(--border-radius); box-shadow: var(--shadow-sm); }
-    .card-title { color: var(--text-sub); font-size: 13px; font-weight: 600; margin-bottom: 6px; }
-    .card-value { font-size: 24px; font-weight: 800; color: var(--text-main); }
-
-    /* Goal Banner */
-    .goal-card {
-      background: linear-gradient(135deg, #868CFF 0%, #4318FF 100%);
-      color: white; border-radius: var(--border-radius); padding: 25px; margin-bottom: 25px;
-      box-shadow: 0px 20px 30px rgba(67, 24, 255, 0.25);
-    }
-    .goal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .edit-btn { background: rgba(255,255,255,0.2); border: none; color: white; padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 600; }
-    .progress-bar-bg { background: rgba(255,255,255,0.2); height: 12px; border-radius: 10px; overflow: hidden; margin: 12px 0; }
-    .progress-bar-fill { background: #00f2fe; height: 100%; width: 64.9%; transition: width 0.4s; }
-
-    /* Tables & Sections */
-    .section-page { display: none; }
-    .section-page.active { display: block; }
-    .table-card { background: white; padding: 24px; border-radius: var(--border-radius); box-shadow: var(--shadow-sm); margin-bottom: 25px; }
-    table { width: 100%; border-collapse: collapse; text-align: left; }
-    th { color: var(--text-sub); font-size: 12px; padding: 12px; border-bottom: 2px solid #e0e5f2; text-transform: uppercase; }
-    td { padding: 14px 12px; border-bottom: 1px solid #e0e5f2; font-weight: 600; font-size: 14px; }
-    .badge { padding: 5px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
-    .badge-ok { background: #e6faf5; color: var(--success); }
-    .badge-warn { background: #fff8e7; color: var(--warning); }
-    .badge-danger { background: #ffebeb; color: var(--danger); }
-    .action-btn { background: #f4f7fe; border: none; padding: 6px 10px; border-radius: 8px; cursor: pointer; font-weight: 700; }
-    .btn-green { color: var(--success); }
-    .btn-red { color: var(--danger); }
+    body { font-family: Arial, sans-serif; padding: 20px; max-width: 500px; margin: auto; }
+    input, button { padding: 10px; margin: 5px 0; width: 100%; box-sizing: border-box; }
+    ul { list-style: none; padding: 0; }
+    li { background: #f0f0f0; margin: 5px 0; padding: 10px; border-radius: 5px; }
   </style>
 </head>
 <body>
 
-  <!-- Modal Login (Clave: 123) -->
-  <div id="login-modal">
-    <div class="login-card">
-      <i class="fa-solid fa-building-columns" style="font-size: 40px; color: var(--primary); margin-bottom: 15px;"></i>
-      <h2>Acceso Maestra</h2>
-      <p>SCEE Pro v2.0 · Panel Directivo</p>
-      <input type="password" id="pin-input" placeholder="Ingresa PIN" maxlength="4">
-      <button class="btn-main" onclick="validarPin()">Entrar al Banco</button>
-    </div>
-  </div>
+  <h2>Registro de Alumnos</h2>
+  <input type="text" id="nombre" placeholder="Nombre del alumno">
+  <button onclick="agregarAlumno()">Agregar Alumno</button>
 
-  <!-- Sidebar completo con tus pestañas -->
-  <aside class="sidebar">
-    <div>
-      <div class="brand"><i class="fa-solid fa-vault"></i> SCEE Pro</div>
-      <p style="color: var(--text-sub); font-size: 12px; margin-bottom: 20px;">Mtra. María Fernanda Flores</p>
-    </div>
-    <ul class="nav-list">
-      <li class="nav-item active" onclick="verPagina('panel', this)"><i class="fa-solid fa-chart-pie"></i> Panel Principal</li>
-      <li class="nav-item" onclick="verPagina('graduacion', this)"><i class="fa-solid fa-graduation-cap"></i> Fondo Graduación</li>
-      <li class="nav-item" onclick="verPagina('multas', this)"><i class="fa-solid fa-gavel"></i> Registro de Multas</li>
-      <li class="nav-item" onclick="verPagina('mercado', this)"><i class="fa-solid fa-store"></i> Mercado Privilegios</li>
-      <li class="nav-item" onclick="verPagina('tienda', this)"><i class="fa-solid fa-tags"></i> Tienda / Premios</li>
-      <li class="nav-item" onclick="verPagina('ranking', this)"><i class="fa-solid fa-trophy"></i> Ranking Ciudadanos</li>
-      <li class="nav-item" onclick="verPagina('insignias', this)"><i class="fa-solid fa-award"></i> Insignias</li>
-      <li class="nav-item" onclick="verPagina('reportes', this)"><i class="fa-solid fa-file-invoice-dollar"></i> Reportes</li>
-      <li class="nav-item" onclick="verPagina('auditoria', this)"><i class="fa-solid fa-shield-halved"></i> Auditoría General</li>
-      <li class="nav-item" onclick="verPagina('qr', this)"><i class="fa-solid fa-qrcode"></i> Códigos QR</li>
-      <li class="nav-item" onclick="verPagina('equipos', this)"><i class="fa-solid fa-users"></i> Cuentas por Equipo</li>
-      <li class="nav-item" onclick="verPagina('tarjetas', this)"><i class="fa-solid fa-credit-card"></i> Activación Tarjetas</li>
-    </ul>
-  </aside>
-
-  <!-- Panel Principal -->
-  <main class="main-content">
-    <header>
-      <div>
-        <h1 id="titulo-seccion">SCEE: Gestión Ciudadana</h1>
-        <p style="color: var(--text-sub); font-size: 13px;">Panel de Administración · Día de Banco</p>
-      </div>
-      <span class="status-badge">● Sistema Activo</span>
-    </header>
-
-    <!-- PÁGINA: PANEL PRINCIPAL -->
-    <div id="page-panel" class="section-page active">
-      <div class="grid-4">
-        <div class="card"><div class="card-title">Total Ciudadanos</div><div class="card-value">6</div></div>
-        <div class="card"><div class="card-title">En Cumplimiento</div><div class="card-value" style="color: var(--success);">3</div></div>
-        <div class="card"><div class="card-title">En Observación</div><div class="card-value" style="color: var(--warning);">2</div></div>
-        <div class="card"><div class="card-title">Sancionados</div><div class="card-value" style="color: var(--danger);">1</div></div>
-      </div>
-
-      <!-- Fondo Graduación Editable -->
-      <div class="goal-card">
-        <div class="goal-header">
-          <span><i class="fa-solid fa-graduation-cap"></i> Fondo Comunal de Graduación</span>
-          <button class="edit-btn" onclick="cambiarMeta()">✏️ Editar Meta</button>
-        </div>
-        <h2 id="recaudado-txt" style="font-size: 32px; font-weight: 800;">$32,450</h2>
-        <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-bar"></div></div>
-        <p id="meta-info" style="font-size: 13px; opacity: 0.9;">Meta: $50,000 | Progreso: 64.9% (Faltan $17,550)</p>
-      </div>
-
-      <div class="table-card">
-        <h3 style="margin-bottom: 15px;">Movimientos Ciudadanos</h3>
-        <table>
-          <thead>
-            <tr><th>Ciudadano</th><th>Estatus</th><th>Saldo Actual</th><th>Tendencia</th><th>Acciones</th></tr>
-          </thead>
-          <tbody id="tabla-alumnos"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- PÁGINA: FONDO GRADUACIÓN -->
-    <div id="page-graduacion" class="section-page">
-      <div class="table-card">
-        <h3>Meta Global · Fondo de Graduación</h3>
-        <p style="color: var(--text-sub); margin-bottom: 20px;">Aportaciones colectivas del grupo hacia la experiencia final.</p>
-        <button class="btn-main" style="width: auto; padding: 10px 20px;" onclick="cambiarMeta()">Modificar Meta Financiera</button>
-      </div>
-    </div>
-
-    <!-- PÁGINA: MULTAS -->
-    <div id="page-multas" class="section-page">
-      <div class="table-card">
-        <h3><i class="fa-solid fa-gavel"></i> Registro de Multas y Consecuencias</h3>
-        <p style="color: var(--text-sub); margin-bottom: 15px;">Aplica sanciones por faltas al reglamento ciudadano.</p>
-      </div>
-    </div>
-
-    <!-- PÁGINA: MERCADO -->
-    <div id="page-mercado" class="section-page">
-      <div class="table-card">
-        <h3><i class="fa-solid fa-store"></i> Mercado de Privilegios</h3>
-        <p style="color: var(--text-sub);">Espacio para canjear saldo por beneficios en la clase.</p>
-      </div>
-    </div>
-
-    <!-- PÁGINA: TIENDA -->
-    <div id="page-tienda" class="section-page">
-      <div class="table-card">
-        <h3><i class="fa-solid fa-tags"></i> Tienda · Administrar Recompensas</h3>
-        <p style="color: var(--text-sub);">Crea, edita o pausa premios disponibles.</p>
-      </div>
-    </div>
-
-    <!-- PÁGINA: RANKING -->
-    <div id="page-ranking" class="section-page">
-      <div class="table-card">
-        <h3><i class="fa-solid fa-trophy"></i> Ranking de Ciudadanos</h3>
-        <p style="color: var(--text-sub);">Top alumnos con mayor acumulación de saldo.</p>
-      </div>
-    </div>
-
-    <!-- PÁGINA: INSIGNIAS -->
-    <div id="page-insignias" class="section-page">
-      <div class="table-card">
-        <h3><i class="fa-solid fa-award"></i> Sistema de Insignias</h3>
-        <p style="color: var(--text-sub);">Reconocimientos por méritos especiales.</p>
-      </div>
-    </div>
-
-    <!-- PÁGINA: REPORTES -->
-    <div id="page-reportes" class="section-page">
-      <div class="grid-4">
-        <div class="card"><div class="card-title">Total Ciudadanos</div><div class="card-value">6</div></div>
-        <div class="card"><div class="card-title">Multas Registradas</div><div class="card-value">0</div></div>
-        <div class="card"><div class="card-title">Fondo Comunal</div><div class="card-value">$32,450</div></div>
-        <div class="card"><div class="card-title">Saldo Promedio</div><div class="card-value">$4,075</div></div>
-      </div>
-    </div>
-
-    <!-- PÁGINA: AUDITORÍA -->
-    <div id="page-auditoria" class="section-page">
-      <div class="table-card">
-        <h3><i class="fa-solid fa-shield-halved"></i> Auditoría General</h3>
-        <p style="color: var(--text-sub);">Bitácora de movimientos del banco.</p>
-      </div>
-    </div>
-
-    <!-- PÁGINA: QR -->
-    <div id="page-qr" class="section-page">
-      <div class="table-card">
-        <h3><i class="fa-solid fa-qrcode"></i> Códigos QR Personales</h3>
-        <p style="color: var(--text-sub);">Escanea para acceder al perfil individual de cada alumno.</p>
-      </div>
-    </div>
-
-    <!-- PÁGINA: EQUIPOS -->
-    <div id="page-equipos" class="section-page">
-      <div class="table-card">
-        <h3><i class="fa-solid fa-users"></i> Cuentas por Equipo</h3>
-        <p style="color: var(--text-sub);">Saldos colectivos para proyectos de grupo.</p>
-      </div>
-    </div>
-
-    <!-- PÁGINA: TARJETAS -->
-    <div id="page-tarjetas" class="section-page">
-      <div class="table-card">
-        <h3><i class="fa-solid fa-credit-card"></i> Activación de Tarjetas y PINs</h3>
-        <p style="color: var(--text-sub); margin-bottom: 15px;">Asigna número de tarjeta único y PIN de 4 dígitos para los alumnos.</p>
-      </div>
-    </div>
-  </main>
+  <h3>Lista de Alumnos</h3>
+  <ul id="lista"></ul>
 
   <script>
-    let metaGraduacion = 50000;
-    let alumnos = [
-      { id: 1, nombre: "Alumno 1", saldo: 6500, estatus: "Cumplimiento" },
-      { id: 2, nombre: "Alumno 2", saldo: 5200, estatus: "Cumplimiento" },
-      { id: 3, nombre: "Alumno 3", saldo: 4800, estatus: "Cumplimiento" },
-      { id: 4, nombre: "Alumno 4", saldo: 6100, estatus: "Observación" },
-      { id: 5, nombre: "Alumno 5", saldo: 5850, estatus: "Observación" },
-      { id: 6, nombre: "Alumno 6", saldo: 4000, estatus: "Sancionado" }
-    ];
-
-    function validarPin() {
-      const pin = document.getElementById('pin-input').value;
-      if (pin === '123') {
-        document.getElementById('login-modal').style.display = 'none';
-        render();
-      } else {
-        alert('PIN Incorrecto (Pista: 123)');
+    function generarTarjeta() {
+      let tarjeta = '';
+      for (let i = 0; i < 16; i++) {
+        tarjeta += Math.floor(Math.random() * 10);
       }
+      return tarjeta.match(/.{1,4}/g).join(' '); // Formato: XXXX XXXX XXXX XXXX
     }
 
-    function verPagina(id, elem) {
-      document.querySelectorAll('.section-page').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
-      document.getElementById('page-' + id).classList.add('active');
-      elem.classList.add('active');
-    }
+    function agregarAlumno() {
+      const input = document.getElementById('nombre');
+      const nombre = input.value.trim();
+      
+      if (nombre === '') return alert('Ingresa un nombre');
 
-    function cambiarMeta() {
-      const nuevaMeta = prompt("Ingresa el nuevo monto de la Meta de Graduación:", metaGraduacion);
-      if (nuevaMeta && !isNaN(nuevaMeta) && nuevaMeta > 0) {
-        metaGraduacion = parseFloat(nuevaMeta);
-        render();
-      }
-    }
+      const tarjeta = generarTarjeta();
+      const lista = document.getElementById('lista');
+      
+      const li = document.createElement('li');
+      li.innerHTML = `<strong>${nombre}</strong><br>Tarjeta: ${tarjeta}`;
+      lista.appendChild(li);
 
-    function ajustarSaldo(id, cantidad) {
-      const alumno = alumnos.find(a => a.id === id);
-      if (alumno) {
-        alumno.saldo += cantidad;
-        if (alumno.saldo < 0) alumno.saldo = 0;
-        render();
-      }
-    }
-
-    function render() {
-      const totalFondo = alumnos.reduce((acc, a) => acc + a.saldo, 0);
-      const porcentaje = Math.min(((totalFondo / metaGraduacion) * 100), 100).toFixed(1);
-      const faltante = metaGraduacion - totalFondo;
-
-      document.getElementById('recaudado-txt').innerText = `$${totalFondo.toLocaleString()}`;
-      document.getElementById('meta-info').innerText = `Meta: $${metaGraduacion.toLocaleString()} | Progreso: ${porcentaje}% ${faltante > 0 ? `(Faltan $${faltante.toLocaleString()})` : '¡Meta Alcanzada!'}`;
-      document.getElementById('progress-bar').style.width = `${porcentaje}%`;
-
-      const tbody = document.getElementById('tabla-alumnos');
-      tbody.innerHTML = '';
-      alumnos.forEach(a => {
-        let badgeClass = a.estatus === 'Cumplimiento' ? 'badge-ok' : (a.estatus === 'Observación' ? 'badge-warn' : 'badge-danger');
-        tbody.innerHTML += `
-          <tr>
-            <td>${a.nombre}</td>
-            <td><span class="badge ${badgeClass}">${a.estatus}</span></td>
-            <td>$${a.saldo.toLocaleString()}</td>
-            <td><span style="color: var(--success);"><i class="fa-solid fa-arrow-trend-up"></i> +5%</span></td>
-            <td>
-              <button class="action-btn btn-green" onclick="ajustarSaldo(${a.id}, 100)">+$100</button>
-              <button class="action-btn btn-red" onclick="ajustarSaldo(${a.id}, -50)">-$50</button>
-            </td>
-          </tr>
-        `;
-      });
+      input.value = '';
     }
   </script>
+
 </body>
 </html>
