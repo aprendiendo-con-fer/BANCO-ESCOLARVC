@@ -4,46 +4,30 @@
   <meta charset="UTF-8">
   <title>Banco Escolar VC</title>
   <style>
-    body { font-family: Arial, sans-serif; padding: 20px; max-width: 500px; margin: auto; }
-    input, button { padding: 10px; margin: 5px 0; width: 100%; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f9; color: #333; }
+    header { background: #004085; color: white; text-align: center; padding: 15px; }
+    nav { display: flex; background: #002752; }
+    nav button { flex: 1; padding: 12px; background: none; border: none; color: white; font-weight: bold; cursor: pointer; }
+    nav button:hover, nav button.active { background: #004085; }
+    .container { padding: 20px; max-width: 600px; margin: auto; }
+    .tab-content { display: none; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    .tab-content.active { display: block; }
+    input, select, button { width: 100%; padding: 10px; margin: 8px 0; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+    button.btn-main { background: #28a745; color: white; border: none; font-weight: bold; cursor: pointer; }
+    button.btn-main:hover { background: #218838; }
     ul { list-style: none; padding: 0; }
-    li { background: #f0f0f0; margin: 5px 0; padding: 10px; border-radius: 5px; }
+    li { background: #e9ecef; margin: 8px 0; padding: 10px; border-radius: 4px; }
   </style>
 </head>
 <body>
 
-  <h2>Registro de Alumnos</h2>
-  <input type="text" id="nombre" placeholder="Nombre del alumno">
-  <button onclick="agregarAlumno()">Agregar Alumno</button>
+  <header>
+    <h1>Banco Escolar VC</h1>
+  </header>
 
-  <h3>Lista de Alumnos</h3>
-  <ul id="lista"></ul>
-
-  <script>
-    function generarTarjeta() {
-      let tarjeta = '';
-      for (let i = 0; i < 16; i++) {
-        tarjeta += Math.floor(Math.random() * 10);
-      }
-      return tarjeta.match(/.{1,4}/g).join(' '); // Formato: XXXX XXXX XXXX XXXX
-    }
-
-    function agregarAlumno() {
-      const input = document.getElementById('nombre');
-      const nombre = input.value.trim();
-      
-      if (nombre === '') return alert('Ingresa un nombre');
-
-      const tarjeta = generarTarjeta();
-      const lista = document.getElementById('lista');
-      
-      const li = document.createElement('li');
-      li.innerHTML = `<strong>${nombre}</strong><br>Tarjeta: ${tarjeta}`;
-      lista.appendChild(li);
-
-      input.value = '';
-    }
-  </script>
-
-</body>
-</html>
+  <nav>
+    <button class="nav-btn active" onclick="verPestana('inicio', this)">Inicio</button>
+    <button class="nav-btn" onclick="verPestana('alumnos', this)">Alumnos</button>
+    <button class="nav-btn" onclick="verPestana('depositos', this)">Depósitos</button>
+    <button class="nav-btn" onclick="verPestana('retiros', this)">Retiros</button>
+    <button class="nav-
